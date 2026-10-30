@@ -12,7 +12,9 @@ type RatingRowProps = {
 };
 
 export const RatingRow = ({ kind, label, value, onChange, size }: RatingRowProps) => (
-  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}>
+  <View
+    style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 12 }}
+  >
     <RatingLabel icon={RATING_ICONS[kind]} label={label} />
     <Stars value={value} onChange={onChange} size={size ?? 24} />
   </View>

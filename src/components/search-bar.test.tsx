@@ -6,7 +6,9 @@ import { renderWithProviders } from '@/test/render';
 describe('SearchBar', () => {
   it('reports what is typed', async () => {
     const onChangeText = jest.fn();
-    await renderWithProviders(<SearchBar value="" onChangeText={onChangeText} placeholder="Szukaj" />);
+    await renderWithProviders(
+      <SearchBar value="" onChangeText={onChangeText} placeholder="Szukaj" />,
+    );
     await fireEvent.changeText(screen.getByPlaceholderText('Szukaj'), 'żytni');
     expect(onChangeText).toHaveBeenCalledWith('żytni');
   });
@@ -18,7 +20,9 @@ describe('SearchBar', () => {
 
   it('clears the text with the clear button', async () => {
     const onChangeText = jest.fn();
-    await renderWithProviders(<SearchBar value="żytni" onChangeText={onChangeText} placeholder="Szukaj" />);
+    await renderWithProviders(
+      <SearchBar value="żytni" onChangeText={onChangeText} placeholder="Szukaj" />,
+    );
     await fireEvent.press(screen.getByLabelText('Wyczyść wyszukiwanie'));
     expect(onChangeText).toHaveBeenCalledWith('');
   });

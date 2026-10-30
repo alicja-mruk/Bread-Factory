@@ -10,9 +10,15 @@ type Props = Omit<ComponentProps<typeof AppText>, 'children'> & {
 
 export const StableText = ({ texts, active, style, ...rest }: Props) => {
   const longest = texts.reduce((a, b) => (b.length > a.length ? b : a), '');
+
   return (
     <View>
-      <AppText {...rest} style={[style, styles.sizer]} aria-hidden importantForAccessibility="no-hide-descendants">
+      <AppText
+        {...rest}
+        style={[style, styles.sizer]}
+        aria-hidden
+        importantForAccessibility="no-hide-descendants"
+      >
         {longest}
       </AppText>
       <AppText {...rest} style={[style, styles.visible]}>

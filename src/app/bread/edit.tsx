@@ -14,7 +14,8 @@ import { useI18n } from '@/i18n';
 const EditBread = () => {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { t } = useI18n();
-  const { loading, saving, form, set, photos, ingredients, formula, bakeLoss, save } = useBreadForm(id);
+  const { loading, saving, form, set, photos, ingredients, formula, bakeLoss, save } =
+    useBreadForm(id);
 
   if (loading) {
     return (
@@ -29,7 +30,9 @@ const EditBread = () => {
       <Stack.Screen
         options={{
           title: id ? t('nav.editBread') : t('nav.newBread'),
-          headerRight: () => <IconButton icon="close" label={t('common.cancel')} onPress={() => router.back()} />,
+          headerRight: () => (
+            <IconButton icon="close" label={t('common.cancel')} onPress={() => router.back()} />
+          ),
         }}
       />
       <PhotosSection photos={photos} />
@@ -38,7 +41,12 @@ const EditBread = () => {
       <FermentationSection form={form} set={set} />
       <BakeSection form={form} set={set} bakeLoss={bakeLoss} />
       <EvaluationSection form={form} set={set} />
-      <Button label={id ? t('edit.saveChanges') : t('edit.add')} icon="checkmark" onPress={save} loading={saving} />
+      <Button
+        label={id ? t('edit.saveChanges') : t('edit.add')}
+        icon="checkmark"
+        onPress={save}
+        loading={saving}
+      />
     </Screen>
   );
 };

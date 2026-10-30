@@ -5,19 +5,15 @@ export type TestBread = {
   photo: string;
   type: string;
   flourChips: string[];
-  /** Quick-add chip to press, or null for a custom ingredient typed by name. */
   ingredients: { chip: string | null; name: string; grams: string }[];
   starterChip: string;
   fields: Record<string, string>;
   coldProof?: boolean;
   vessel: string;
   steam?: boolean;
-  /** Stars for overall, crust, spring, crumb, aroma and flavor; 0 leaves a row empty. */
   ratings: [number, number, number, number, number, number];
   notes: string;
-  /** What the detail screen must show after saving. */
   expected: { hydration: string; bakeLoss: string; formulaRows: RegExp[] };
-  /** Search queries and whether this bread must be found by them. */
   searchHits: string[];
 };
 
@@ -39,8 +35,8 @@ export const BREADS: TestBread[] = [
     ],
     starterChip: 'Zakwas pszenny',
     fields: {
-      'Ilość zaczynu (% mąki)': '20',
-      'Temp. ciasta po wyrobieniu': '25',
+      'Ilość zaczynu': '20',
+      'Temp. ciasta': '25',
       Autoliza: '30',
       'Fermentacja główna': '4',
       'Temp. fermentacji': '24',
@@ -49,8 +45,8 @@ export const BREADS: TestBread[] = [
       Piekarnik: '240',
       'Czas pieczenia': '45',
       'Temp. wewnątrz bochenka': '96',
-      'Waga ciasta przed pieczeniem': '1000',
-      'Waga chleba po ostygnięciu': '880',
+      'Waga ciasta': '1000',
+      'Waga bochenka': '880',
     },
     coldProof: true,
     vessel: 'Garnek żeliwny',
@@ -77,14 +73,14 @@ export const BREADS: TestBread[] = [
     ],
     starterChip: 'Zakwas żytni',
     fields: {
-      'Ilość zaczynu (% mąki)': '30',
+      'Ilość zaczynu': '30',
       'Fermentacja główna': '3',
       'Temp. fermentacji': '26',
       Garowanie: '1',
       Piekarnik: '230',
       'Czas pieczenia': '60',
-      'Waga ciasta przed pieczeniem': '1200',
-      'Waga chleba po ostygnięciu': '1080',
+      'Waga ciasta': '1200',
+      'Waga bochenka': '1080',
     },
     vessel: 'Forma',
     ratings: [4, 4, 3, 4, 5, 4],
@@ -111,13 +107,13 @@ export const BREADS: TestBread[] = [
     ],
     starterChip: 'Drożdże świeże',
     fields: {
-      'Temp. ciasta po wyrobieniu': '24',
+      'Temp. ciasta': '24',
       'Fermentacja główna': '2',
       Garowanie: '2',
       Piekarnik: '180',
       'Czas pieczenia': '35',
-      'Waga ciasta przed pieczeniem': '900',
-      'Waga chleba po ostygnięciu': '820',
+      'Waga ciasta': '900',
+      'Waga bochenka': '820',
     },
     vessel: 'Forma',
     ratings: [5, 4, 5, 5, 5, 5],

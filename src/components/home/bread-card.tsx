@@ -1,7 +1,9 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
+
+import { PressableScale } from '@/components/motion/pressable-scale';
 
 import { AppText, BreadIcon, Stars } from '@/components/ui';
 import { Radius } from '@/constants/theme';
@@ -10,21 +12,36 @@ import { formatDate } from '@/lib/format';
 import { useTheme } from '@/lib/theme';
 import type { Bread } from '@/lib/types';
 
-export const BreadCard = ({ bread, width }: { bread: Bread; width: number }) => {
+type BreadCardProps = { bread: Bread; width: number };
+
+export const BreadCard = ({ bread, width }: BreadCardProps) => {
   const { colors } = useTheme();
   const { locale } = useI18n();
   const cover = bread.photos[0]?.url;
+
   return (
-    <Pressable
+    <PressableScale
+      scaleTo={0.97}
       onPress={() => router.push({ pathname: '/bread/[id]', params: { id: bread.id } })}
-      style={({ pressed }) => [
-        styles.card,
-        { width, backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.85 : 1 },
-      ]}>
+      style={[styles.card, { width, backgroundColor: colors.surface, borderColor: colors.border }]}
+    >
       {cover ? (
-        <Image source={{ uri: cover }} style={{ width: '100%', aspectRatio: 1 }} contentFit="cover" transition={150} />
+        <Image
+          source={{ uri: cover }}
+          style={{ width: '100%', aspectRatio: 1 }}
+          contentFit="cover"
+          transition={150}
+        />
       ) : (
-        <View style={{ width: '100%', aspectRatio: 1, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
+        <View
+          style={{
+            width: '100%',
+            aspectRatio: 1,
+            backgroundColor: colors.surfaceAlt,
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}
+        >
           <BreadIcon size={44} color={colors.textSecondary} />
         </View>
       )}
@@ -46,7 +63,7 @@ export const BreadCard = ({ bread, width }: { bread: Bread; width: number }) => 
         </AppText>
         <Stars value={bread.rating} size={width >= 240 ? 18 : 14} />
       </View>
-    </Pressable>
+    </PressableScale>
   );
 };
 

@@ -11,7 +11,6 @@ import { useTheme } from '@/lib/theme';
 
 type DateFieldProps = {
   label: string;
-  /** ISO date, "YYYY-MM-DD". */
   value: string;
   onChange: (iso: string) => void;
   style?: StyleProp<ViewStyle>;
@@ -34,8 +33,13 @@ export const DateField = ({ label, value, onChange, style }: DateFieldProps) => 
         onPress={() => setOpen(true)}
         style={({ pressed }) => [
           styles.box,
-          { backgroundColor: colors.surface, borderColor: colors.border, opacity: pressed ? 0.8 : 1 },
-        ]}>
+          {
+            backgroundColor: colors.surface,
+            borderColor: colors.border,
+            opacity: pressed ? 0.8 : 1,
+          },
+        ]}
+      >
         <Ionicons name="calendar-outline" size={18} color={colors.textSecondary} />
         <AppText style={{ flex: 1 }}>{shown}</AppText>
         <Ionicons name="chevron-down" size={16} color={colors.textSecondary} />

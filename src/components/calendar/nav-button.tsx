@@ -11,13 +11,18 @@ type NavButtonProps = {
 
 export const NavButton = ({ icon, label, onPress }: NavButtonProps) => {
   const { colors } = useTheme();
+
   return (
     <Pressable
       accessibilityRole="button"
       accessibilityLabel={label}
       hitSlop={6}
       onPress={onPress}
-      style={({ pressed }) => [styles.nav, { backgroundColor: pressed ? colors.surfaceAlt : 'transparent' }]}>
+      style={({ pressed }) => [
+        styles.nav,
+        { backgroundColor: pressed ? colors.surfaceAlt : 'transparent' },
+      ]}
+    >
       <Ionicons name={icon} size={icon.startsWith('play') ? 14 : 20} color={colors.text} />
     </Pressable>
   );

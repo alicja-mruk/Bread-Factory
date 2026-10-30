@@ -19,6 +19,7 @@ export const AppText = ({ variant = 'body', secondary, style, ...rest }: AppText
         : variant === 'label'
           ? Font.semibold
           : bodyFont(weight);
+
   return (
     <Text
       {...rest}
@@ -26,7 +27,6 @@ export const AppText = ({ variant = 'body', secondary, style, ...rest }: AppText
         { color: secondary ? colors.textSecondary : colors.text },
         textStyles[variant],
         style,
-        // One font family per weight, so the CSS weight must not be applied on top.
         { fontFamily: family, fontWeight: 'normal' },
       ]}
     />

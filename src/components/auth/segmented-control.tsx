@@ -6,27 +6,32 @@ import { useTheme } from '@/lib/theme';
 
 type Option<T extends string> = { value: T; label: string };
 
+type SegmentedControlProps<T extends string> = {
+  options: readonly Option<T>[];
+  value: T;
+  onChange: (value: T) => void;
+};
+
 export const SegmentedControl = <T extends string>({
   options,
   value,
   onChange,
-}: {
-  options: readonly Option<T>[];
-  value: T;
-  onChange: (value: T) => void;
-}) => {
+}: SegmentedControlProps<T>) => {
   const { colors } = useTheme();
+
   return (
     <View style={[styles.track, { backgroundColor: colors.surfaceAlt }]}>
       {options.map((option) => {
         const active = option.value === value;
+
         return (
           <Pressable
             key={option.value}
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(option.value)}
-            style={[styles.segment, active && { backgroundColor: colors.surface }]}>
+            style={[styles.segment, active && { backgroundColor: colors.surface }]}
+          >
             <AppText style={{ fontWeight: '600' }} secondary={!active}>
               {option.label}
             </AppText>

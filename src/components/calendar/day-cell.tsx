@@ -16,6 +16,7 @@ type DayCellProps = {
 
 export const DayCell = ({ day, iso, isSelected, isToday, locale, onSelect }: DayCellProps) => {
   const { colors } = useTheme();
+
   return (
     <View style={styles.cell}>
       <Pressable
@@ -28,8 +29,13 @@ export const DayCell = ({ day, iso, isSelected, isToday, locale, onSelect }: Day
           isSelected && { backgroundColor: colors.primary },
           !isSelected && isToday && { borderColor: colors.primary, borderWidth: 1.5 },
           pressed && !isSelected && { backgroundColor: colors.surfaceAlt },
-        ]}>
-        <AppText style={[{ fontSize: 15 }, isSelected && { color: colors.onPrimary, fontWeight: '700' }]}>{day}</AppText>
+        ]}
+      >
+        <AppText
+          style={[{ fontSize: 15 }, isSelected && { color: colors.onPrimary, fontWeight: '700' }]}
+        >
+          {day}
+        </AppText>
       </Pressable>
     </View>
   );

@@ -30,6 +30,7 @@ export const MonthGrid = ({ view, value, today, locale, onSelect }: MonthGridPro
       {buildMonthGrid(view.year, view.month).map((day, i) => {
         if (day === null) return <View key={`e${i}`} style={styles.cell} />;
         const iso = toIso(new Date(view.year, view.month, day));
+
         return (
           <DayCell
             key={iso}

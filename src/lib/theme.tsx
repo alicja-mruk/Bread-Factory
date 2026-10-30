@@ -1,5 +1,14 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+import * as SystemUI from 'expo-system-ui';
 import { useColorScheme } from 'react-native';
 
 import { Colors, type Palette } from '@/constants/theme';
@@ -16,7 +25,9 @@ type ThemeValue = {
 const STORAGE_KEY = 'chlebek.theme';
 const ThemeContext = createContext<ThemeValue | null>(null);
 
-export const ThemeProvider = ({ children }: { children: ReactNode }) => {
+type ThemeProviderProps = { children: ReactNode };
+
+export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   const system = useColorScheme();
   const [preference, setPreferenceState] = useState<ThemePreference>('system');
 
@@ -35,6 +46,10 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 
   const scheme = preference === 'system' ? (system === 'dark' ? 'dark' : 'light') : preference;
 
+  useEffect(() => {
+    SystemUI.setBackgroundColorAsync(Colors[scheme].background).catch(() => {});
+  }, [scheme]);
+
   const value = useMemo(
     () => ({ colors: Colors[scheme], scheme, preference, setPreference }),
     [scheme, preference, setPreference],
@@ -46,5 +61,6 @@ export const ThemeProvider = ({ children }: { children: ReactNode }) => {
 export const useTheme = () => {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
+
   return ctx;
 };

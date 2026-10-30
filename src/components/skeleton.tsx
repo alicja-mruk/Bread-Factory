@@ -1,55 +1,76 @@
-import { useEffect, useState } from 'react';
-import { Animated, StyleSheet, View, type DimensionValue, type StyleProp, type ViewStyle } from 'react-native';
+import { useEffect } from 'react';
+import {
+  StyleSheet,
+  View,
+  type DimensionValue,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
+import Animated, {
+  useAnimatedStyle,
+  useSharedValue,
+  withRepeat,
+  withSequence,
+  withTiming,
+} from 'react-native-reanimated';
 
 import { BreadIcon } from '@/components/ui';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { useTheme } from '@/lib/theme';
 
 const usePulse = () => {
-  const [pulse] = useState(() => new Animated.Value(0.45));
+  const pulse = useSharedValue(0.45);
   useEffect(() => {
-    const loop = Animated.loop(
-      Animated.sequence([
-        Animated.timing(pulse, { toValue: 1, duration: 750, useNativeDriver: true }),
-        Animated.timing(pulse, { toValue: 0.45, duration: 750, useNativeDriver: true }),
-      ]),
+    pulse.set(
+      withRepeat(
+        withSequence(withTiming(1, { duration: 750 }), withTiming(0.45, { duration: 750 })),
+        -1,
+      ),
     );
-    loop.start();
-    return () => loop.stop();
   }, [pulse]);
-  return pulse;
+
+  return useAnimatedStyle(() => ({ opacity: pulse.get() }));
 };
 
-export const Skeleton = ({
-  width = '100%',
-  height,
-  radius = Radius.sm,
-  style,
-}: {
+type SkeletonProps = {
   width?: DimensionValue;
   height: number;
   radius?: number;
   style?: StyleProp<ViewStyle>;
-}) => {
+};
+
+export const Skeleton = ({ width = '100%', height, radius = Radius.sm, style }: SkeletonProps) => {
   const { colors } = useTheme();
   const pulse = usePulse();
+
   return (
     <Animated.View
       accessibilityElementsHidden
       importantForAccessibility="no-hide-descendants"
-      style={[{ width, height, borderRadius: radius, backgroundColor: colors.border, opacity: pulse }, style]}
+      style={[
+        { width, height, borderRadius: radius, backgroundColor: colors.border },
+        style,
+        pulse,
+      ]}
     />
   );
 };
 
-export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: { columns: number; cardWidth: number; count?: number }) => {
+type BreadGridSkeletonProps = { columns: number; cardWidth: number; count?: number };
+
+export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: BreadGridSkeletonProps) => {
   const { colors } = useTheme();
+
   return (
     <View style={styles.grid}>
       {Array.from({ length: Math.max(count, columns) }, (_, i) => (
         <View
           key={i}
-          style={[styles.card, { width: cardWidth, backgroundColor: colors.surface, borderColor: colors.border }]}>
+          style={[
+            styles.card,
+            { width: cardWidth, backgroundColor: colors.surface, borderColor: colors.border },
+          ]}
+        >
           <Skeleton height={cardWidth} radius={0} />
           <View style={{ padding: 12, gap: 8 }}>
             <Skeleton height={16} width="75%" />
@@ -62,8 +83,11 @@ export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: { columns: 
   );
 };
 
-export const DetailSkeleton = ({ width }: { width: number }) => {
+type DetailSkeletonProps = { width: number };
+
+export const DetailSkeleton = ({ width }: DetailSkeletonProps) => {
   const photo = Math.min(width, MaxContentWidth);
+
   return (
     <View style={{ alignItems: 'center' }}>
       <Skeleton width={photo} height={photo} radius={0} />
@@ -72,7 +96,12 @@ export const DetailSkeleton = ({ width }: { width: number }) => {
         <Skeleton height={18} width="30%" />
         <View style={{ flexDirection: 'row', gap: 8 }}>
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} height={48} radius={Radius.pill} style={{ flex: 1, width: undefined }} />
+            <Skeleton
+              key={i}
+              height={48}
+              radius={Radius.pill}
+              style={{ flex: 1, width: undefined }}
+            />
           ))}
         </View>
         <Skeleton height={150} radius={Radius.md} />
@@ -82,20 +111,23 @@ export const DetailSkeleton = ({ width }: { width: number }) => {
   );
 };
 
-export const FormSkeleton = () => <View style={{ gap: Spacing.md }}>
-      <Skeleton height={150} radius={Radius.md} />
-      {[0, 1, 2, 3].map((i) => (
-        <View key={i} style={{ gap: 8 }}>
-          <Skeleton height={12} width={90} />
-          <Skeleton height={44} />
-        </View>
-      ))}
-    </View>;
+export const FormSkeleton = () => (
+  <View style={{ gap: Spacing.md }}>
+    <Skeleton height={150} radius={Radius.md} />
+    {[0, 1, 2, 3].map((i) => (
+      <View key={i} style={{ gap: 8 }}>
+        <Skeleton height={12} width={90} />
+        <Skeleton height={44} />
+      </View>
+    ))}
+  </View>
+);
 
 export const PulsingBread = () => {
   const pulse = usePulse();
+
   return (
-    <Animated.View style={{ opacity: pulse }}>
+    <Animated.View style={pulse}>
       <BreadIcon size={64} />
     </Animated.View>
   );

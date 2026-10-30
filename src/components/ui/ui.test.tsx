@@ -52,26 +52,28 @@ describe('Button', () => {
     expect(onPress).toHaveBeenCalledTimes(1);
   });
 
-  it('ignores presses while loading and hides the label', async () => {
+  it.each([
+    ['loading', { loading: true }],
+    ['disabled', { disabled: true }],
+  ])('ignores presses while %s', async (_state, props) => {
     const onPress = jest.fn();
-    await renderWithProviders(<Button label="Zapisz" onPress={onPress} loading />);
-    expect(screen.queryByText('Zapisz')).toBeNull();
+    await renderWithProviders(<Button label="Zapisz" onPress={onPress} {...props} />);
     await fireEvent.press(screen.getByRole('button'));
     expect(onPress).not.toHaveBeenCalled();
   });
 
-  it('ignores presses when disabled', async () => {
-    const onPress = jest.fn();
-    await renderWithProviders(<Button label="Zapisz" onPress={onPress} disabled />);
-    await fireEvent.press(screen.getByText('Zapisz'));
-    expect(onPress).not.toHaveBeenCalled();
+  it('hides the label while loading', async () => {
+    await renderWithProviders(<Button label="Zapisz" onPress={() => {}} loading />);
+    expect(screen.queryByText('Zapisz')).toBeNull();
   });
 });
 
 describe('Field', () => {
   it('shows the label, the suffix and reports typing', async () => {
     const onChangeText = jest.fn();
-    await renderWithProviders(<Field label="Waga" suffix="g" value="" onChangeText={onChangeText} placeholder="900" />);
+    await renderWithProviders(
+      <Field label="Waga" suffix="g" value="" onChangeText={onChangeText} placeholder="900" />,
+    );
     expect(screen.getByText('Waga')).toBeTruthy();
     expect(screen.getByText('g')).toBeTruthy();
     await fireEvent.changeText(screen.getByPlaceholderText('900'), '880');
@@ -79,7 +81,9 @@ describe('Field', () => {
   });
 
   it('can show a leading icon', async () => {
-    await renderWithProviders(<Field label="E-mail" icon="mail-outline" value="" onChangeText={() => {}} />);
+    await renderWithProviders(
+      <Field label="E-mail" icon="mail-outline" value="" onChangeText={() => {}} />,
+    );
     expect(screen.getByTestId('icon-mail-outline')).toBeTruthy();
   });
 });

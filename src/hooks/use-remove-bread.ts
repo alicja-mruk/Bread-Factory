@@ -9,7 +9,14 @@ export const useRemoveBread = () => {
   const { t } = useI18n();
 
   return async (bread: Bread) => {
-    if (!(await confirm(t('detail.deleteTitle'), t('detail.deleteMessage', { title: bread.title }), t('common.delete')))) return;
+    if (
+      !(await confirm(
+        t('detail.deleteTitle'),
+        t('detail.deleteMessage', { title: bread.title }),
+        t('common.delete'),
+      ))
+    )
+      return;
     try {
       await deleteBread(bread);
       router.back();

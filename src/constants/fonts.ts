@@ -1,4 +1,3 @@
-/** Font family names registered in the root layout (one family per weight, as React Native requires). */
 export const Font = {
   regular: 'DMSans_400Regular',
   medium: 'DMSans_500Medium',
@@ -13,5 +12,6 @@ export const bodyFont = (weight: string | number | undefined): string => {
   if (w >= 700) return Font.bold;
   if (w >= 600) return Font.semibold;
   if (w >= 500) return Font.medium;
+
   return Font.regular;
 };

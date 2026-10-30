@@ -12,16 +12,15 @@ const LANGUAGES: { value: Language; label: string }[] = [
   { value: 'en', label: 'English' },
 ];
 
-const OptionChips = <T extends string>({
-  options,
-  value,
-  onChange,
-}: {
+type OptionChipsProps<T extends string> = {
   options: { value: T; label: string }[];
   value: T;
   onChange: (value: T) => void;
-}) => {
+};
+
+const OptionChips = <T extends string>({ options, value, onChange }: OptionChipsProps<T>) => {
   const { colors } = useTheme();
+
   return (
     <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
       {options.map((option) => (
@@ -31,7 +30,8 @@ const OptionChips = <T extends string>({
             borderRadius: 999,
             borderWidth: 2,
             borderColor: value === option.value ? colors.primary : 'transparent',
-          }}>
+          }}
+        >
           <Chip label={option.label} onPress={() => onChange(option.value)} />
         </View>
       ))}
@@ -69,7 +69,12 @@ const Settings = () => {
           {t('settings.account')}
         </AppText>
         <AppText>{session?.user.email}</AppText>
-        <Button variant="secondary" icon="log-out-outline" label={t('settings.signOut')} onPress={() => supabase.auth.signOut()} />
+        <Button
+          variant="secondary"
+          icon="log-out-outline"
+          label={t('settings.signOut')}
+          onPress={() => supabase.auth.signOut()}
+        />
       </Card>
     </Screen>
   );

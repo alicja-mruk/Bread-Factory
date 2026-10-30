@@ -15,13 +15,16 @@ const FEATURES: { icon: IconName; key: TranslationKey }[] = [
 export const BrandPanel = () => {
   const { t } = useI18n();
   const { colors } = useTheme();
+
   return (
     <View style={[styles.panel, { backgroundColor: colors.primary }]}>
       <BrandLogo />
       <AppText variant="display" style={{ color: colors.onPrimary, fontSize: 48, lineHeight: 54 }}>
         Chlebek
       </AppText>
-      <AppText style={{ color: colors.onPrimary, fontSize: 18, opacity: 0.9, maxWidth: 420 }}>{t('signIn.tagline')}</AppText>
+      <AppText style={{ color: colors.onPrimary, fontSize: 18, opacity: 0.9, maxWidth: 420 }}>
+        {t('signIn.tagline')}
+      </AppText>
       <View style={{ gap: 16, marginTop: Spacing.lg }}>
         {FEATURES.map((f) => (
           <View key={f.key} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>

@@ -3,9 +3,7 @@ import { defineConfig, devices } from '@playwright/test';
 for (const file of ['.env', '.env.e2e']) {
   try {
     process.loadEnvFile(file);
-  } catch {
-    // The file is optional; missing values are reported by the tests that need them.
-  }
+  } catch {}
 }
 
 const PORT = 8081;

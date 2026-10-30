@@ -63,19 +63,20 @@ describe('analyzeFormula', () => {
 });
 
 describe('bakeLossPct', () => {
-  it('is the share of weight lost while baking', () => {
-    expect(bakeLossPct(1000, 880)).toBe(12);
-    expect(bakeLossPct(500, 450)).toBe(10);
+  it.each([
+    [1000, 880, 12],
+    [500, 450, 10],
+  ])('is the share of weight lost while baking (%i g to %i g)', (dough, loaf, expected) => {
+    expect(bakeLossPct(dough, loaf)).toBe(expected);
   });
 
-  it('is null when a weight is missing', () => {
-    expect(bakeLossPct(null, 450)).toBeNull();
-    expect(bakeLossPct(500, null)).toBeNull();
-  });
-
-  it('is null when the loaf is not lighter than the dough', () => {
-    expect(bakeLossPct(500, 500)).toBeNull();
-    expect(bakeLossPct(500, 520)).toBeNull();
+  it.each([
+    ['the dough weight is missing', null, 450],
+    ['the loaf weight is missing', 500, null],
+    ['the loaf weighs as much as the dough', 500, 500],
+    ['the loaf is heavier than the dough', 500, 520],
+  ])('is null when %s', (_label, dough, loaf) => {
+    expect(bakeLossPct(dough, loaf)).toBeNull();
   });
 });
 

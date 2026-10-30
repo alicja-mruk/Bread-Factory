@@ -1,5 +1,4 @@
 import { File, Paths } from 'expo-file-system';
-import * as MailComposer from 'expo-mail-composer';
 import { Asset, requestPermissionsAsync } from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
@@ -21,17 +20,24 @@ export const buildCaption = (bread: Bread): string => {
     for (const i of bread.ingredients) lines.push(`- ${i.name}${i.grams ? ` – ${i.grams} g` : ''}`);
   }
   if (bread.notes) lines.push('', bread.notes);
+
   return lines.join('\n');
 };
 
 const fileNameFor = (bread: Bread) => {
-  const slug = bread.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'bread';
+  const slug =
+    bread.title
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '') || 'bread';
+
   return `${slug}-${bread.baked_on}.jpg`;
 };
 
 const downloadToCache = async (url: string, name: string): Promise<File> => {
   const target = new File(Paths.cache, name);
   if (target.exists) target.delete();
+
   return File.downloadFileAsync(url, target);
 };
 
@@ -49,10 +55,15 @@ const triggerWebDownload = (blob: Blob, name: string) => {
 const fetchBlob = async (url: string): Promise<Blob> => {
   const res = await fetch(url);
   if (!res.ok) throw new Error(t('share.downloadFailed'));
+
   return res.blob();
 };
 
-export const sharePhoto = async (bread: Bread, photoUrl: string): Promise<void> => {
+export const sharePhoto = async (
+  bread: Bread,
+  photoUrl: string,
+  posterUri?: string,
+): Promise<void> => {
   const name = fileNameFor(bread);
 
   if (Platform.OS === 'web') {
@@ -65,23 +76,32 @@ export const sharePhoto = async (bread: Bread, photoUrl: string): Promise<void> 
       } catch (e) {
         if ((e as Error).name !== 'AbortError') throw e;
       }
+
       return;
     }
-    // Desktop browsers without file sharing: fall back to a download.
     triggerWebDownload(blob, name);
+
     return;
   }
 
   if (!(await Sharing.isAvailableAsync())) throw new Error(t('share.unavailable'));
-  const file = await downloadToCache(photoUrl, name);
-  await Sharing.shareAsync(file.uri, { mimeType: 'image/jpeg', dialogTitle: bread.title, UTI: 'public.jpeg' });
+  const uri = posterUri ?? (await downloadToCache(photoUrl, name)).uri;
+  await Sharing.shareAsync(uri, {
+    mimeType: 'image/jpeg',
+    dialogTitle: bread.title,
+    UTI: 'public.jpeg',
+  });
 };
 
-export const savePhoto = async (bread: Bread, photoUrl: string): Promise<'gallery' | 'download'> => {
+export const savePhoto = async (
+  bread: Bread,
+  photoUrl: string,
+): Promise<'gallery' | 'download'> => {
   const name = fileNameFor(bread);
 
   if (Platform.OS === 'web') {
     triggerWebDownload(await fetchBlob(photoUrl), name);
+
     return 'download';
   }
 
@@ -89,21 +109,6 @@ export const savePhoto = async (bread: Bread, photoUrl: string): Promise<'galler
   if (!permission.granted) throw new Error(t('share.permissionDenied'));
   const file = await downloadToCache(photoUrl, name);
   await Asset.create(file.uri);
+
   return 'gallery';
-};
-
-export const emailPhoto = async (bread: Bread, photoUrl: string): Promise<void> => {
-  const subject = bread.title;
-  const body = buildCaption(bread);
-
-  if (Platform.OS === 'web') {
-    // mailto: links cannot carry attachments, so the photo is downloaded as well.
-    triggerWebDownload(await fetchBlob(photoUrl), fileNameFor(bread));
-    window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    return;
-  }
-
-  if (!(await MailComposer.isAvailableAsync())) throw new Error(t('share.noMail'));
-  const file = await downloadToCache(photoUrl, fileNameFor(bread));
-  await MailComposer.composeAsync({ subject, body, attachments: [file.uri] });
 };

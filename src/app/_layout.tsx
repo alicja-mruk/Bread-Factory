@@ -1,4 +1,9 @@
-import { DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
+import {
+  DMSans_400Regular,
+  DMSans_500Medium,
+  DMSans_600SemiBold,
+  DMSans_700Bold,
+} from '@expo-google-fonts/dm-sans';
 import { Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
@@ -23,7 +28,14 @@ const RootStack = () => {
 
   if (loading) {
     return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
+      <View
+        style={{
+          flex: 1,
+          alignItems: 'center',
+          justifyContent: 'center',
+          backgroundColor: colors.background,
+        }}
+      >
         <PulsingBread />
       </View>
     );
@@ -39,11 +51,15 @@ const RootStack = () => {
           headerShadowVisible: false,
           headerTitleStyle: { fontFamily: Font.displaySemibold, fontSize: 20 },
           contentStyle: { backgroundColor: colors.background },
-        }}>
+        }}
+      >
         <Stack.Protected guard={!!session}>
           <Stack.Screen name="index" options={{ title: t('nav.home') }} />
           <Stack.Screen name="bread/[id]" options={{ title: '' }} />
-          <Stack.Screen name="bread/edit" options={{ title: t('nav.newBread'), presentation: 'modal' }} />
+          <Stack.Screen
+            name="bread/edit"
+            options={{ title: t('nav.newBread'), presentation: 'modal' }}
+          />
           <Stack.Screen name="settings" options={{ title: t('nav.settings') }} />
         </Stack.Protected>
         <Stack.Protected guard={!session}>
@@ -69,7 +85,6 @@ const RootLayout = () => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
   }, [ready]);
 
-  // A font that fails to load must not block the app: it falls back to the system font.
   if (!ready) return null;
 
   return (

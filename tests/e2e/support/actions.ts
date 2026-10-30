@@ -5,6 +5,7 @@ import type { TestBread } from './breads';
 export const credentials = () => {
   const email = process.env.E2E_EMAIL;
   const password = process.env.E2E_PASSWORD;
+
   return email && password ? { email, password } : null;
 };
 
@@ -16,9 +17,9 @@ export const signIn = async (page: Page, email: string, password: string) => {
   await expect(page.getByText('Moje chleby')).toBeVisible();
 };
 
-export const chip = (page: Page, label: string) => page.getByRole('button', { name: label, exact: true });
+export const chip = (page: Page, label: string) =>
+  page.getByRole('button', { name: label, exact: true });
 
-/** Presses the nth star row of the evaluation section (overall, crust, spring, crumb, aroma, flavor). */
 const rate = async (page: Page, row: number, stars: number) => {
   if (stars === 0) return;
   await page.getByLabel(`Ocena: ${stars} z 5`, { exact: true }).nth(row).click();
@@ -39,7 +40,8 @@ export const addBread = async (page: Page, bread: TestBread) => {
 
   for (const [i, ingredient] of bread.ingredients.entries()) {
     await chip(page, ingredient.chip ?? 'Inny składnik').click();
-    if (!ingredient.chip) await page.getByLabel(`Nazwa ${i + 1}`, { exact: true }).fill(ingredient.name);
+    if (!ingredient.chip)
+      await page.getByLabel(`Nazwa ${i + 1}`, { exact: true }).fill(ingredient.name);
     await page.getByLabel(`Ilość ${i + 1}`, { exact: true }).fill(ingredient.grams);
   }
 

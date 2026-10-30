@@ -5,7 +5,9 @@ import { renderWithProviders } from '@/test/render';
 
 describe('QuickValues', () => {
   it('shows each value with its unit', async () => {
-    await renderWithProviders(<QuickValues values={[200, 220]} current="" onPick={() => {}} unit="°C" />);
+    await renderWithProviders(
+      <QuickValues values={[200, 220]} current="" onPick={() => {}} unit="°C" />,
+    );
     expect(screen.getByText('200 °C')).toBeTruthy();
     expect(screen.getByText('220 °C')).toBeTruthy();
   });
@@ -29,7 +31,11 @@ describe('QuickText', () => {
   it('reports the label of the tapped suggestion', async () => {
     const onPick = jest.fn();
     await renderWithProviders(
-      <QuickText items={[{ key: 'a', label: 'Zakwas pszenny' }]} isUsed={() => false} onPick={onPick} />,
+      <QuickText
+        items={[{ key: 'a', label: 'Zakwas pszenny' }]}
+        isUsed={() => false}
+        onPick={onPick}
+      />,
     );
     await fireEvent.press(screen.getByText('Zakwas pszenny'));
     expect(onPick).toHaveBeenCalledWith('Zakwas pszenny');

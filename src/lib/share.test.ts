@@ -1,9 +1,7 @@
 import { buildCaption } from '@/lib/share';
 import { makeBread } from '@/test/fixtures';
 
-// The sharing modules need native code; only the caption builder is under test here.
 jest.mock('expo-file-system', () => ({ File: class {}, Paths: {} }));
-jest.mock('expo-mail-composer', () => ({}));
 jest.mock('expo-media-library', () => ({}));
 jest.mock('expo-sharing', () => ({}));
 
@@ -44,7 +42,15 @@ describe('buildCaption', () => {
   });
 
   it('skips facts that are not set', () => {
-    const caption = buildCaption({ ...bread, flour: null, weight_g: null, hydration_pct: null, oven_temp_c: null, ingredients: [], notes: null });
+    const caption = buildCaption({
+      ...bread,
+      flour: null,
+      weight_g: null,
+      hydration_pct: null,
+      oven_temp_c: null,
+      ingredients: [],
+      notes: null,
+    });
     expect(caption).toBe('Chleb wiejski\nNa zakwasie');
   });
 });

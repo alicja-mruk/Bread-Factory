@@ -15,12 +15,24 @@ export const ConfirmDialog = () => {
   return (
     <Modal visible={!!dialog} transparent animationType="fade" onRequestClose={() => close(false)}>
       <View style={styles.backdrop}>
-        <View style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        <View
+          style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        >
           <AppText variant="heading">{dialog?.title}</AppText>
           <AppText secondary>{dialog?.message}</AppText>
           <View style={{ flexDirection: 'row', gap: 8, marginTop: Spacing.sm }}>
-            <Button style={{ flex: 1 }} variant="secondary" label={t('common.cancel')} onPress={() => close(false)} />
-            <Button style={{ flex: 1 }} variant="danger" label={dialog?.confirmLabel ?? ''} onPress={() => close(true)} />
+            <Button
+              style={{ flex: 1 }}
+              variant="secondary"
+              label={t('common.cancel')}
+              onPress={() => close(false)}
+            />
+            <Button
+              style={{ flex: 1 }}
+              variant="danger"
+              label={dialog?.confirmLabel ?? ''}
+              onPress={() => close(true)}
+            />
           </View>
         </View>
       </View>

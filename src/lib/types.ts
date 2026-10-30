@@ -2,7 +2,14 @@ export type IngredientKind = 'flour' | 'water' | 'salt' | 'starter' | 'other';
 
 export type Ingredient = { name: string; grams: number | null; kind?: IngredientKind };
 
-export const BREAD_TYPES = ['sourdough', 'yeasted', 'rye', 'wholegrain', 'enriched', 'flatbread'] as const;
+export const BREAD_TYPES = [
+  'sourdough',
+  'yeasted',
+  'rye',
+  'wholegrain',
+  'enriched',
+  'flatbread',
+] as const;
 export const BAKE_VESSELS = ['dutch_oven', 'roman_pot', 'stone', 'steel', 'tin', 'tray'] as const;
 
 export type Photo = {
@@ -10,7 +17,6 @@ export type Photo = {
   bread_id: string;
   path: string;
   position: number;
-  /** Short-lived signed URL, filled in by the data layer. */
   url: string;
 };
 
@@ -18,7 +24,7 @@ export type Bread = {
   id: string;
   user_id: string;
   title: string;
-  baked_on: string; // YYYY-MM-DD
+  baked_on: string;
   flour: string | null;
   weight_g: number | null;
   hydration_pct: number | null;

@@ -54,13 +54,27 @@ const BreadDetail = () => {
     <>
       <StatTiles items={facts.highlights} />
       <FactsCard title={t('detail.overview')} facts={facts.overview} />
-      <FactsCard title={t('section.fermentation')} titleIcon="timer-outline" facts={facts.fermentation} />
+      <FactsCard
+        title={t('section.fermentation')}
+        titleIcon="timer-outline"
+        facts={facts.fermentation}
+      />
       <FactsCard title={t('section.bake')} titleIcon="fire" facts={facts.baking} />
       <TastingCard rows={facts.tasting} />
       <FormulaCard ingredients={bread.ingredients} />
-      {bread.process ? <TextCard icon="notebook-outline" label={t('detail.process')} text={bread.process} /> : null}
-      {bread.notes ? <TextCard icon="text-box-outline" label={t('detail.notes')} text={bread.notes} /> : null}
-      <Button variant="danger" icon="trash-outline" label={t('detail.delete')} onPress={() => removeBread(bread)} style={{ marginTop: 8 }} />
+      {bread.process ? (
+        <TextCard icon="notebook-outline" label={t('detail.process')} text={bread.process} />
+      ) : null}
+      {bread.notes ? (
+        <TextCard icon="text-box-outline" label={t('detail.notes')} text={bread.notes} />
+      ) : null}
+      <Button
+        variant="danger"
+        icon="trash-outline"
+        label={t('detail.delete')}
+        onPress={() => removeBread(bread)}
+        style={{ marginTop: 8 }}
+      />
     </>
   );
 
@@ -68,7 +82,11 @@ const BreadDetail = () => {
     <Stack.Screen
       options={{
         headerRight: () => (
-          <IconButton icon="create-outline" label={t('detail.edit')} onPress={() => router.push({ pathname: '/bread/edit', params: { id: bread.id } })} />
+          <IconButton
+            icon="create-outline"
+            label={t('detail.edit')}
+            onPress={() => router.push({ pathname: '/bread/edit', params: { id: bread.id } })}
+          />
         ),
       }}
     />
@@ -79,7 +97,12 @@ const BreadDetail = () => {
       <Screen maxWidth={DetailMaxWidth}>
         {editButton}
         <View style={{ flexDirection: 'row', gap: 32, alignItems: 'flex-start' }}>
-          <View style={[{ width: WIDE_PHOTO_SIZE, gap: 16 }, Platform.OS === 'web' && ({ position: 'sticky', top: 16 } as object)]}>
+          <View
+            style={[
+              { width: WIDE_PHOTO_SIZE, gap: 16 },
+              Platform.OS === 'web' && ({ position: 'sticky', top: 16 } as object),
+            ]}
+          >
             {photos}
             {actions}
           </View>

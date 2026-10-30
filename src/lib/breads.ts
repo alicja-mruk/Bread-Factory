@@ -5,7 +5,7 @@ import { t } from '@/i18n';
 import { PHOTO_BUCKET, supabase } from '@/lib/supabase';
 import type { Bread, BreadInput, Photo } from '@/lib/types';
 
-const SIGNED_URL_TTL = 60 * 60; // seconds
+const SIGNED_URL_TTL = 60 * 60;
 const MAX_PHOTO_WIDTH = 1600;
 
 type PhotoRow = Omit<Photo, 'url'>;
@@ -16,7 +16,9 @@ const withSignedUrls = async (rows: BreadRow[]): Promise<Bread[]> => {
   const urls = new Map<string, string>();
 
   if (paths.length > 0) {
-    const { data, error } = await supabase.storage.from(PHOTO_BUCKET).createSignedUrls(paths, SIGNED_URL_TTL);
+    const { data, error } = await supabase.storage
+      .from(PHOTO_BUCKET)
+      .createSignedUrls(paths, SIGNED_URL_TTL);
     if (error) throw error;
     for (const item of data ?? []) {
       if (item.path && item.signedUrl) urls.set(item.path, item.signedUrl);
@@ -40,6 +42,7 @@ export const listBreads = async (): Promise<Bread[]> => {
     .order('baked_on', { ascending: false })
     .order('created_at', { ascending: false });
   if (error) throw error;
+
   return withSignedUrls((data ?? []) as BreadRow[]);
 };
 
@@ -51,6 +54,7 @@ export const getBread = async (id: string): Promise<Bread | null> => {
     .maybeSingle();
   if (error) throw error;
   if (!data) return null;
+
   return (await withSignedUrls([data as BreadRow]))[0];
 };
 
@@ -63,15 +67,22 @@ type SaveArgs = {
   newPhotos: NewPhoto[];
 };
 
-/** Shrinks big camera photos before upload so the free storage lasts much longer. */
 const compress = async (uri: string): Promise<ArrayBuffer> => {
-  const ref = await ImageManipulator.manipulate(uri).resize({ width: MAX_PHOTO_WIDTH }).renderAsync();
+  const ref = await ImageManipulator.manipulate(uri)
+    .resize({ width: MAX_PHOTO_WIDTH })
+    .renderAsync();
   const result = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 });
   const response = await fetch(result.uri);
+
   return response.arrayBuffer();
 };
 
-export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs): Promise<string> => {
+export const saveBread = async ({
+  id,
+  input,
+  keptPhotos,
+  newPhotos,
+}: SaveArgs): Promise<string> => {
   const { data: userData, error: userError } = await supabase.auth.getUser();
   if (userError || !userData.user) throw userError ?? new Error(t('share.notSignedIn'));
   const userId = userData.user.id;
@@ -87,12 +98,21 @@ export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs):
   }
 
   if (id) {
-    const { data: existing, error } = await supabase.from('bread_photos').select('id, path').eq('bread_id', id);
+    const { data: existing, error } = await supabase
+      .from('bread_photos')
+      .select('id, path')
+      .eq('bread_id', id);
     if (error) throw error;
     const keepIds = new Set(keptPhotos.map((p) => p.id));
     const removed = (existing ?? []).filter((p) => !keepIds.has(p.id));
     if (removed.length > 0) {
-      await supabase.from('bread_photos').delete().in('id', removed.map((p) => p.id));
+      await supabase
+        .from('bread_photos')
+        .delete()
+        .in(
+          'id',
+          removed.map((p) => p.id),
+        );
       await supabase.storage.from(PHOTO_BUCKET).remove(removed.map((p) => p.path));
     }
   }
@@ -101,7 +121,9 @@ export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs):
   for (const photo of newPhotos) {
     const body = await compress(photo.uri);
     const path = `${userId}/${breadId}/${Crypto.randomUUID()}.jpg`;
-    const { error } = await supabase.storage.from(PHOTO_BUCKET).upload(path, body, { contentType: 'image/jpeg' });
+    const { error } = await supabase.storage
+      .from(PHOTO_BUCKET)
+      .upload(path, body, { contentType: 'image/jpeg' });
     if (error) throw error;
     uploaded.push({ path });
   }

@@ -1,5 +1,7 @@
 import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+
+import { PressableScale } from '@/components/motion/pressable-scale';
 
 import { AppText } from '@/components/ui/app-text';
 import type { CommunityIconName, IconName } from '@/components/ui/icons';
@@ -10,32 +12,53 @@ type ChipProps = {
   label: string;
   onPress?: () => void;
   icon?: IconName;
-  /** Icon from the Material Community set (it has cooking icons Ionicons lacks). */
   communityIcon?: CommunityIconName;
   selected?: boolean;
+  compact?: boolean;
 };
 
-export const Chip = ({ label, onPress, icon, communityIcon, selected }: ChipProps) => {
+export const Chip = ({ label, onPress, icon, communityIcon, selected, compact }: ChipProps) => {
   const { colors } = useTheme();
+
   return (
-    <Pressable
+    <PressableScale
+      scaleTo={0.93}
       accessibilityRole="button"
       accessibilityLabel={label}
       accessibilityState={{ selected: !!selected }}
       onPress={onPress}
-      style={({ pressed }) => [
+      style={[
         styles.chip,
-        { backgroundColor: selected ? colors.primary : colors.surfaceAlt, borderColor: selected ? colors.primary : colors.border, opacity: pressed ? 0.7 : 1 },
-      ]}>
+        compact && styles.compact,
+        {
+          backgroundColor: selected ? colors.primary : colors.surfaceAlt,
+          borderColor: selected ? colors.primary : colors.border,
+        },
+      ]}
+    >
       {communityIcon ? (
-        <MaterialCommunityIcons name={communityIcon} size={16} color={selected ? colors.onPrimary : colors.textSecondary} />
+        <MaterialCommunityIcons
+          name={communityIcon}
+          size={16}
+          color={selected ? colors.onPrimary : colors.textSecondary}
+        />
       ) : icon ? (
-        <Ionicons name={icon} size={14} color={selected ? colors.onPrimary : colors.textSecondary} />
+        <Ionicons
+          name={icon}
+          size={14}
+          color={selected ? colors.onPrimary : colors.textSecondary}
+        />
       ) : null}
-      <AppText variant="small" style={selected ? { color: colors.onPrimary, fontWeight: '600' } : undefined}>
+      <AppText
+        variant="small"
+        style={[
+          compact && { fontSize: 13, lineHeight: 18 },
+          selected && { color: colors.onPrimary, fontWeight: '600' },
+        ]}
+      >
         {label}
       </AppText>
-    </Pressable>
+    </PressableScale>
   );
 };
 
@@ -49,4 +72,5 @@ const styles = StyleSheet.create({
     borderRadius: Radius.pill,
     borderWidth: StyleSheet.hairlineWidth,
   },
+  compact: { paddingHorizontal: 10, paddingVertical: 4, gap: 4 },
 });

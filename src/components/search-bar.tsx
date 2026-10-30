@@ -7,15 +7,13 @@ import { Radius } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
-export const SearchBar = ({
-  value,
-  onChangeText,
-  placeholder,
-}: {
+type SearchBarProps = {
   value: string;
   onChangeText: (text: string) => void;
   placeholder: string;
-}) => {
+};
+
+export const SearchBar = ({ value, onChangeText, placeholder }: SearchBarProps) => {
   const { colors } = useTheme();
   const { t } = useI18n();
   const [focused, setFocused] = useState(false);
@@ -24,8 +22,12 @@ export const SearchBar = ({
     <View
       style={[
         styles.box,
-        { backgroundColor: colors.surfaceAlt, borderColor: focused ? colors.primary : 'transparent' },
-      ]}>
+        {
+          backgroundColor: colors.surfaceAlt,
+          borderColor: focused ? colors.primary : 'transparent',
+        },
+      ]}
+    >
       <Ionicons name="search" size={20} color={focused ? colors.primary : colors.textSecondary} />
       <TextInput
         value={value}
@@ -47,7 +49,8 @@ export const SearchBar = ({
           accessibilityRole="button"
           accessibilityLabel={t('home.clearSearch')}
           hitSlop={8}
-          onPress={() => onChangeText('')}>
+          onPress={() => onChangeText('')}
+        >
           <Ionicons name="close-circle" size={20} color={colors.textSecondary} />
         </Pressable>
       ) : null}

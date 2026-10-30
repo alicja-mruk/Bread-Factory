@@ -11,7 +11,6 @@ import { parseIso, todayIso } from '@/lib/format';
 import { useTheme } from '@/lib/theme';
 
 type CalendarDialogProps = {
-  /** Selected ISO date, "YYYY-MM-DD". */
   value: string;
   onClose: () => void;
   onSelect: (iso: string) => void;
@@ -29,12 +28,17 @@ export const CalendarDialog = ({ value, onClose, onSelect }: CalendarDialogProps
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose}>
-        {/* Swallows presses so tapping inside the card does not close it. */}
-        <Pressable style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+        {}
+        <Pressable
+          style={[styles.dialog, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        >
           <View style={styles.header}>
             <NavButton icon="play-back" label={t('date.prevYear')} onPress={() => move(-12)} />
             <NavButton icon="chevron-back" label={t('date.prevMonth')} onPress={() => move(-1)} />
-            <AppText variant="heading" style={{ flex: 1, textAlign: 'center', textTransform: 'capitalize' }}>
+            <AppText
+              variant="heading"
+              style={{ flex: 1, textAlign: 'center', textTransform: 'capitalize' }}
+            >
               {monthTitle(view.year, view.month, locale)}
             </AppText>
             <NavButton icon="chevron-forward" label={t('date.nextMonth')} onPress={() => move(1)} />
@@ -44,8 +48,18 @@ export const CalendarDialog = ({ value, onClose, onSelect }: CalendarDialogProps
           <MonthGrid view={view} value={value} today={today} locale={locale} onSelect={onSelect} />
 
           <View style={{ flexDirection: 'row', gap: 8, marginTop: Spacing.sm }}>
-            <Button style={{ flex: 1 }} variant="secondary" label={t('common.cancel')} onPress={onClose} />
-            <Button style={{ flex: 1 }} icon="today-outline" label={t('date.today')} onPress={() => onSelect(today)} />
+            <Button
+              style={{ flex: 1 }}
+              variant="secondary"
+              label={t('common.cancel')}
+              onPress={onClose}
+            />
+            <Button
+              style={{ flex: 1 }}
+              icon="today-outline"
+              label={t('date.today')}
+              onPress={() => onSelect(today)}
+            />
           </View>
         </Pressable>
       </Pressable>

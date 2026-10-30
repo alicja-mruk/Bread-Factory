@@ -8,11 +8,19 @@ import { useI18n } from '@/i18n';
 import type { Form, SetField } from '@/lib/bread-form';
 import { BREAD_TYPES } from '@/lib/types';
 
-export const BasicsSection = ({ form, set }: { form: Form; set: SetField }) => {
+type BasicsSectionProps = { form: Form; set: SetField };
+
+export const BasicsSection = ({ form, set }: BasicsSectionProps) => {
   const { t } = useI18n();
+
   return (
     <Section title={t('section.basics')} icon="information-circle-outline">
-      <Field label={t('edit.name')} value={form.title} onChangeText={(v) => set('title', v)} placeholder={t('edit.namePlaceholder')} />
+      <Field
+        label={t('edit.name')}
+        value={form.title}
+        onChangeText={(v) => set('title', v)}
+        placeholder={t('edit.namePlaceholder')}
+      />
       <View style={{ gap: 6 }}>
         <AppText variant="label" secondary>
           {t('breadType.label')}
@@ -28,7 +36,11 @@ export const BasicsSection = ({ form, set }: { form: Form; set: SetField }) => {
           ))}
         </View>
       </View>
-      <DateField label={t('edit.bakedOn')} value={form.bakedOn} onChange={(v) => set('bakedOn', v)} />
+      <DateField
+        label={t('edit.bakedOn')}
+        value={form.bakedOn}
+        onChange={(v) => set('bakedOn', v)}
+      />
     </Section>
   );
 };

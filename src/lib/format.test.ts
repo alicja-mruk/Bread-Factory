@@ -38,11 +38,10 @@ describe('iso dates', () => {
 });
 
 describe('formatDate', () => {
-  it('formats in Polish', () => {
-    expect(formatDate('2026-10-30', 'pl-PL')).toMatch(/30.*(paź|10).*2026/);
-  });
-
-  it('formats in English', () => {
-    expect(formatDate('2026-10-30', 'en-GB')).toMatch(/30.*Oct.*2026/);
+  it.each([
+    ['pl-PL', /30.*(paź|10).*2026/],
+    ['en-GB', /30.*Oct.*2026/],
+  ])('formats in %s', (locale, expected) => {
+    expect(formatDate('2026-10-30', locale)).toMatch(expected);
   });
 });

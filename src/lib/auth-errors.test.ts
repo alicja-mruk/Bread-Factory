@@ -16,7 +16,9 @@ describe('authErrorKey', () => {
   });
 
   it('prefers the error code over the message', () => {
-    expect(authErrorKey({ code: 'invalid_credentials', message: 'Failed to fetch' })).toBe('signIn.invalidCredentials');
+    expect(authErrorKey({ code: 'invalid_credentials', message: 'Failed to fetch' })).toBe(
+      'signIn.invalidCredentials',
+    );
   });
 
   it('returns null for unknown errors so the raw message is shown', () => {

@@ -44,7 +44,8 @@ test.describe.serial('breads (needs E2E_EMAIL and E2E_PASSWORD in .env.e2e)', ()
 
   test('lists all four breads on the home screen', async () => {
     await goHome(page);
-    for (const bread of BREADS) await expect(page.getByText(bread.title, { exact: true })).toBeVisible();
+    for (const bread of BREADS)
+      await expect(page.getByText(bread.title, { exact: true })).toBeVisible();
     await expect(page.getByText(new RegExp(`^${TITLE_PREFIX} `))).toHaveCount(BREADS.length);
   });
 
@@ -53,7 +54,9 @@ test.describe.serial('breads (needs E2E_EMAIL and E2E_PASSWORD in .env.e2e)', ()
     await page.reload();
     const photo = page.locator('img').first();
     await expect(photo).toBeVisible();
-    await expect.poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement) => img.naturalWidth))
+      .toBeGreaterThan(0);
   });
 
   test('finds breads by name, flour and ingredient', async () => {
@@ -63,7 +66,10 @@ test.describe.serial('breads (needs E2E_EMAIL and E2E_PASSWORD in .env.e2e)', ()
     for (const [index, bread] of BREADS.entries()) {
       for (const query of bread.searchHits) {
         await search.fill(query);
-        await expect(page.getByText(bread.title, { exact: true }), `"${query}" finds ${bread.title}`).toBeVisible();
+        await expect(
+          page.getByText(bread.title, { exact: true }),
+          `"${query}" finds ${bread.title}`,
+        ).toBeVisible();
         for (const [otherIndex, other] of BREADS.entries()) {
           if (otherIndex === index || other.searchHits.includes(query)) continue;
           if (['zakwas', 'typ 650'].includes(query)) continue;

@@ -8,7 +8,6 @@ module.exports = defineConfig([
     ignores: ['dist/*'],
   },
   {
-    // The project style is `const name = () => {}` instead of `function name() {}`.
     files: ['src/**/*.{ts,tsx}'],
     plugins: { 'prefer-arrow-functions': preferArrowFunctions },
     rules: {
@@ -16,8 +15,16 @@ module.exports = defineConfig([
     },
   },
   {
-    // Jest mock factories must use require() because they run before imports are available.
-    files: ['src/test/setup.ts'],
+    files: ['src/**/*.{ts,tsx}', 'tests/**/*.ts'],
+    rules: {
+      'padding-line-between-statements': [
+        'error',
+        { blankLine: 'always', prev: '*', next: 'return' },
+      ],
+    },
+  },
+  {
+    files: ['src/test/setup.ts', 'src/**/*.test.{ts,tsx}'],
     rules: { '@typescript-eslint/no-require-imports': 'off' },
   },
 ]);

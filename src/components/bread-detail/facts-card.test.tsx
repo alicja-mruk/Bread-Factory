@@ -25,12 +25,19 @@ describe('FactsCard', () => {
   });
 
   it('renders nothing when no row has a value', async () => {
-    await renderWithProviders(<FactsCard title="Pieczenie" facts={[{ label: 'Para', value: null, icon: 'steam' }]} />);
+    await renderWithProviders(
+      <FactsCard title="Pieczenie" facts={[{ label: 'Para', value: null, icon: 'steam' }]} />,
+    );
     expect(screen.queryByText('Pieczenie')).toBeNull();
   });
 
   it('works without a title', async () => {
-    await renderWithProviders(<FactsCard title={null} facts={[{ label: 'Rodzaj', value: 'Żytni', icon: 'bread-slice-outline' }]} />);
+    await renderWithProviders(
+      <FactsCard
+        title={null}
+        facts={[{ label: 'Rodzaj', value: 'Żytni', icon: 'bread-slice-outline' }]}
+      />,
+    );
     expect(screen.getByText('Żytni')).toBeTruthy();
   });
 });

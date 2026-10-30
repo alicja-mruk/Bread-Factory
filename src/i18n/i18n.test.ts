@@ -33,18 +33,24 @@ describe('dictionaries', () => {
 });
 
 describe('translate', () => {
-  it('returns the text for the language', () => {
-    expect(translate('pl', 'nav.home')).toBe('Moje chleby');
-    expect(translate('en', 'nav.home')).toBe('My breads');
+  it.each([
+    ['pl', 'Moje chleby'],
+    ['en', 'My breads'],
+  ] as const)('returns the %s text', (language, expected) => {
+    expect(translate(language, 'nav.home')).toBe(expected);
   });
 
-  it('fills in parameters', () => {
-    expect(translate('pl', 'common.stars', { n: 4 })).toBe('Ocena: 4 z 5');
-    expect(translate('en', 'detail.deleteMessage', { title: 'Rye' })).toContain('"Rye"');
-  });
-
-  it('replaces a parameter used more than once', () => {
-    expect(translate('en', 'share.bake', { min: 45, temp: 240 })).toBe('Baked 45 min at 240 °C');
+  it.each([
+    ['pl', 'common.stars', { n: 4 }, 'Ocena: 4 z 5'],
+    ['en', 'share.bake', { min: 45, temp: 240 }, 'Baked 45 min at 240 °C'],
+    [
+      'en',
+      'detail.deleteMessage',
+      { title: 'Rye' },
+      '"Rye" and its photos will be removed for good.',
+    ],
+  ] as const)('fills in the parameters in %s %s', (language, key, params, expected) => {
+    expect(translate(language, key, params)).toBe(expected);
   });
 
   it('uses Polish by default outside React', () => {
@@ -63,17 +69,28 @@ describe('keys built from constants', () => {
   const keys = new Set(Object.keys(pl));
 
   it('has a label for every bread type and baking vessel', () => {
-    for (const type of BREAD_TYPES) expect([type, keys.has(`breadType.${type}`)]).toEqual([type, true]);
-    for (const vessel of BAKE_VESSELS) expect([vessel, keys.has(`vessel.${vessel}`)]).toEqual([vessel, true]);
+    for (const type of BREAD_TYPES)
+      expect([type, keys.has(`breadType.${type}`)]).toEqual([type, true]);
+    for (const vessel of BAKE_VESSELS)
+      expect([vessel, keys.has(`vessel.${vessel}`)]).toEqual([vessel, true]);
   });
 
   it('has a label for every suggestion chip', () => {
     for (const k of FLOUR_PRESETS) expect([k, keys.has(`preset.flour.${k}`)]).toEqual([k, true]);
-    for (const k of STARTER_PRESETS) expect([k, keys.has(`preset.starter.${k}`)]).toEqual([k, true]);
-    for (const k of PROCESS_PRESETS) expect([k, keys.has(`preset.process.${k}`)]).toEqual([k, true]);
+    for (const k of STARTER_PRESETS)
+      expect([k, keys.has(`preset.starter.${k}`)]).toEqual([k, true]);
+    for (const k of PROCESS_PRESETS)
+      expect([k, keys.has(`preset.process.${k}`)]).toEqual([k, true]);
   });
 
   it('has an icon for every rating', () => {
-    expect(Object.keys(RATING_ICONS).sort()).toEqual(['aroma', 'crumb', 'crust', 'flavor', 'overall', 'spring']);
+    expect(Object.keys(RATING_ICONS).sort()).toEqual([
+      'aroma',
+      'crumb',
+      'crust',
+      'flavor',
+      'overall',
+      'spring',
+    ]);
   });
 });

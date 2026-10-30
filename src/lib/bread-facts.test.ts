@@ -2,7 +2,8 @@ import { translate } from '@/i18n';
 import { buildFactGroups, type Fact } from '@/lib/bread-facts';
 import { makeBread } from '@/test/fixtures';
 
-const t = (key: Parameters<typeof translate>[1], params?: Record<string, string | number>) => translate('pl', key, params);
+const t = (key: Parameters<typeof translate>[1], params?: Record<string, string | number>) =>
+  translate('pl', key, params);
 const byLabel = (facts: Fact[]) => Object.fromEntries(facts.map((f) => [f.label, f.value]));
 
 describe('buildFactGroups', () => {
@@ -49,12 +50,22 @@ describe('buildFactGroups', () => {
   });
 
   it('leaves out highlights that were not filled in', () => {
-    const sparse = buildFactGroups(makeBread({ hydration_pct: null, bake_minutes: null, oven_temp_c: null }), t, 'pl-PL');
+    const sparse = buildFactGroups(
+      makeBread({ hydration_pct: null, bake_minutes: null, oven_temp_c: null }),
+      t,
+      'pl-PL',
+    );
     expect(sparse.highlights.map((h) => h.key)).toEqual(['weight']);
   });
 
   it('lists the ratings in the order crust, spring, crumb, aroma, flavor', () => {
-    expect(groups.tasting.map(([kind]) => kind)).toEqual(['crust', 'spring', 'crumb', 'aroma', 'flavor']);
+    expect(groups.tasting.map(([kind]) => kind)).toEqual([
+      'crust',
+      'spring',
+      'crumb',
+      'aroma',
+      'flavor',
+    ]);
     expect(groups.tasting[0][2]).toBe(5);
   });
 

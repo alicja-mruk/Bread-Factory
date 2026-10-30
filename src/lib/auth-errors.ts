@@ -13,5 +13,6 @@ export const authErrorKey = (error: AuthErrorLike): TranslationKey | null => {
   const byCode = error.code ? CODE_KEYS.get(error.code) : undefined;
   if (byCode) return byCode;
   if (/fetch|network/i.test(error.message)) return 'signIn.network';
+
   return null;
 };

@@ -5,6 +5,7 @@ import { useTheme } from '@/lib/theme';
 
 export const BrandLogo = () => {
   const { colors } = useTheme();
+
   return (
     <View style={[styles.logo, { backgroundColor: colors.onPrimary }]}>
       <BreadIcon size={44} color={colors.primary} />

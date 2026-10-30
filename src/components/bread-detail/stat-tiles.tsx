@@ -1,19 +1,26 @@
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { View } from 'react-native';
+import Animated from 'react-native-reanimated';
+
+import { stagger } from '@/components/motion/enter';
 
 import { AppText } from '@/components/ui';
 import { Radius } from '@/constants/theme';
 import type { Highlight } from '@/lib/bread-facts';
 import { useTheme } from '@/lib/theme';
 
-export const StatTiles = ({ items }: { items: Highlight[] }) => {
+type StatTilesProps = { items: Highlight[] };
+
+export const StatTiles = ({ items }: StatTilesProps) => {
   const { colors } = useTheme();
   if (items.length === 0) return null;
+
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
-      {items.map((item) => (
-        <View
+      {items.map((item, i) => (
+        <Animated.View
           key={item.key}
+          entering={stagger(i, 80)}
           style={{
             flexGrow: 1,
             flexBasis: 140,
@@ -23,7 +30,8 @@ export const StatTiles = ({ items }: { items: Highlight[] }) => {
             borderWidth: 1,
             borderColor: colors.border,
             backgroundColor: colors.surface,
-          }}>
+          }}
+        >
           <View
             style={{
               width: 38,
@@ -32,7 +40,8 @@ export const StatTiles = ({ items }: { items: Highlight[] }) => {
               alignItems: 'center',
               justifyContent: 'center',
               backgroundColor: colors.surfaceAlt,
-            }}>
+            }}
+          >
             <MaterialCommunityIcons name={item.icon} size={22} color={colors.primary} />
           </View>
           <View style={{ gap: 2 }}>
@@ -43,7 +52,7 @@ export const StatTiles = ({ items }: { items: Highlight[] }) => {
               {item.label}
             </AppText>
           </View>
-        </View>
+        </Animated.View>
       ))}
     </View>
   );

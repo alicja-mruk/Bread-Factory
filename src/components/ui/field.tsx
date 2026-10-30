@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ReactNode } from 'react';
+import type { ComponentRef, ReactNode, Ref } from 'react';
 import {
   Platform,
   StyleSheet,
@@ -16,23 +16,48 @@ import { Font } from '@/constants/fonts';
 import { Radius } from '@/constants/theme';
 import { useTheme } from '@/lib/theme';
 
+export type FieldInputRef = ComponentRef<typeof TextInput>;
+
 type FieldProps = TextInputProps & {
   label: string;
   suffix?: string;
   icon?: IconName;
   right?: ReactNode;
+  inputRef?: Ref<FieldInputRef>;
 };
 
-export const Field = ({ label, suffix, icon, right, multiline, style, ...rest }: FieldProps) => {
+export const Field = ({
+  label,
+  suffix,
+  icon,
+  right,
+  inputRef,
+  multiline,
+  style,
+  ...rest
+}: FieldProps) => {
   const { colors } = useTheme();
+
   return (
     <View style={[{ gap: 6, minWidth: 0 }, style as StyleProp<ViewStyle>]}>
-      <AppText variant="label" secondary>
-        {label}
-      </AppText>
-      <View style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        {icon ? <Ionicons name={icon} size={18} color={colors.textSecondary} style={{ marginRight: 10 }} /> : null}
+      {label ? (
+        <AppText variant="label" secondary numberOfLines={1}>
+          {label}
+        </AppText>
+      ) : null}
+      <View
+        style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}
+      >
+        {icon ? (
+          <Ionicons
+            name={icon}
+            size={18}
+            color={colors.textSecondary}
+            style={{ marginRight: 10 }}
+          />
+        ) : null}
         <TextInput
+          ref={inputRef}
           accessibilityLabel={label || undefined}
           {...rest}
           multiline={multiline}

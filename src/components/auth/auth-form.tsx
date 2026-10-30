@@ -1,17 +1,34 @@
+import { useRef } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { NotConfiguredNotice } from '@/components/auth/not-configured-notice';
 import { PasswordField } from '@/components/auth/password-field';
 import { SegmentedControl } from '@/components/auth/segmented-control';
 import { StableText } from '@/components/auth/stable-text';
-import { Button, Field } from '@/components/ui';
+import { Button, Field, type FieldInputRef } from '@/components/ui';
 import type { AuthFormState, AuthMode } from '@/hooks/use-auth-form';
 import { useI18n } from '@/i18n';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
-export const AuthForm = ({ form }: { form: AuthFormState }) => {
+type AuthFormProps = { form: AuthFormState };
+
+export const AuthForm = ({ form }: AuthFormProps) => {
   const { t } = useI18n();
-  const { mode, setMode, email, setEmail, password, setPassword, showPassword, toggleShowPassword, busy, submit } = form;
+
+  const {
+    mode,
+    setMode,
+    email,
+    setEmail,
+    password,
+    setPassword,
+    showPassword,
+    toggleShowPassword,
+    busy,
+    submit,
+  } = form;
+  const passwordRef = useRef<FieldInputRef>(null);
+
   const isSignIn = mode === 'in';
   const options: { value: AuthMode; label: string }[] = [
     { value: 'in', label: t('signIn.submitIn') },
@@ -29,7 +46,11 @@ export const AuthForm = ({ form }: { form: AuthFormState }) => {
           texts={[t('signIn.title.in'), t('signIn.title.up')]}
           active={isSignIn ? 0 : 1}
         />
-        <StableText secondary texts={[t('signIn.subtitle.in'), t('signIn.subtitle.up')]} active={isSignIn ? 0 : 1} />
+        <StableText
+          secondary
+          texts={[t('signIn.subtitle.in'), t('signIn.subtitle.up')]}
+          active={isSignIn ? 0 : 1}
+        />
       </View>
 
       {!isSupabaseConfigured ? <NotConfiguredNotice /> : null}
@@ -44,8 +65,12 @@ export const AuthForm = ({ form }: { form: AuthFormState }) => {
         keyboardType="email-address"
         autoComplete="email"
         textContentType="emailAddress"
+        returnKeyType="next"
+        submitBehavior="submit"
+        onSubmitEditing={() => passwordRef.current?.focus()}
       />
       <PasswordField
+        inputRef={passwordRef}
         value={password}
         onChangeText={setPassword}
         onSubmitEditing={submit}

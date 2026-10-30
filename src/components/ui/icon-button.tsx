@@ -1,5 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+
+import { PressableScale } from '@/components/motion/pressable-scale';
 
 import type { IconName } from '@/components/ui/icons';
 import { useTheme } from '@/lib/theme';
@@ -14,15 +16,18 @@ type IconButtonProps = {
 
 export const IconButton = ({ icon, onPress, label, color, size = 22 }: IconButtonProps) => {
   const { colors } = useTheme();
+
   return (
-    <Pressable
+    <PressableScale
+      scaleTo={0.85}
       accessibilityLabel={label}
       accessibilityRole="button"
       hitSlop={8}
       onPress={onPress}
-      style={({ pressed }) => [styles.iconButton, { opacity: pressed ? 0.6 : 1 }]}>
+      style={styles.iconButton}
+    >
       <Ionicons name={icon} size={size} color={color ?? colors.text} />
-    </Pressable>
+    </PressableScale>
   );
 };
 

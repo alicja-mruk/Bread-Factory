@@ -1,29 +1,34 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, StyleSheet } from 'react-native';
+import { StyleSheet } from 'react-native';
+import Animated, { ZoomIn } from 'react-native-reanimated';
 
+import { PressableScale } from '@/components/motion/pressable-scale';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
 export const AddBreadButton = () => {
   const { colors } = useTheme();
   const { t } = useI18n();
+
   return (
-    <Pressable
-      accessibilityLabel={t('home.add')}
-      accessibilityRole="button"
-      onPress={() => router.push('/bread/edit')}
-      style={({ pressed }) => [styles.fab, { backgroundColor: colors.primary, opacity: pressed ? 0.85 : 1 }]}>
-      <Ionicons name="add" size={32} color={colors.onPrimary} />
-    </Pressable>
+    <Animated.View entering={ZoomIn.delay(350).springify().damping(14)} style={styles.position}>
+      <PressableScale
+        scaleTo={0.9}
+        accessibilityLabel={t('home.add')}
+        accessibilityRole="button"
+        onPress={() => router.push('/bread/edit')}
+        style={[styles.fab, { backgroundColor: colors.primary }]}
+      >
+        <Ionicons name="add" size={32} color={colors.onPrimary} />
+      </PressableScale>
+    </Animated.View>
   );
 };
 
 const styles = StyleSheet.create({
+  position: { position: 'absolute', right: 24, bottom: 32 },
   fab: {
-    position: 'absolute',
-    right: 24,
-    bottom: 32,
     width: 60,
     height: 60,
     borderRadius: 30,

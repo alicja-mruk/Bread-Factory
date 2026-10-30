@@ -7,6 +7,7 @@ import { renderWithProviders } from '@/test/render';
 const setup = async (value = '2026-10-30') => {
   const onChange = jest.fn();
   await renderWithProviders(<DateField label="Data wypieku" value={value} onChange={onChange} />);
+
   return { onChange };
 };
 
@@ -74,7 +75,11 @@ describe('DateField', () => {
   it('marks the chosen day as selected', async () => {
     await setup();
     await openCalendar();
-    expect(screen.getByLabelText(/^30 paź 2026$/).props.accessibilityState).toEqual({ selected: true });
-    expect(screen.getByLabelText(/^29 paź 2026$/).props.accessibilityState).toEqual({ selected: false });
+    expect(screen.getByLabelText(/^30 paź 2026$/).props.accessibilityState).toEqual({
+      selected: true,
+    });
+    expect(screen.getByLabelText(/^29 paź 2026$/).props.accessibilityState).toEqual({
+      selected: false,
+    });
   });
 });

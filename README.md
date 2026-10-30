@@ -1,6 +1,6 @@
 # Chlebek
 
-A bread journal for bakers. Add photos of every loaf together with flour, ingredients, process, weight, oven settings and star ratings. Share the photos to WhatsApp/Instagram, save them, or e-mail them. Runs on iOS, Android and the web from one Expo codebase.
+A bread journal for bakers. Add photos of every loaf together with flour, ingredients, process, weight, oven settings and star ratings. Share the photos to WhatsApp/Instagram, or save them. Runs on iOS, Android and the web from one Expo codebase.
 
 ## Features
 
@@ -14,7 +14,7 @@ A bread journal for bakers. Add photos of every loaf together with flour, ingred
 - Search by name, flour or ingredient
 - Polish (default) and English, switchable in Settings; add more languages by copying `src/i18n/en.ts`
 - Light / dark / system theme (Settings)
-- Share (system share sheet, with caption), Save to gallery / download, E-mail with the photo attached
+- Share (system share sheet, with caption), Save to gallery / download
 - Sign-in with e-mail and password; each baker sees only their own breads
 
 ## Cloud backend: Supabase (free)
@@ -76,7 +76,6 @@ npm run e2e:ui       # interactive runner
 | --- | --- | --- |
 | Share | Native share sheet (WhatsApp, Instagram, Messages ...) | Web Share API with the image on phones; downloads the photo on desktop browsers that cannot share files |
 | Save | Saves to the photo gallery | Downloads the file |
-| E-mail | Mail composer with the photo attached | Downloads the photo and opens your mail app with the text (browsers cannot attach files to `mailto:`) |
 
 ## Hosting the web version
 

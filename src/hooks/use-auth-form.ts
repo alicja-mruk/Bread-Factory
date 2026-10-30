@@ -30,7 +30,10 @@ export const useAuthForm = () => {
     } catch (e) {
       const error = e as AuthErrorLike;
       const key = authErrorKey(error);
-      notify(t(mode === 'in' ? 'signIn.failedIn' : 'signIn.failedUp'), key ? t(key) : error.message);
+      notify(
+        t(mode === 'in' ? 'signIn.failedIn' : 'signIn.failedUp'),
+        key ? t(key) : error.message,
+      );
     } finally {
       setBusy(false);
     }

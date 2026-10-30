@@ -9,13 +9,16 @@ import { useTheme } from '@/lib/theme';
 export const Hero = () => {
   const { t } = useI18n();
   const { colors } = useTheme();
+
   return (
     <View style={[styles.hero, { backgroundColor: colors.primary }]}>
       <BrandLogo />
       <AppText variant="display" style={{ color: colors.onPrimary, fontSize: 38, lineHeight: 44 }}>
         Chlebek
       </AppText>
-      <AppText style={{ color: colors.onPrimary, opacity: 0.9, textAlign: 'center' }}>{t('signIn.tagline')}</AppText>
+      <AppText style={{ color: colors.onPrimary, opacity: 0.9, textAlign: 'center' }}>
+        {t('signIn.tagline')}
+      </AppText>
     </View>
   );
 };

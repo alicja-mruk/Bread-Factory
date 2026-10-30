@@ -88,26 +88,35 @@ describe('formToInput', () => {
     const bread = makeBread();
     const input = formToInput(form, ingredients, null);
     const { photos, id, user_id, created_at, ...stored } = bread;
-    void photos; void id; void user_id; void created_at;
+    void photos;
+    void id;
+    void user_id;
+    void created_at;
     expect(input).toEqual(stored);
   });
 
-  it('uses the calculated hydration when none is typed', () => {
-    const input = formToInput({ ...form, hydration: '' }, ingredients, 70);
-    expect(input.hydration_pct).toBe(70);
+  it.each([
+    ['uses the calculated hydration when none is typed', '', 70, 70],
+    ['prefers a typed hydration over the calculated one', '75', 70, 75],
+    ['keeps a typed hydration when nothing could be calculated', '68', null, 68],
+    ['stores no hydration when nothing is known', '', null, null],
+  ])('%s', (_label, typed, computed, expected) => {
+    expect(formToInput({ ...form, hydration: typed }, ingredients, computed).hydration_pct).toBe(
+      expected,
+    );
   });
 
-  it('prefers a typed hydration over the calculated one', () => {
-    const input = formToInput({ ...form, hydration: '75' }, ingredients, 70);
-    expect(input.hydration_pct).toBe(75);
+  it('trims the title', () => {
+    expect(formToInput({ ...form, title: '  Żytni  ' }, ingredients, null).title).toBe('Żytni');
   });
 
-  it('stores empty text fields as null and trims the title', () => {
-    const input = formToInput({ ...form, title: '  Żytni  ', notes: '  ', process: '', flour: ' ' }, ingredients, null);
-    expect(input.title).toBe('Żytni');
-    expect(input.notes).toBeNull();
-    expect(input.process).toBeNull();
-    expect(input.flour).toBeNull();
+  it.each([
+    ['notes', 'notes', '  '],
+    ['process', 'process', ''],
+    ['flour', 'flour', ' '],
+  ] as const)('stores blank %s as null', (field, key, blank) => {
+    const input = formToInput({ ...form, [field]: blank }, ingredients, null);
+    expect(input[key]).toBeNull();
   });
 
   it('accepts decimal commas in numbers', () => {

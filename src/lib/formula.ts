@@ -18,6 +18,7 @@ export const analyzeFormula = (ingredients: Ingredient[]): Formula => {
   const water = sum('water');
   const salt = sum('salt');
   const pct = (grams: number | null) => (grams && flour > 0 ? round1((grams / flour) * 100) : null);
+
   return {
     flour,
     water,
@@ -30,6 +31,7 @@ export const analyzeFormula = (ingredients: Ingredient[]): Formula => {
 
 export const bakeLossPct = (doughG: number | null, loafG: number | null): number | null => {
   if (!doughG || !loafG || doughG <= loafG) return null;
+
   return round1(((doughG - loafG) / doughG) * 100);
 };
 
@@ -37,8 +39,14 @@ export const inferKind = (name: string): IngredientKind | null => {
   const n = name.trim().toLowerCase();
   if (!n) return null;
   if (/zakwas|zaczyn|poolish|biga|levain|starter|sourdough/.test(n)) return 'starter';
-  if (/\bm[aą]k|flour|\btyp\s*\d|pszenn|żytni|razow|orkisz|graham|owsian|kukurydzian|gryczan|wheat|rye\b|spelt/.test(n)) return 'flour';
+  if (
+    /\bm[aą]k|flour|\btyp\s*\d|pszenn|żytni|razow|orkisz|graham|owsian|kukurydzian|gryczan|wheat|rye\b|spelt/.test(
+      n,
+    )
+  )
+    return 'flour';
   if (/\bwod|water/.test(n)) return 'water';
   if (/\bs[oó]l\b|salt/.test(n)) return 'salt';
+
   return null;
 };

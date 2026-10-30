@@ -30,7 +30,6 @@ export const useFeedback = create<FeedbackState>((set, get) => ({
   push: (toast) => set((s) => ({ toasts: [...s.toasts.slice(-2), { ...toast, id: nextId++ }] })),
   dismiss: (id) => set((s) => ({ toasts: s.toasts.filter((x) => x.id !== id) })),
   openDialog: (request) => {
-    // Only one dialog at a time: a pending one is treated as cancelled.
     get().dialog?.resolve(false);
     set({ dialog: request });
   },
@@ -44,5 +43,11 @@ export const notify = (title: string, message?: string, kind: ToastKind = 'error
   useFeedback.getState().push({ kind, title, message });
 };
 
-export const confirm = (title: string, message: string, confirmLabel = t('common.ok')): Promise<boolean> =>
-  new Promise((resolve) => useFeedback.getState().openDialog({ title, message, confirmLabel, resolve }));
+export const confirm = (
+  title: string,
+  message: string,
+  confirmLabel = t('common.ok'),
+): Promise<boolean> =>
+  new Promise((resolve) =>
+    useFeedback.getState().openDialog({ title, message, confirmLabel, resolve }),
+  );

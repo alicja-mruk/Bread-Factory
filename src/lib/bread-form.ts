@@ -5,11 +5,9 @@ import type { Bread, BreadInput, Ingredient, IngredientKind } from '@/lib/types'
 export type IngredientRow = {
   name: string;
   grams: string;
-  /** How the row counts in the baker's percentages; set by the quick-add button or guessed from the name. */
   kind: IngredientKind;
 };
 
-/** Every number is kept as typed text until the form is saved. */
 export type Form = {
   title: string;
   bakedOn: string;
@@ -46,7 +44,6 @@ export type SetField = <K extends keyof Form>(key: K, value: Form[K]) => void;
 
 const text = (n: number | null) => (n === null || n === undefined ? '' : String(n));
 
-/** A function (not a constant) so the bake date is today's date at the time the form opens. */
 export const createEmptyForm = (): Form => ({
   title: '',
   bakedOn: todayIso(),
@@ -114,19 +111,23 @@ export const breadToForm = (b: Bread): { form: Form; ingredients: IngredientRow[
   ingredients: b.ingredients.map((i) => ({
     name: i.name,
     grams: text(i.grams),
-    // Breads saved before types existed: guess from the name.
     kind: i.kind ?? inferKind(i.name) ?? 'other',
   })),
 });
 
 export const ingredientRowsToIngredients = (rows: IngredientRow[]): Ingredient[] =>
-  rows.filter((i) => i.name.trim()).map((i) => ({ name: i.name.trim(), grams: parseNumber(i.grams), kind: i.kind }));
+  rows
+    .filter((i) => i.name.trim())
+    .map((i) => ({ name: i.name.trim(), grams: parseNumber(i.grams), kind: i.kind }));
 
 export const ingredientRowsToFormula = (rows: IngredientRow[]): Ingredient[] =>
   rows.map((i) => ({ name: i.name, grams: parseNumber(i.grams), kind: i.kind }));
 
-/** Builds what is stored. A typed hydration wins over the one calculated from the ingredient list. */
-export const formToInput = (form: Form, ingredients: IngredientRow[], computedHydration: number | null): BreadInput => ({
+export const formToInput = (
+  form: Form,
+  ingredients: IngredientRow[],
+  computedHydration: number | null,
+): BreadInput => ({
   title: form.title.trim(),
   baked_on: form.bakedOn,
   bread_type: form.breadType,

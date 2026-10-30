@@ -10,5 +10,6 @@ type BreadIconProps = {
 
 export const BreadIcon = ({ size = 40, color, name = 'bread-slice' }: BreadIconProps) => {
   const { colors } = useTheme();
+
   return <MaterialCommunityIcons name={name} size={size} color={color ?? colors.primary} />;
 };

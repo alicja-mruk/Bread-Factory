@@ -14,14 +14,20 @@ type ScreenProps = {
 export const Screen = ({ children, scroll = true, padded = true, maxWidth }: ScreenProps) => {
   const { colors } = useTheme();
   const inner = (
-    <View style={[styles.content, maxWidth ? { maxWidth } : null, padded && { padding: Spacing.md }]}>{children}</View>
+    <View
+      style={[styles.content, maxWidth ? { maxWidth } : null, padded && { padding: Spacing.md }]}
+    >
+      {children}
+    </View>
   );
+
   return scroll ? (
     <ScrollView
       style={{ backgroundColor: colors.background }}
       contentContainerStyle={styles.scroll}
       keyboardShouldPersistTaps="handled"
-      contentInsetAdjustmentBehavior="automatic">
+      contentInsetAdjustmentBehavior="automatic"
+    >
       {inner}
     </ScrollView>
   ) : (

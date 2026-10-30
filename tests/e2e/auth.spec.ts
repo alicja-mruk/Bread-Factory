@@ -27,7 +27,6 @@ test.describe('sign-in screen', () => {
 
     const signIn = await measure('Zaloguj się');
     await page.getByRole('tab', { name: 'Załóż konto' }).click();
-    // StableText keeps an invisible copy of the longest title for sizing; the visible one comes last.
     await expect(page.getByText('Dołącz do Chlebka').last()).toBeVisible();
     const register = await measure('Załóż konto');
 
@@ -45,6 +44,24 @@ test.describe('sign-in screen', () => {
     await openSignIn(page);
     await page.getByRole('button', { name: 'Zaloguj się', exact: true }).click();
     await expect(page.getByRole('alert')).toContainText('Podaj e-mail i hasło');
+  });
+
+  test('keeps the error toast near the top while it appears', async ({ page }) => {
+    await openSignIn(page);
+    await page.getByRole('button', { name: 'Zaloguj się', exact: true }).click();
+    const toast = page.getByRole('alert');
+    await expect(toast).toBeVisible();
+
+    const viewport = page.viewportSize()!;
+    for (let sample = 0; sample < 12; sample++) {
+      const box = await toast.boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.y).toBeLessThan(160);
+      expect(box!.y).toBeGreaterThan(-60);
+      expect(box!.x).toBeGreaterThanOrEqual(0);
+      expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width + 1);
+      await page.waitForTimeout(60);
+    }
   });
 
   test('shows an error message for an account that does not exist', async ({ page }) => {
@@ -73,6 +90,28 @@ test.describe('sign-in screen', () => {
     await emailField(page).fill('ktos@example.com');
     await page.getByRole('tab', { name: 'Załóż konto' }).click();
     await expect(emailField(page)).toHaveValue('ktos@example.com');
+  });
+
+  test('moves to the password field when Enter is pressed in the e-mail field', async ({
+    page,
+  }) => {
+    await openSignIn(page);
+    await emailField(page).fill('ktos@example.com');
+    await emailField(page).press('Enter');
+    await expect(passwordField(page)).toBeFocused();
+    await expect(page.getByRole('alert')).toHaveCount(0);
+  });
+
+  test('switches between the light and dark theme, and remembers it', async ({ page }) => {
+    await openSignIn(page);
+    await page.getByRole('button', { name: 'Włącz ciemny motyw' }).click();
+    await expect(page.getByRole('button', { name: 'Włącz jasny motyw' })).toBeVisible();
+
+    await page.reload();
+    await expect(page.getByRole('button', { name: 'Włącz jasny motyw' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Włącz jasny motyw' }).click();
+    await expect(page.getByRole('button', { name: 'Włącz ciemny motyw' })).toBeVisible();
   });
 
   test('does not let a signed-out visitor open the app screens', async ({ page }) => {

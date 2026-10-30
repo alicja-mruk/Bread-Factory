@@ -12,9 +12,21 @@ type PresetFieldProps = Omit<ComponentProps<typeof Field>, 'value' | 'onChangeTe
   onChangeText: (v: string) => void;
 };
 
-export const PresetField = ({ style, presets, unit, value, onChangeText, ...field }: PresetFieldProps) => (
-  <View style={[{ gap: 8, minWidth: 0 }, style]}>
+export const PresetField = ({
+  style,
+  presets,
+  unit,
+  value,
+  onChangeText,
+  ...field
+}: PresetFieldProps) => (
+  <View style={[{ gap: 10, minWidth: 0 }, style]}>
     <Field {...field} value={value} onChangeText={onChangeText} />
-    <QuickValues values={presets} current={value} onPick={onChangeText} unit={unit ?? field.suffix} />
+    <QuickValues
+      values={presets}
+      current={value}
+      onPick={onChangeText}
+      unit={unit ?? field.suffix}
+    />
   </View>
 );

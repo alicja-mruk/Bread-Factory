@@ -30,7 +30,6 @@ export type IngredientsApi = {
   rows: IngredientRow[];
   add: (row: IngredientRow) => void;
   update: (index: number, patch: Partial<IngredientRow>) => void;
-  /** Keeps the type from the quick-add button unless the new name clearly means something else. */
   rename: (index: number, name: string) => void;
   remove: (index: number) => void;
 };
@@ -58,7 +57,6 @@ export const useBreadForm = (id?: string) => {
       })
       .catch((e) => notify(t('edit.loadFailed'), (e as Error).message))
       .finally(() => setLoading(false));
-    // Load once per bread; re-running on language change would wipe unsaved edits.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
 
@@ -76,8 +74,11 @@ export const useBreadForm = (id?: string) => {
       quality: 1,
     };
     const result =
-      source === 'camera' ? await ImagePicker.launchCameraAsync(options) : await ImagePicker.launchImageLibraryAsync(options);
-    if (!result.canceled) setNewPhotos((prev) => [...prev, ...result.assets.map((a) => ({ uri: a.uri }))]);
+      source === 'camera'
+        ? await ImagePicker.launchCameraAsync(options)
+        : await ImagePicker.launchImageLibraryAsync(options);
+    if (!result.canceled)
+      setNewPhotos((prev) => [...prev, ...result.assets.map((a) => ({ uri: a.uri }))]);
   };
 
   const save = async () => {
@@ -111,9 +112,14 @@ export const useBreadForm = (id?: string) => {
   const ingredients: IngredientsApi = {
     rows,
     add: (row) => setRows((r) => [...r, row]),
-    update: (index, patch) => setRows((r) => r.map((row, idx) => (idx === index ? { ...row, ...patch } : row))),
+    update: (index, patch) =>
+      setRows((r) => r.map((row, idx) => (idx === index ? { ...row, ...patch } : row))),
     rename: (index, name) =>
-      setRows((r) => r.map((row, idx) => (idx === index ? { ...row, name, kind: inferKind(name) ?? row.kind } : row))),
+      setRows((r) =>
+        r.map((row, idx) =>
+          idx === index ? { ...row, name, kind: inferKind(name) ?? row.kind } : row,
+        ),
+      ),
     remove: (index) => setRows((r) => r.filter((_, idx) => idx !== index)),
   };
 

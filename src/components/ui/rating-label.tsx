@@ -9,6 +9,7 @@ type RatingLabelProps = { icon: CommunityIconName; label: string };
 
 export const RatingLabel = ({ icon, label }: RatingLabelProps) => {
   const { colors } = useTheme();
+
   return (
     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 }}>
       <MaterialCommunityIcons name={icon} size={20} color={colors.primary} />
