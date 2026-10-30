@@ -5,7 +5,6 @@ import { deleteBread } from '@/lib/breads';
 import { confirm, notify } from '@/lib/feedback';
 import type { Bread } from '@/lib/types';
 
-/** Asks for confirmation, deletes the bread with its photos, then goes back to the list. */
 export const useRemoveBread = () => {
   const { t } = useI18n();
 

@@ -3,7 +3,6 @@ import { View } from 'react-native';
 import { AppText, Card } from '@/components/ui';
 import type { Fact } from '@/lib/bread-facts';
 
-/** Label / value rows in a card. Rows without a value are skipped, and an empty card is not shown. */
 export const FactsCard = ({ title, facts }: { title: string | null; facts: Fact[] }) => {
   const rows = facts.filter(([, v]) => v);
   if (rows.length === 0) return null;

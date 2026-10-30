@@ -7,7 +7,6 @@ import { supabase } from '@/lib/supabase';
 
 export type AuthMode = 'in' | 'up';
 
-/** State and submit logic of the sign-in / sign-up form. */
 export const useAuthForm = () => {
   const { t } = useI18n();
   const [mode, setMode] = useState<AuthMode>('in');

@@ -1,5 +1,4 @@
 export const pl = {
-  // common
   'common.cancel': 'Anuluj',
   'common.ok': 'OK',
   'common.delete': 'Usuń',
@@ -8,13 +7,11 @@ export const pl = {
   'unit.g': 'g',
   'unit.min': 'min',
 
-  // navigation titles
   'nav.home': 'Moje chleby',
   'nav.settings': 'Ustawienia',
   'nav.newBread': 'Nowy chleb',
   'nav.editBread': 'Edytuj chleb',
 
-  // sign in
   'signIn.tagline': 'Twój dziennik wypieków: zdjęcia, receptury i notatki w jednym miejscu.',
   'signIn.notConfigured': 'Brak konfiguracji serwera',
   'signIn.notConfiguredHelp':
@@ -29,7 +26,6 @@ export const pl = {
   'signIn.subtitle.up': 'To zajmie chwilę, a potem dodasz swój pierwszy bochenek.',
   'signIn.feature.photos': 'Zdjęcia każdego bochenka w jednym miejscu',
   'signIn.feature.recipes': 'Receptury, przebieg i oceny każdego wypieku',
-  'signIn.feature.share': 'Udostępniaj zdjęcia przez WhatsApp i Instagram',
   'signIn.showPassword': 'Pokaż hasło',
   'signIn.hidePassword': 'Ukryj hasło',
   'signIn.invalidCredentials': 'Nieprawidłowy e-mail lub hasło',
@@ -43,7 +39,6 @@ export const pl = {
   'signIn.checkInbox': 'Sprawdź pocztę',
   'signIn.confirmEmail': 'Potwierdź adres e-mail, a potem się zaloguj.',
 
-  // settings
   'settings.appearance': 'Wygląd',
   'settings.theme.system': 'Zgodny z systemem',
   'settings.theme.light': 'Jasny',
@@ -52,7 +47,6 @@ export const pl = {
   'settings.account': 'Konto',
   'settings.signOut': 'Wyloguj się',
 
-  // home
   'home.search': 'Szukaj po nazwie, mące lub składniku…',
   'home.clearSearch': 'Wyczyść wyszukiwanie',
   'home.add': 'Dodaj chleb',
@@ -63,7 +57,6 @@ export const pl = {
   'home.noResultsTitle': 'Nic nie znaleziono',
   'home.noResultsHelp': 'Spróbuj innego wyszukiwania.',
 
-  // detail
   'detail.share': 'Udostępnij',
   'detail.save': 'Zapisz',
   'detail.email': 'E-mail',
@@ -90,7 +83,6 @@ export const pl = {
   'detail.process': 'Przebieg',
   'detail.notes': 'Notatki',
 
-  // edit
   'edit.photos': 'Zdjęcia',
   'edit.addFromLibrary': 'Wybierz z galerii',
   'edit.takePhoto': 'Zrób zdjęcie',
@@ -127,14 +119,12 @@ export const pl = {
   'edit.saveFailed': 'Nie udało się zapisać',
   'edit.loadFailed': 'Nie udało się wczytać chleba',
 
-  // sections
   'section.basics': 'Podstawy',
   'section.formula': 'Receptura (procenty piekarskie)',
   'section.fermentation': 'Fermentacja i garowanie',
   'section.bake': 'Pieczenie',
   'section.evaluation': 'Ocena',
 
-  // bread types and vessels
   'breadType.label': 'Rodzaj chleba',
   'breadType.sourdough': 'Na zakwasie',
   'breadType.yeasted': 'Na drożdżach',
@@ -150,7 +140,6 @@ export const pl = {
   'vessel.tin': 'Forma',
   'vessel.tray': 'Blacha',
 
-  // formula
   'formula.computedHydration': 'Wyliczone: {value}%',
   'formula.totalFlour': 'Mąka łącznie',
   'formula.totalWater': 'Woda łącznie',
@@ -160,7 +149,6 @@ export const pl = {
   'edit.loafWeight': 'Waga chleba po ostygnięciu',
   'edit.bakeLoss': 'Ubytek wypiekowy: {value}%',
 
-  // fermentation
   'edit.doughTemp': 'Temp. ciasta po wyrobieniu',
   'edit.doughTempHint': 'Cel zwykle 24–26 °C',
   'edit.autolyse': 'Autoliza',
@@ -171,14 +159,12 @@ export const pl = {
   'edit.proofCold': 'Garowanie w lodówce',
   'unit.h': 'godz.',
 
-  // bake
   'edit.steam': 'Para w piecu',
   'edit.internalTemp': 'Temp. wewnątrz bochenka',
   'edit.ratingSpring': 'Przyrost w piecu',
   'edit.ratingAroma': 'Aromat',
   'edit.ratingHelp': 'Oceniaj dopiero po całkowitym ostygnięciu bochenka.',
 
-  // detail
   'detail.type': 'Rodzaj',
   'detail.preferment': 'Zaczyn',
   'detail.doughTemp': 'Temp. ciasta',
@@ -214,14 +200,12 @@ export const pl = {
   'preset.process.cold': 'Garowanie w lodówce',
   'preset.process.score': 'Nacięcie',
 
-  // date picker
   'date.today': 'Dziś',
   'date.prevMonth': 'Poprzedni miesiąc',
   'date.nextMonth': 'Następny miesiąc',
   'date.prevYear': 'Poprzedni rok',
   'date.nextYear': 'Następny rok',
 
-  // quick ingredients
   'ingredient.flour': 'Mąka',
   'ingredient.water': 'Woda',
   'ingredient.salt': 'Sól',
@@ -231,7 +215,6 @@ export const pl = {
   'ingredient.seeds': 'Ziarna',
   'ingredient.honey': 'Miód',
 
-  // sharing
   'share.flour': 'Mąka: {value}',
   'share.weight': 'Waga: {value} g',
   'share.hydration': 'Nawodnienie: {value}%',

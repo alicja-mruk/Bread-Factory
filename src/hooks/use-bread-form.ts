@@ -35,7 +35,6 @@ export type IngredientsApi = {
   remove: (index: number) => void;
 };
 
-/** State and actions of the add/edit bread form. */
 export const useBreadForm = (id?: string) => {
   const { t } = useI18n();
   const [loading, setLoading] = useState(!!id);

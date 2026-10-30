@@ -1,6 +1,5 @@
 import type { Bread } from '@/lib/types';
 
-/** A fully filled-in sample bread; pass overrides for the case under test. */
 export const makeBread = (overrides: Partial<Bread> = {}): Bread => ({
   id: 'bread-1',
   user_id: 'user-1',

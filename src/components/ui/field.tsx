@@ -33,6 +33,7 @@ export const Field = ({ label, suffix, icon, right, multiline, style, ...rest }:
       <View style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}>
         {icon ? <Ionicons name={icon} size={18} color={colors.textSecondary} style={{ marginRight: 10 }} /> : null}
         <TextInput
+          accessibilityLabel={label || undefined}
           {...rest}
           multiline={multiline}
           placeholderTextColor={colors.textSecondary}

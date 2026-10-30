@@ -24,6 +24,7 @@ export const Button = ({ label, onPress, icon, variant = 'primary', loading, dis
   return (
     <Pressable
       accessibilityRole="button"
+      accessibilityLabel={label}
       onPress={onPress}
       disabled={inactive}
       style={({ pressed }) => [

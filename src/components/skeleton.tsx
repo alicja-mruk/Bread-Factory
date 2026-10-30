@@ -20,7 +20,6 @@ const usePulse = () => {
   return pulse;
 };
 
-/** A pulsing placeholder block. */
 export const Skeleton = ({
   width = '100%',
   height,
@@ -43,7 +42,6 @@ export const Skeleton = ({
   );
 };
 
-/** Placeholder for the home grid: cards shaped like the real ones. */
 export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: { columns: number; cardWidth: number; count?: number }) => {
   const { colors } = useTheme();
   return (
@@ -64,7 +62,6 @@ export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: { columns: 
   );
 };
 
-/** Placeholder for the bread detail screen. */
 export const DetailSkeleton = ({ width }: { width: number }) => {
   const photo = Math.min(width, MaxContentWidth);
   return (
@@ -85,7 +82,6 @@ export const DetailSkeleton = ({ width }: { width: number }) => {
   );
 };
 
-/** Placeholder for the add/edit form while an existing bread loads. */
 export const FormSkeleton = () => <View style={{ gap: Spacing.md }}>
       <Skeleton height={150} radius={Radius.md} />
       {[0, 1, 2, 3].map((i) => (
@@ -96,7 +92,6 @@ export const FormSkeleton = () => <View style={{ gap: Spacing.md }}>
       ))}
     </View>;
 
-/** Shown while the app decides whether you are signed in (no layout is known yet). */
 export const PulsingBread = () => {
   const pulse = usePulse();
   return (

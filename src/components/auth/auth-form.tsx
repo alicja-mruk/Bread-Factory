@@ -3,12 +3,12 @@ import { StyleSheet, View } from 'react-native';
 import { NotConfiguredNotice } from '@/components/auth/not-configured-notice';
 import { PasswordField } from '@/components/auth/password-field';
 import { SegmentedControl } from '@/components/auth/segmented-control';
-import { AppText, Button, Field } from '@/components/ui';
+import { StableText } from '@/components/auth/stable-text';
+import { Button, Field } from '@/components/ui';
 import type { AuthFormState, AuthMode } from '@/hooks/use-auth-form';
 import { useI18n } from '@/i18n';
 import { isSupabaseConfigured } from '@/lib/supabase';
 
-/** The sign-in / create-account form. State lives in `useAuthForm`, so it survives layout changes. */
 export const AuthForm = ({ form }: { form: AuthFormState }) => {
   const { t } = useI18n();
   const { mode, setMode, email, setEmail, password, setPassword, showPassword, toggleShowPassword, busy, submit } = form;
@@ -23,10 +23,13 @@ export const AuthForm = ({ form }: { form: AuthFormState }) => {
       <SegmentedControl options={options} value={mode} onChange={setMode} />
 
       <View style={{ gap: 4 }}>
-        <AppText variant="title" style={{ fontSize: 26 }}>
-          {t(isSignIn ? 'signIn.title.in' : 'signIn.title.up')}
-        </AppText>
-        <AppText secondary>{t(isSignIn ? 'signIn.subtitle.in' : 'signIn.subtitle.up')}</AppText>
+        <StableText
+          variant="title"
+          style={{ fontSize: 26 }}
+          texts={[t('signIn.title.in'), t('signIn.title.up')]}
+          active={isSignIn ? 0 : 1}
+        />
+        <StableText secondary texts={[t('signIn.subtitle.in'), t('signIn.subtitle.up')]} active={isSignIn ? 0 : 1} />
       </View>
 
       {!isSupabaseConfigured ? <NotConfiguredNotice /> : null}

@@ -10,10 +10,8 @@ import { useTheme } from '@/lib/theme';
 const FEATURES: { icon: IconName; key: TranslationKey }[] = [
   { icon: 'images-outline', key: 'signIn.feature.photos' },
   { icon: 'flask-outline', key: 'signIn.feature.recipes' },
-  { icon: 'share-social-outline', key: 'signIn.feature.share' },
 ];
 
-/** Left half of the sign-in screen on wide displays. */
 export const BrandPanel = () => {
   const { t } = useI18n();
   const { colors } = useTheme();

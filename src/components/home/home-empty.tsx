@@ -4,7 +4,6 @@ import { AppText, BreadIcon } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 
-/** Shown instead of the list when it failed to load, there are no breads, or the search found nothing. */
 export const HomeEmpty = ({ error, query }: { error: string | null; query: string }) => {
   const { t } = useI18n();
   return (

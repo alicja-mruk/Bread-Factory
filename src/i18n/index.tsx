@@ -33,7 +33,6 @@ export const localeFor = (language: Language) => LOCALES[language];
 type I18nValue = {
   t: (key: TranslationKey, params?: Params) => string;
   language: Language;
-  /** BCP 47 locale for date formatting, e.g. "pl-PL". */
   locale: string;
   setLanguage: (l: Language) => void;
 };

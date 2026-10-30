@@ -6,7 +6,6 @@ import { useTheme } from '@/lib/theme';
 
 type Option<T extends string> = { value: T; label: string };
 
-/** Pill-shaped switch between a few options (here: sign in / create account). */
 export const SegmentedControl = <T extends string>({
   options,
   value,

@@ -5,7 +5,6 @@ import { listBreads } from '@/lib/breads';
 import { filterBreads } from '@/lib/bread-search';
 import type { Bread } from '@/lib/types';
 
-/** The user's breads, reloaded whenever the screen gains focus, filtered by `query`. */
 export const useBreads = (query: string) => {
   const [all, setAll] = useState<Bread[] | null>(null);
   const [error, setError] = useState<string | null>(null);

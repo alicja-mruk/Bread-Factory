@@ -6,7 +6,6 @@ export const GRID_GAP = 12;
 /** The home list is a little wider than the detail screens so it can show more columns. */
 export const HOME_MAX_WIDTH = MaxContentWidth + 240;
 
-/** Number of card columns for the window width, and the width of one card. */
 export const useGridColumns = () => {
   const { width } = useWindowDimensions();
   const contentWidth = Math.min(width, HOME_MAX_WIDTH);

@@ -9,7 +9,6 @@ export const todayIso = () => {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 };
 
-/** Parses user-typed numbers ("1,5" or "1.5"); empty or invalid input becomes null. */
 export const parseNumber = (text: string): number | null => {
   const n = Number(text.trim().replace(',', '.'));
   return text.trim() === '' || Number.isNaN(n) ? null : n;

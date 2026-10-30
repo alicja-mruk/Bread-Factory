@@ -7,7 +7,6 @@ import type { Bread } from '@/lib/types';
 
 export type ShareAction = 'share' | 'save' | 'email';
 
-/** Share / save / e-mail the currently shown photo, tracking which action is running. */
 export const useShareActions = (bread: Bread, photoUrl: string | undefined) => {
   const { t } = useI18n();
   const [busy, setBusy] = useState<ShareAction | null>(null);

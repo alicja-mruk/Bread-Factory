@@ -5,7 +5,6 @@ import { MaxContentWidth } from '@/constants/theme';
 import { useTheme } from '@/lib/theme';
 import type { Photo } from '@/lib/types';
 
-/** Swipeable square photos with page dots. Renders nothing for a bread without photos. */
 export const PhotoCarousel = ({
   photos,
   index,

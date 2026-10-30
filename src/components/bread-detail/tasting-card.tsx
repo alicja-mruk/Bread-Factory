@@ -5,7 +5,6 @@ import { RATING_ICONS } from '@/constants/rating-icons';
 import { useI18n } from '@/i18n';
 import type { TastingRow } from '@/lib/bread-facts';
 
-/** Star ratings that were filled in. Hidden when nothing was rated. */
 export const TastingCard = ({ rows }: { rows: TastingRow[] }) => {
   const { t } = useI18n();
   const rated = rows.filter(([, , value]) => value);

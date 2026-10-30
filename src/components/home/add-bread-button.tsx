@@ -5,7 +5,6 @@ import { Pressable, StyleSheet } from 'react-native';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
-/** Floating "+" button that opens the new-bread form. */
 export const AddBreadButton = () => {
   const { colors } = useTheme();
   const { t } = useI18n();

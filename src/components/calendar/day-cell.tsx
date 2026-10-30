@@ -7,7 +7,6 @@ import { useTheme } from '@/lib/theme';
 
 type DayCellProps = {
   day: number;
-  /** ISO date of this cell, "YYYY-MM-DD". */
   iso: string;
   isSelected: boolean;
   isToday: boolean;

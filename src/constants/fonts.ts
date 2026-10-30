@@ -8,7 +8,6 @@ export const Font = {
   display: 'Fraunces_700Bold',
 } as const;
 
-/** Maps a CSS font weight to the matching body font family. */
 export const bodyFont = (weight: string | number | undefined): string => {
   const w = Number(weight) || 400;
   if (w >= 700) return Font.bold;

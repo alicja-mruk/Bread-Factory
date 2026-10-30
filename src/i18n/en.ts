@@ -28,7 +28,6 @@ export const en: Record<TranslationKey, string> = {
   'signIn.subtitle.up': 'A few seconds and you can add your first loaf.',
   'signIn.feature.photos': 'Photos of every loaf in one place',
   'signIn.feature.recipes': 'Flours, ingredients, process and ratings',
-  'signIn.feature.share': 'Share to WhatsApp and Instagram',
   'signIn.showPassword': 'Show password',
   'signIn.hidePassword': 'Hide password',
   'signIn.invalidCredentials': 'Wrong e-mail or password',

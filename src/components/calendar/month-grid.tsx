@@ -8,15 +8,12 @@ import { toIso } from '@/lib/format';
 
 type MonthGridProps = {
   view: MonthView;
-  /** Selected ISO date. */
   value: string;
-  /** Today as ISO date. */
   today: string;
   locale: string;
   onSelect: (iso: string) => void;
 };
 
-/** Weekday header plus the day cells of one month. */
 export const MonthGrid = ({ view, value, today, locale, onSelect }: MonthGridProps) => (
   <>
     <View style={styles.week}>

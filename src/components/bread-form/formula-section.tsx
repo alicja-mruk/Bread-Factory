@@ -51,10 +51,11 @@ export const FormulaSection = ({ form, set, ingredients, formula }: FormulaSecti
         return (
           <View key={i} style={{ gap: 6 }}>
             <View style={{ flexDirection: 'row', gap: 8, alignItems: 'flex-end' }}>
-              <Field style={{ flex: 2 }} label={i === 0 ? t('edit.ingredientName') : ''} value={r.name} onChangeText={(v) => ingredients.rename(i, v)} />
+              <Field style={{ flex: 2 }} label={i === 0 ? t('edit.ingredientName') : ''} accessibilityLabel={`${t('edit.ingredientName')} ${i + 1}`} value={r.name} onChangeText={(v) => ingredients.rename(i, v)} />
               <Field
                 style={{ flex: 1 }}
                 label={i === 0 ? t('edit.ingredientAmount') : ''}
+                accessibilityLabel={`${t('edit.ingredientAmount')} ${i + 1}`}
                 suffix={pct !== null ? `${t('unit.g')} · ${pct}%` : t('unit.g')}
                 value={r.grams}
                 onChangeText={(v) => ingredients.update(i, { grams: v })}

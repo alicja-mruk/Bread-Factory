@@ -58,6 +58,18 @@ npm run lint         # ESLint (also enforces `const x = () => {}` instead of `fu
 
 Tests live next to the code (`*.test.ts` / `*.test.tsx`). The baker's maths (percentages, hydration, bake loss), form mapping, search, translations (both languages must have the same keys and placeholders), the calendar and the main components are covered. Shared helpers are in `src/test/`.
 
+### End-to-end tests (Playwright)
+
+They drive the real web app in Chromium and talk to your Supabase project.
+
+```bash
+npm run e2e          # starts Expo web if it is not running yet
+npm run e2e:ui       # interactive runner
+```
+
+- `tests/e2e/auth.spec.ts` needs no account: sign-in screen, error toast for an unknown account, password toggle, and that the form does not move when switching between sign-in and register (desktop and phone sizes).
+- `tests/e2e/breads.spec.ts` adds four different breads with photos (sourdough, 100% rye, enriched brioche, flatbread), then checks baker's percentages, bake loss, the list, search, editing, the calendar, language switching and deleting. It needs a **dedicated test account**: copy `.env.e2e.example` to `.env.e2e` and fill in `E2E_EMAIL` and `E2E_PASSWORD`. The test breads are titled `E2E ...` and are deleted before and after every run; other breads in the account are not touched.
+
 ## Sharing behaviour per platform
 
 | Action | iOS / Android | Web |

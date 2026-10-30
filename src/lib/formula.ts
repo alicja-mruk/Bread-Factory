@@ -4,17 +4,13 @@ export type Formula = {
   flour: number;
   water: number;
   salt: number;
-  /** Water as % of flour, or null when either is missing. */
   hydration: number | null;
-  /** Salt as % of flour, or null. */
   saltPct: number | null;
-  /** Baker's percentage of a weight: grams relative to total flour (flour = 100%). */
   pct: (grams: number | null) => number | null;
 };
 
 const round1 = (n: number) => Math.round(n * 10) / 10;
 
-/** Baker's percentages: every ingredient relative to the total flour weight. */
 export const analyzeFormula = (ingredients: Ingredient[]): Formula => {
   const sum = (kind: Ingredient['kind']) =>
     ingredients.filter((i) => i.kind === kind).reduce((total, i) => total + (i.grams ?? 0), 0);
@@ -32,13 +28,11 @@ export const analyzeFormula = (ingredients: Ingredient[]): Formula => {
   };
 };
 
-/** Moisture lost while baking: (dough weight - loaf weight) / dough weight. */
 export const bakeLossPct = (doughG: number | null, loafG: number | null): number | null => {
   if (!doughG || !loafG || doughG <= loafG) return null;
   return round1(((doughG - loafG) / doughG) * 100);
 };
 
-/** Guesses how an ingredient counts in the formula from its name (Polish or English), or null if unknown. */
 export const inferKind = (name: string): IngredientKind | null => {
   const n = name.trim().toLowerCase();
   if (!n) return null;

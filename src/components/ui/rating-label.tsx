@@ -7,7 +7,6 @@ import { useTheme } from '@/lib/theme';
 
 type RatingLabelProps = { icon: CommunityIconName; label: string };
 
-/** A row with an icon and a label, used for rating lines (form and detail). */
 export const RatingLabel = ({ icon, label }: RatingLabelProps) => {
   const { colors } = useTheme();
   return (

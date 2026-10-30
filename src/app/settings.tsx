@@ -12,7 +12,6 @@ const LANGUAGES: { value: Language; label: string }[] = [
   { value: 'en', label: 'English' },
 ];
 
-/** A row of chips where the chosen one has a coloured outline. */
 const OptionChips = <T extends string>({
   options,
   value,

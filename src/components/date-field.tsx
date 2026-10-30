@@ -17,7 +17,6 @@ type DateFieldProps = {
   style?: StyleProp<ViewStyle>;
 };
 
-/** One calendar for every platform, so it follows the app theme and language. */
 export const DateField = ({ label, value, onChange, style }: DateFieldProps) => {
   const { colors } = useTheme();
   const { locale } = useI18n();

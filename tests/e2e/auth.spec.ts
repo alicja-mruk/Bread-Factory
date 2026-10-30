@@ -1,0 +1,83 @@
+import { expect, test, type Page } from '@playwright/test';
+
+const emailField = (page: Page) => page.getByLabel('E-mail', { exact: true });
+const passwordField = (page: Page) => page.getByLabel('Hasło', { exact: true });
+
+const openSignIn = async (page: Page) => {
+  await page.goto('/');
+  await expect(page.getByText('Witaj z powrotem').last()).toBeVisible();
+};
+
+test.describe('sign-in screen', () => {
+  test('is shown in Polish to a signed-out visitor', async ({ page }) => {
+    await openSignIn(page);
+    await expect(page.getByRole('button', { name: 'Zaloguj się', exact: true })).toBeVisible();
+    await expect(page.getByRole('tab', { name: 'Załóż konto' })).toBeVisible();
+    await expect(emailField(page)).toBeVisible();
+    await expect(passwordField(page)).toBeVisible();
+  });
+
+  test('does not move the form when switching between sign-in and register', async ({ page }) => {
+    await openSignIn(page);
+    const measure = async (submit: string) => ({
+      email: await emailField(page).boundingBox(),
+      password: await passwordField(page).boundingBox(),
+      submit: await page.getByRole('button', { name: submit, exact: true }).boundingBox(),
+    });
+
+    const signIn = await measure('Zaloguj się');
+    await page.getByRole('tab', { name: 'Załóż konto' }).click();
+    // StableText keeps an invisible copy of the longest title for sizing; the visible one comes last.
+    await expect(page.getByText('Dołącz do Chlebka').last()).toBeVisible();
+    const register = await measure('Załóż konto');
+
+    for (const field of ['email', 'password', 'submit'] as const) {
+      expect(register[field]!.y).toBeCloseTo(signIn[field]!.y, 0);
+      expect(register[field]!.height).toBeCloseTo(signIn[field]!.height, 0);
+    }
+
+    await page.getByRole('tab', { name: 'Zaloguj się' }).click();
+    const back = await measure('Zaloguj się');
+    expect(back.submit!.y).toBeCloseTo(signIn.submit!.y, 0);
+  });
+
+  test('asks for both fields before contacting the server', async ({ page }) => {
+    await openSignIn(page);
+    await page.getByRole('button', { name: 'Zaloguj się', exact: true }).click();
+    await expect(page.getByRole('alert')).toContainText('Podaj e-mail i hasło');
+  });
+
+  test('shows an error message for an account that does not exist', async ({ page }) => {
+    await openSignIn(page);
+    await emailField(page).fill('e2e-no-such-user@example.com');
+    await passwordField(page).fill('not-a-real-password');
+    await page.getByRole('button', { name: 'Zaloguj się', exact: true }).click();
+
+    const toast = page.getByRole('alert');
+    await expect(toast).toContainText('Nie udało się zalogować');
+    await expect(toast).toContainText('Nieprawidłowy e-mail lub hasło');
+  });
+
+  test('shows and hides the password', async ({ page }) => {
+    await openSignIn(page);
+    await passwordField(page).fill('sekret123');
+    await expect(passwordField(page)).toHaveAttribute('type', 'password');
+    await page.getByRole('button', { name: 'Pokaż hasło' }).click();
+    await expect(passwordField(page)).not.toHaveAttribute('type', 'password');
+    await page.getByRole('button', { name: 'Ukryj hasło' }).click();
+    await expect(passwordField(page)).toHaveAttribute('type', 'password');
+  });
+
+  test('keeps what was typed when switching mode', async ({ page }) => {
+    await openSignIn(page);
+    await emailField(page).fill('ktos@example.com');
+    await page.getByRole('tab', { name: 'Załóż konto' }).click();
+    await expect(emailField(page)).toHaveValue('ktos@example.com');
+  });
+
+  test('does not let a signed-out visitor open the app screens', async ({ page }) => {
+    await page.goto('/bread/edit');
+    await expect(page.getByText('Witaj z powrotem').last()).toBeVisible();
+    await expect(page.getByText('Nowy chleb')).toHaveCount(0);
+  });
+});

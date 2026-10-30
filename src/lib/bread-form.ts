@@ -79,7 +79,6 @@ export const createEmptyForm = (): Form => ({
   flavor: null,
 });
 
-/** Fills the form (and the ingredient rows) from a saved bread. */
 export const breadToForm = (b: Bread): { form: Form; ingredients: IngredientRow[] } => ({
   form: {
     title: b.title,
@@ -120,11 +119,9 @@ export const breadToForm = (b: Bread): { form: Form; ingredients: IngredientRow[
   })),
 });
 
-/** Rows as they are saved: unnamed rows are dropped, names trimmed, grams parsed. */
 export const ingredientRowsToIngredients = (rows: IngredientRow[]): Ingredient[] =>
   rows.filter((i) => i.name.trim()).map((i) => ({ name: i.name.trim(), grams: parseNumber(i.grams), kind: i.kind }));
 
-/** Rows as the formula calculator sees them (everything the user has typed so far). */
 export const ingredientRowsToFormula = (rows: IngredientRow[]): Ingredient[] =>
   rows.map((i) => ({ name: i.name, grams: parseNumber(i.grams), kind: i.kind }));
 

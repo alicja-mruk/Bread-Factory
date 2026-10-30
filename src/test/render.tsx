@@ -10,7 +10,6 @@ const metrics = {
   insets: { top: 0, left: 0, right: 0, bottom: 0 },
 };
 
-/** Renders a component inside the providers the app uses (Polish, system theme, safe area). */
 export const renderWithProviders = (ui: ReactElement) =>
   render(
     <SafeAreaProvider initialMetrics={metrics}>

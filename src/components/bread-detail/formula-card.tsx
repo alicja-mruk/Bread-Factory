@@ -5,7 +5,6 @@ import { useI18n } from '@/i18n';
 import { analyzeFormula } from '@/lib/formula';
 import type { Ingredient } from '@/lib/types';
 
-/** Ingredients with grams and baker's percentage. Hidden for an empty list. */
 export const FormulaCard = ({ ingredients }: { ingredients: Ingredient[] }) => {
   const { t } = useI18n();
   if (ingredients.length === 0) return null;

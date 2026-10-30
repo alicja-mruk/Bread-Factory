@@ -1,4 +1,3 @@
-/** Typical values offered as one-tap suggestions under the form fields. */
 export const NUMBER_PRESETS = {
   hydration: [60, 65, 70, 75, 80],
   preferment: [10, 20, 30],

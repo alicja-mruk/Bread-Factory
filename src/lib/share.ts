@@ -7,7 +7,6 @@ import { Platform } from 'react-native';
 import { t, type TranslationKey } from '@/i18n';
 import type { Bread } from '@/lib/types';
 
-/** Text that accompanies a shared photo (WhatsApp, Instagram caption, e-mail body ...). */
 export const buildCaption = (bread: Bread): string => {
   const lines = [bread.title];
   if (bread.bread_type) lines.push(t(`breadType.${bread.bread_type}` as TranslationKey));
@@ -30,7 +29,6 @@ const fileNameFor = (bread: Bread) => {
   return `${slug}-${bread.baked_on}.jpg`;
 };
 
-/** Downloads the photo into the app cache and returns its local file (native only). */
 const downloadToCache = async (url: string, name: string): Promise<File> => {
   const target = new File(Paths.cache, name);
   if (target.exists) target.delete();
@@ -54,7 +52,6 @@ const fetchBlob = async (url: string): Promise<Blob> => {
   return res.blob();
 };
 
-/** Opens the system share sheet (WhatsApp, Instagram, Messages ...). */
 export const sharePhoto = async (bread: Bread, photoUrl: string): Promise<void> => {
   const name = fileNameFor(bread);
 
@@ -80,7 +77,6 @@ export const sharePhoto = async (bread: Bread, photoUrl: string): Promise<void> 
   await Sharing.shareAsync(file.uri, { mimeType: 'image/jpeg', dialogTitle: bread.title, UTI: 'public.jpeg' });
 };
 
-/** Saves the photo to the device gallery (native) or downloads it (web). */
 export const savePhoto = async (bread: Bread, photoUrl: string): Promise<'gallery' | 'download'> => {
   const name = fileNameFor(bread);
 
@@ -96,12 +92,12 @@ export const savePhoto = async (bread: Bread, photoUrl: string): Promise<'galler
   return 'gallery';
 };
 
-/** Composes an e-mail with the photo attached. On web, mail clients cannot get attachments, so the photo is downloaded as well. */
 export const emailPhoto = async (bread: Bread, photoUrl: string): Promise<void> => {
   const subject = bread.title;
   const body = buildCaption(bread);
 
   if (Platform.OS === 'web') {
+    // mailto: links cannot carry attachments, so the photo is downloaded as well.
     triggerWebDownload(await fetchBlob(photoUrl), fileNameFor(bread));
     window.location.href = `mailto:?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     return;

@@ -4,7 +4,6 @@ import { DetailSkeleton } from '@/components/skeleton';
 import { AppText, Screen } from '@/components/ui';
 import { useI18n } from '@/i18n';
 
-/** What the detail screen shows until the bread has loaded, or when it no longer exists. */
 export const DetailPlaceholder = ({ missing }: { missing: boolean }) => {
   const { t } = useI18n();
   const { width } = useWindowDimensions();

@@ -5,7 +5,6 @@ import { useShareActions } from '@/hooks/use-share-actions';
 import { useI18n } from '@/i18n';
 import type { Bread } from '@/lib/types';
 
-/** Share / save / e-mail buttons for the photo that is currently shown. */
 export const ShareActions = ({ bread, photoUrl }: { bread: Bread; photoUrl: string | undefined }) => {
   const { t } = useI18n();
   const { busy, share, save, email } = useShareActions(bread, photoUrl);

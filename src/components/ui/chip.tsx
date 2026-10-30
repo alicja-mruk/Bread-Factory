@@ -19,6 +19,9 @@ export const Chip = ({ label, onPress, icon, communityIcon, selected }: ChipProp
   const { colors } = useTheme();
   return (
     <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ selected: !!selected }}
       onPress={onPress}
       style={({ pressed }) => [
         styles.chip,

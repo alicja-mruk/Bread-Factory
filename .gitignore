@@ -43,3 +43,8 @@ example
 /android
 
 .env
+
+# Playwright
+test-results/
+playwright-report/
+.env.e2e

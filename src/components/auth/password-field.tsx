@@ -5,7 +5,6 @@ import { Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
-/** Password input with a show / hide button. */
 export const PasswordField = ({
   value,
   onChangeText,

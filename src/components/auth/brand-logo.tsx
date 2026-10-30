@@ -3,7 +3,6 @@ import { StyleSheet, View } from 'react-native';
 import { BreadIcon } from '@/components/ui';
 import { useTheme } from '@/lib/theme';
 
-/** The bread icon on a rounded tile, shown on the brand colour. */
 export const BrandLogo = () => {
   const { colors } = useTheme();
   return (

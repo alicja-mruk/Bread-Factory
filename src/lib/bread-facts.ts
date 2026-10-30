@@ -18,7 +18,6 @@ type Translate = (key: TranslationKey, params?: Record<string, string | number>)
 
 const join = (...parts: (string | null | false)[]) => parts.filter(Boolean).join(' · ') || null;
 
-/** The label / value rows shown on the bread detail screen. Empty values are kept as null and hidden by the cards. */
 export const buildFactGroups = (bread: Bread, t: Translate, locale: string): FactGroups => {
   const hours = (n: number | null) => (n ? `${n} ${t('unit.h')}` : null);
   const loss = bakeLossPct(bread.dough_weight_g, bread.weight_g);

@@ -10,7 +10,6 @@ import { formatDate } from '@/lib/format';
 import { useTheme } from '@/lib/theme';
 import type { Bread } from '@/lib/types';
 
-/** One bread in the home grid: cover photo, name, date, weight and rating. */
 export const BreadCard = ({ bread, width }: { bread: Bread; width: number }) => {
   const { colors } = useTheme();
   const { locale } = useI18n();

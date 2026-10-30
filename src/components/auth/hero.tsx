@@ -6,7 +6,6 @@ import { Spacing } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
-/** Brand header at the top of the sign-in screen on phones and narrow windows. */
 export const Hero = () => {
   const { t } = useI18n();
   const { colors } = useTheme();

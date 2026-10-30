@@ -5,7 +5,6 @@ import { Pressable, View } from 'react-native';
 import { AppText, Card, type IconName } from '@/components/ui';
 import { useTheme } from '@/lib/theme';
 
-/** A card with a tappable header that folds its content, to keep long forms manageable. */
 export const Section = ({
   title,
   icon,

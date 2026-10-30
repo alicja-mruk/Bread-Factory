@@ -6,7 +6,6 @@ import { ToastItem } from '@/components/feedback/toast-item';
 import { Spacing } from '@/constants/theme';
 import { useFeedback } from '@/lib/feedback';
 
-/** Renders toasts and the confirm dialog. Mount once, inside the providers. */
 export const FeedbackHost = () => {
   const toasts = useFeedback((s) => s.toasts);
   const insets = useSafeAreaInsets();

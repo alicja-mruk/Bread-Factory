@@ -59,7 +59,6 @@ export type NewPhoto = { uri: string };
 type SaveArgs = {
   id?: string;
   input: BreadInput;
-  /** Photos to keep, in display order (existing ones). */
   keptPhotos: Photo[];
   newPhotos: NewPhoto[];
 };
@@ -87,7 +86,6 @@ export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs):
     breadId = data.id as string;
   }
 
-  // Remove photos the user deleted.
   if (id) {
     const { data: existing, error } = await supabase.from('bread_photos').select('id, path').eq('bread_id', id);
     if (error) throw error;
@@ -99,7 +97,6 @@ export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs):
     }
   }
 
-  // Upload new photos.
   const uploaded: { path: string }[] = [];
   for (const photo of newPhotos) {
     const body = await compress(photo.uri);
@@ -109,7 +106,6 @@ export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs):
     uploaded.push({ path });
   }
 
-  // Store display order: kept photos first, then the new ones.
   for (const [position, photo] of keptPhotos.entries()) {
     await supabase.from('bread_photos').update({ position }).eq('id', photo.id);
   }
