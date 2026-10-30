@@ -8,9 +8,9 @@ import { HomeEmpty } from '@/components/home/home-empty';
 import { SearchBar } from '@/components/search-bar';
 import { BreadGridSkeleton } from '@/components/skeleton';
 import { IconButton } from '@/components/ui';
-import { Spacing } from '@/constants/theme';
+import { HomeMaxWidth, Spacing } from '@/constants/theme';
 import { useBreads } from '@/hooks/use-breads';
-import { GRID_GAP, HOME_MAX_WIDTH, useGridColumns } from '@/hooks/use-grid-columns';
+import { GRID_GAP, useGridColumns } from '@/hooks/use-grid-columns';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
@@ -28,7 +28,7 @@ const Home = () => {
           headerRight: () => <IconButton icon="settings-outline" label={t('home.settings')} onPress={() => router.push('/settings')} />,
         }}
       />
-      <View style={{ flex: 1, width: '100%', maxWidth: HOME_MAX_WIDTH }}>
+      <View style={{ flex: 1, width: '100%', maxWidth: HomeMaxWidth }}>
         <FlatList
           key={columns}
           data={breads}

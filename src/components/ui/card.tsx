@@ -21,5 +21,5 @@ export const Card = ({ children, style }: CardProps) => {
 };
 
 const styles = StyleSheet.create({
-  card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, padding: Spacing.md, gap: Spacing.sm },
+  card: { borderRadius: Radius.md, borderWidth: 1, padding: Spacing.md, gap: Spacing.sm },
 });

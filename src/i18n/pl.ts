@@ -71,6 +71,7 @@ export const pl = {
   'detail.needPhotoHelp': 'Edytuj ten chleb, aby dodać zdjęcie, które można udostępnić.',
   'detail.savedTitle': 'Zapisano',
   'detail.savedToGallery': 'Zdjęcie jest w Twojej galerii.',
+  'detail.overview': 'Informacje',
   'detail.baked': 'Data wypieku',
   'detail.weight': 'Waga bochenka',
   'detail.hydration': 'Nawodnienie',

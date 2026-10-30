@@ -12,14 +12,16 @@ export const ShareActions = ({ bread, photoUrl }: { bread: Bread; photoUrl: stri
   return (
     <View style={{ flexDirection: 'row', gap: 8 }}>
       <Button
-        style={{ flex: 1, paddingHorizontal: 8 }}
+        compact
+        style={{ flex: 1.35 }}
         icon="share-social"
         label={t('detail.share')}
         loading={busy === 'share'}
         onPress={share}
       />
       <Button
-        style={{ flex: 1, paddingHorizontal: 8 }}
+        compact
+        style={{ flex: 1 }}
         variant="secondary"
         icon="download-outline"
         label={t('detail.save')}
@@ -27,7 +29,8 @@ export const ShareActions = ({ bread, photoUrl }: { bread: Bread; photoUrl: stri
         onPress={save}
       />
       <Button
-        style={{ flex: 1, paddingHorizontal: 8 }}
+        compact
+        style={{ flex: 1 }}
         variant="secondary"
         icon="mail-outline"
         label={t('detail.email')}

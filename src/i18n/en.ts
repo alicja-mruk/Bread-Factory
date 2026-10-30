@@ -73,6 +73,7 @@ export const en: Record<TranslationKey, string> = {
   'detail.needPhotoHelp': 'Edit this bread to add a photo you can share.',
   'detail.savedTitle': 'Saved',
   'detail.savedToGallery': 'The photo is in your gallery.',
+  'detail.overview': 'Details',
   'detail.baked': 'Baked',
   'detail.weight': 'Weight',
   'detail.hydration': 'Hydration',

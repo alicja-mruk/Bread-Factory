@@ -1,7 +1,7 @@
 import { Image } from 'expo-image';
-import { FlatList, View, useWindowDimensions } from 'react-native';
+import { FlatList, View } from 'react-native';
 
-import { MaxContentWidth } from '@/constants/theme';
+import { Radius } from '@/constants/theme';
 import { useTheme } from '@/lib/theme';
 import type { Photo } from '@/lib/types';
 
@@ -9,25 +9,26 @@ export const PhotoCarousel = ({
   photos,
   index,
   onIndexChange,
+  width: photoWidth,
+  rounded = false,
 }: {
   photos: Photo[];
+  width: number;
+  rounded?: boolean;
   index: number;
   onIndexChange: (index: number) => void;
 }) => {
   const { colors } = useTheme();
-  const { width } = useWindowDimensions();
-  const photoWidth = Math.min(width, MaxContentWidth);
-
   if (photos.length === 0) return null;
 
   return (
-    <View style={{ alignItems: 'center' }}>
+    <View style={{ alignItems: 'center', width: photoWidth }}>
       <FlatList
         data={photos}
         horizontal
         pagingEnabled
         showsHorizontalScrollIndicator={false}
-        style={{ width: photoWidth }}
+        style={{ width: photoWidth, borderRadius: rounded ? Radius.lg : 0 }}
         keyExtractor={(p) => p.id}
         onMomentumScrollEnd={(e) => onIndexChange(Math.round(e.nativeEvent.contentOffset.x / photoWidth))}
         renderItem={({ item }) => (

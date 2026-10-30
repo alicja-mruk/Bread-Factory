@@ -8,11 +8,14 @@ type ScreenProps = {
   children: ReactNode;
   scroll?: boolean;
   padded?: boolean;
+  maxWidth?: number;
 };
 
-export const Screen = ({ children, scroll = true, padded = true }: ScreenProps) => {
+export const Screen = ({ children, scroll = true, padded = true, maxWidth }: ScreenProps) => {
   const { colors } = useTheme();
-  const inner = <View style={[styles.content, padded && { padding: Spacing.md }]}>{children}</View>;
+  const inner = (
+    <View style={[styles.content, maxWidth ? { maxWidth } : null, padded && { padding: Spacing.md }]}>{children}</View>
+  );
   return scroll ? (
     <ScrollView
       style={{ backgroundColor: colors.background }}

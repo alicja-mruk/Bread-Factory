@@ -1,6 +1,7 @@
 import { View } from 'react-native';
 
-import { AppText, Card } from '@/components/ui';
+import { CardTitle } from '@/components/bread-detail/card-title';
+import { AppText, Card, Divider } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { analyzeFormula } from '@/lib/formula';
 import type { Ingredient } from '@/lib/types';
@@ -10,19 +11,22 @@ export const FormulaCard = ({ ingredients }: { ingredients: Ingredient[] }) => {
   if (ingredients.length === 0) return null;
   const formula = analyzeFormula(ingredients);
   return (
-    <Card>
-      <AppText variant="label" secondary>
-        {t('detail.formula')}
-      </AppText>
+    <Card style={{ gap: 0 }}>
+      <CardTitle icon="flask-outline" title={t('detail.formula')} />
       {ingredients.map((ing, i) => {
         const pct = formula.pct(ing.grams);
         return (
-          <View key={i} style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 12 }}>
-            <AppText style={{ flex: 1 }}>{ing.name}</AppText>
-            <AppText secondary>
-              {ing.grams ? `${ing.grams} g` : ''}
-              {pct !== null ? `  ·  ${pct} %` : ''}
-            </AppText>
+          <View key={i}>
+            {i > 0 ? <Divider /> : null}
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 11 }}>
+              <AppText style={{ flex: 1, fontSize: 16 }}>{ing.name}</AppText>
+              <AppText secondary style={{ fontSize: 15 }}>
+                {ing.grams ? `${ing.grams} g` : ''}
+              </AppText>
+              <AppText style={{ minWidth: 64, textAlign: 'right', fontSize: 16, fontWeight: '700' }}>
+                {pct !== null ? `${pct} %` : ''}
+              </AppText>
+            </View>
           </View>
         );
       })}

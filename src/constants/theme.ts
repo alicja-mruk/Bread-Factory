@@ -41,3 +41,6 @@ export const Colors: { light: Palette; dark: Palette } = {
 export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 export const Radius = { sm: 10, md: 16, lg: 24, pill: 999 } as const;
 export const MaxContentWidth = 760;
+export const HomeMaxWidth = 1200;
+export const DetailMaxWidth = 1120;
+export const WideBreakpoint = 1000;

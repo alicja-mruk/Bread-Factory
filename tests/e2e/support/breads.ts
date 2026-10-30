@@ -60,7 +60,7 @@ export const BREADS: TestBread[] = [
     expected: {
       hydration: '72 %',
       bakeLoss: '12 %',
-      formulaRows: [/Mąka\s+900 g\s+·\s+90 %/, /Woda\s+720 g\s+·\s+72 %/, /Sól\s+20 g\s+·\s+2 %/],
+      formulaRows: [/Mąka\s+900 g\s+90 %/, /Woda\s+720 g\s+72 %/, /Sól\s+20 g\s+2 %/],
     },
     searchHits: ['wiejski', 'typ 650', 'zakwas'],
   },
@@ -92,7 +92,7 @@ export const BREADS: TestBread[] = [
     expected: {
       hydration: '85 %',
       bakeLoss: '10 %',
-      formulaRows: [/Mąka\s+1000 g\s+·\s+100 %/, /Woda\s+850 g\s+·\s+85 %/, /Zakwas\s+300 g\s+·\s+30 %/],
+      formulaRows: [/Mąka\s+1000 g\s+100 %/, /Woda\s+850 g\s+85 %/, /Zakwas\s+300 g\s+30 %/],
     },
     searchHits: ['razowy', 'razowa typ 2000'],
   },
@@ -125,7 +125,7 @@ export const BREADS: TestBread[] = [
     expected: {
       hydration: '30 %',
       bakeLoss: '8.9 %',
-      formulaRows: [/Masło\s+250 g\s+·\s+50 %/, /Miód\s+50 g\s+·\s+10 %/],
+      formulaRows: [/Masło\s+250 g\s+50 %/, /Miód\s+50 g\s+10 %/],
     },
     searchHits: ['brioche', 'masło', 'miód'],
   },
@@ -151,7 +151,7 @@ export const BREADS: TestBread[] = [
     expected: {
       hydration: '65 %',
       bakeLoss: '',
-      formulaRows: [/Woda\s+325 g\s+·\s+65 %/, /Oliwa\s+20 g\s+·\s+4 %/],
+      formulaRows: [/Woda\s+325 g\s+65 %/, /Oliwa\s+20 g\s+4 %/],
     },
     searchHits: ['pita', 'oliwa'],
   },

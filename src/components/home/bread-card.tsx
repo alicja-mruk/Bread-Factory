@@ -37,14 +37,14 @@ export const BreadCard = ({ bread, width }: { bread: Bread; width: number }) => 
         </View>
       ) : null}
       <View style={{ padding: 12, gap: 4 }}>
-        <AppText variant="heading" numberOfLines={1} style={{ fontSize: 16 }}>
+        <AppText variant="heading" numberOfLines={1} style={{ fontSize: width >= 240 ? 19 : 16 }}>
           {bread.title}
         </AppText>
-        <AppText variant="small" secondary numberOfLines={1}>
+        <AppText secondary numberOfLines={1} style={{ fontSize: width >= 240 ? 15 : 14 }}>
           {formatDate(bread.baked_on, locale)}
           {bread.weight_g ? ` · ${bread.weight_g} g` : ''}
         </AppText>
-        <Stars value={bread.rating} size={14} />
+        <Stars value={bread.rating} size={width >= 240 ? 18 : 14} />
       </View>
     </Pressable>
   );

@@ -13,10 +13,11 @@ type ButtonProps = {
   variant?: 'primary' | 'secondary' | 'danger';
   loading?: boolean;
   disabled?: boolean;
+  compact?: boolean;
   style?: StyleProp<ViewStyle>;
 };
 
-export const Button = ({ label, onPress, icon, variant = 'primary', loading, disabled, style }: ButtonProps) => {
+export const Button = ({ label, onPress, icon, variant = 'primary', loading, disabled, compact, style }: ButtonProps) => {
   const { colors } = useTheme();
   const bg = variant === 'primary' ? colors.primary : variant === 'danger' ? 'transparent' : colors.surfaceAlt;
   const fg = variant === 'primary' ? colors.onPrimary : variant === 'danger' ? colors.danger : colors.text;
@@ -29,6 +30,7 @@ export const Button = ({ label, onPress, icon, variant = 'primary', loading, dis
       disabled={inactive}
       style={({ pressed }) => [
         styles.button,
+        compact && styles.compact,
         { backgroundColor: bg, opacity: inactive ? 0.5 : pressed ? 0.8 : 1 },
         variant === 'danger' && { borderWidth: 1, borderColor: colors.danger },
         style,
@@ -37,8 +39,10 @@ export const Button = ({ label, onPress, icon, variant = 'primary', loading, dis
         <ActivityIndicator color={fg} />
       ) : (
         <>
-          {icon ? <Ionicons name={icon} size={18} color={fg} /> : null}
-          <Text style={{ color: fg, fontFamily: Font.semibold, fontSize: 16 }}>{label}</Text>
+          {icon ? <Ionicons name={icon} size={compact ? 17 : 18} color={fg} /> : null}
+          <Text numberOfLines={1} style={{ color: fg, fontFamily: Font.semibold, fontSize: compact ? 14 : 16 }}>
+            {label}
+          </Text>
         </>
       )}
     </Pressable>
@@ -55,4 +59,5 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 8,
   },
+  compact: { paddingHorizontal: 8, gap: 6, minWidth: 0 },
 });

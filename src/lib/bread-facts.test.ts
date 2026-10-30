@@ -1,23 +1,22 @@
 import { translate } from '@/i18n';
-import { buildFactGroups } from '@/lib/bread-facts';
+import { buildFactGroups, type Fact } from '@/lib/bread-facts';
 import { makeBread } from '@/test/fixtures';
 
 const t = (key: Parameters<typeof translate>[1], params?: Record<string, string | number>) => translate('pl', key, params);
-const asObject = (facts: [string, string | null][]) => Object.fromEntries(facts);
+const byLabel = (facts: Fact[]) => Object.fromEntries(facts.map((f) => [f.label, f.value]));
 
 describe('buildFactGroups', () => {
   const groups = buildFactGroups(makeBread(), t, 'pl-PL');
 
   it('describes the bread in the overview', () => {
-    const overview = asObject(groups.overview);
+    const overview = byLabel(groups.overview);
     expect(overview['Rodzaj']).toBe('Na zakwasie');
     expect(overview['Mąka']).toBe('Pszenna typ 650');
-    expect(overview['Nawodnienie']).toBe('72 %');
     expect(overview['Zaczyn']).toBe('20 % · Zakwas żytni');
   });
 
   it('summarises fermentation, joining time and temperature', () => {
-    const fermentation = asObject(groups.fermentation);
+    const fermentation = byLabel(groups.fermentation);
     expect(fermentation['Temp. ciasta']).toBe('25 °C');
     expect(fermentation['Autoliza']).toBe('30 min');
     expect(fermentation['Fermentacja główna']).toBe('4 godz. · 24 °C');
@@ -26,13 +25,32 @@ describe('buildFactGroups', () => {
   });
 
   it('summarises baking and calculates the bake loss', () => {
-    const baking = asObject(groups.baking);
-    expect(baking['Piekarnik']).toBe('240 °C');
+    const baking = byLabel(groups.baking);
     expect(baking['Sposób pieczenia']).toBe('Garnek żeliwny');
     expect(baking['Para']).toBe('tak');
     expect(baking['Waga ciasta']).toBe('1000 g');
     expect(baking['Waga bochenka']).toBe('880 g');
     expect(baking['Ubytek wypiekowy']).toBe('12 %');
+  });
+
+  it('gives every row an icon', () => {
+    for (const fact of [...groups.overview, ...groups.fermentation, ...groups.baking]) {
+      expect([fact.label, fact.icon.length > 0]).toEqual([fact.label, true]);
+    }
+  });
+
+  it('shows the four key figures as highlights', () => {
+    expect(groups.highlights.map((h) => [h.key, h.value])).toEqual([
+      ['hydration', '72 %'],
+      ['weight', '880 g'],
+      ['bake', '45 min'],
+      ['oven', '240 °C'],
+    ]);
+  });
+
+  it('leaves out highlights that were not filled in', () => {
+    const sparse = buildFactGroups(makeBread({ hydration_pct: null, bake_minutes: null, oven_temp_c: null }), t, 'pl-PL');
+    expect(sparse.highlights.map((h) => h.key)).toEqual(['weight']);
   });
 
   it('lists the ratings in the order crust, spring, crumb, aroma, flavor', () => {
@@ -44,8 +62,6 @@ describe('buildFactGroups', () => {
     const empty = buildFactGroups(
       makeBread({
         bread_type: null,
-        flour: null,
-        hydration_pct: null,
         starter: null,
         preferment_pct: null,
         dough_temp_c: null,
@@ -61,17 +77,16 @@ describe('buildFactGroups', () => {
       t,
       'pl-PL',
     );
-    const all = [...empty.overview.slice(1), ...empty.fermentation, ...empty.baking.filter(([k]) => k !== 'Piekarnik')];
-    expect(asObject(empty.overview)['Rodzaj']).toBeNull();
-    expect(asObject(empty.fermentation)['Fermentacja główna']).toBeNull();
-    expect(asObject(empty.baking)['Ubytek wypiekowy']).toBeNull();
+    expect(byLabel(empty.overview)['Rodzaj']).toBeNull();
+    expect(byLabel(empty.overview)['Zaczyn']).toBeNull();
+    expect(byLabel(empty.fermentation)['Fermentacja główna']).toBeNull();
+    expect(byLabel(empty.baking)['Ubytek wypiekowy']).toBeNull();
     expect(empty.tasting[0][2]).toBeNull();
-    expect(all.length).toBeGreaterThan(0);
   });
 
   it('translates labels into English', () => {
     const en = buildFactGroups(makeBread(), (k, p) => translate('en', k, p), 'en-GB');
-    expect(asObject(en.baking)['Oven']).toBe('240 °C');
-    expect(asObject(en.baking)['Baked in / on']).toBe('Dutch oven');
+    expect(byLabel(en.baking)['Baked in / on']).toBe('Dutch oven');
+    expect(en.highlights[2].label).toBe('Bake time');
   });
 });
