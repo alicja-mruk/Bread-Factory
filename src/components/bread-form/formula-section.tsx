@@ -7,7 +7,7 @@ import { SubSection } from '@/components/bread-form/sub-section';
 import { chipRow, row } from '@/components/bread-form/styles';
 import { QuickText, QuickValues } from '@/components/quick-values';
 import { Section } from '@/components/section';
-import { Chip, Field } from '@/components/ui';
+import { Chip, Field, InfoNote } from '@/components/ui';
 import { FLOUR_PRESETS, NUMBER_PRESETS, STARTER_PRESETS } from '@/constants/presets';
 import type { IngredientsApi } from '@/hooks/use-bread-form';
 import { useI18n } from '@/i18n';
@@ -67,6 +67,7 @@ export const FormulaSection = ({ form, set, ingredients, formula }: FormulaSecti
       </SubSection>
 
       <SubSection title={t('sub.ingredients')} icon="format-list-bulleted">
+        {ingredients.rows.length > 0 ? <InfoNote text={t('formula.percentHelp')} /> : null}
         {ingredients.rows.map((r, i) => (
           <IngredientRow
             key={i}

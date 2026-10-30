@@ -155,6 +155,8 @@ export const en: Record<TranslationKey, string> = {
   'vessel.tray': 'Tray',
 
   'formula.computedHydration': 'Calculated: {value}%',
+  'formula.percentHelp':
+    "Baker's percentages: each ingredient's weight relative to all the flour (flour = 100%).",
   'formula.totals': 'Total',
   'formula.totalFlour': 'Flour',
   'formula.totalWater': 'Water',

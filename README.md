@@ -48,6 +48,11 @@ npm run android  # Android emulator / device
 
 Camera, gallery saving and mail attachments need a development build or Expo Go on a real device. They are not available in a plain browser.
 
+## Project structure
+
+- `src/app` routes (Expo Router), `src/components`, `src/hooks`, `src/lib` (logic, no UI), `src/i18n`, `src/constants`, `src/test` (test helpers).
+- A component or module with a test lives in its own folder: `segmented-control/index.tsx` plus `segmented-control/segmented-control.test.tsx`. A single-file component is a plain file (`hero.tsx`). Imports use the folder or file path (`@/components/auth/segmented-control`), never `/index`.
+
 ## Tests and checks
 
 ```bash

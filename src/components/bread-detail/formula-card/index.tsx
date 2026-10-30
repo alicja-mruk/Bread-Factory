@@ -17,6 +17,9 @@ export const FormulaCard = ({ ingredients }: FormulaCardProps) => {
   return (
     <Card reveal style={{ gap: 0 }}>
       <CardTitle icon="flask-outline" title={t('detail.formula')} />
+      <AppText secondary style={{ fontSize: 14, marginBottom: 6 }}>
+        {t('formula.percentHelp')}
+      </AppText>
       {ingredients.map((ing, i) => {
         const pct = formula.pct(ing.grams);
 

@@ -154,6 +154,8 @@ export const pl = {
   'vessel.tray': 'Blacha',
 
   'formula.computedHydration': 'Wyliczone: {value}%',
+  'formula.percentHelp':
+    'Procenty piekarskie: masa składnika w stosunku do całej mąki (mąka = 100%).',
   'formula.totals': 'Łącznie',
   'formula.totalFlour': 'Mąka',
   'formula.totalWater': 'Woda',
