@@ -1,6 +1,6 @@
-export function formatDate(iso: string) {
+export function formatDate(iso: string, locale: string) {
   const [y, m, d] = iso.split('-').map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  return new Date(y, m - 1, d).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
 export function todayIso() {
@@ -13,4 +13,15 @@ export function todayIso() {
 export function parseNumber(text: string): number | null {
   const n = Number(text.trim().replace(',', '.'));
   return text.trim() === '' || Number.isNaN(n) ? null : n;
+}
+
+/** Parses "YYYY-MM-DD" as a local date (new Date(iso) would shift it by the timezone). */
+export function parseIso(iso: string): Date {
+  const [y, m, d] = iso.split('-').map(Number);
+  return new Date(y, (m || 1) - 1, d || 1);
+}
+
+export function toIso(date: Date): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }

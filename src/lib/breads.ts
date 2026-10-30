@@ -1,6 +1,7 @@
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as Crypto from 'expo-crypto';
 
+import { t } from '@/i18n';
 import { PHOTO_BUCKET, supabase } from '@/lib/supabase';
 import type { Bread, BreadInput, Photo } from '@/lib/types';
 
@@ -73,7 +74,7 @@ async function compress(uri: string): Promise<ArrayBuffer> {
 
 export async function saveBread({ id, input, keptPhotos, newPhotos }: SaveArgs): Promise<string> {
   const { data: userData, error: userError } = await supabase.auth.getUser();
-  if (userError || !userData.user) throw userError ?? new Error('Not signed in');
+  if (userError || !userData.user) throw userError ?? new Error(t('share.notSignedIn'));
   const userId = userData.user.id;
 
   let breadId = id;

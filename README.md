@@ -1,4 +1,4 @@
-# Chlebek 🍞
+# Chlebek
 
 A bread journal for bakers. Add photos of every loaf together with flour, ingredients, process, weight, oven settings and star ratings. Share the photos to WhatsApp/Instagram, save them, or e-mail them. Runs on iOS, Android and the web from one Expo codebase.
 
@@ -8,6 +8,7 @@ A bread journal for bakers. Add photos of every loaf together with flour, ingred
 - Details: name, date, flour, weight (g), hydration %, starter/yeast, ingredient list with grams, process notes, oven °C, bake minutes, free notes
 - Star ratings: overall, crumb, crust, flavor
 - Search by name, flour or ingredient
+- Polish (default) and English, switchable in Settings; add more languages by copying `src/i18n/en.ts`
 - Light / dark / system theme (Settings)
 - Share (system share sheet, with caption), Save to gallery / download, E-mail with the photo attached
 - Sign-in with e-mail and password; each baker sees only their own breads

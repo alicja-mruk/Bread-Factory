@@ -1,8 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import type { ComponentProps, ReactNode } from 'react';
 import {
   ActivityIndicator,
-  Alert,
   Platform,
   Pressable,
   ScrollView,
@@ -16,26 +15,14 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { Font, bodyFont } from '@/constants/fonts';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
+import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
-/** Cross-platform confirm dialog (Alert.alert does nothing useful on web). */
-export function confirm(title: string, message: string, confirmLabel = 'OK'): Promise<boolean> {
-  if (Platform.OS === 'web') return Promise.resolve(window.confirm(`${title}\n\n${message}`));
-  return new Promise((resolve) =>
-    Alert.alert(title, message, [
-      { text: 'Cancel', style: 'cancel', onPress: () => resolve(false) },
-      { text: confirmLabel, style: 'destructive', onPress: () => resolve(true) },
-    ]),
-  );
-}
-
-export function notify(title: string, message?: string) {
-  if (Platform.OS === 'web') window.alert(message ? `${title}\n\n${message}` : title);
-  else Alert.alert(title, message);
-}
+export { confirm, notify } from '@/lib/feedback';
 
 export function Screen({
   children,
@@ -68,14 +55,43 @@ export function AppText({
   secondary,
   style,
   ...rest
-}: TextProps & { variant?: 'title' | 'heading' | 'body' | 'small' | 'label'; secondary?: boolean }) {
+}: TextProps & { variant?: 'display' | 'title' | 'heading' | 'body' | 'small' | 'label'; secondary?: boolean }) {
   const { colors } = useTheme();
+  const weight = StyleSheet.flatten(style)?.fontWeight;
+  const family =
+    variant === 'display' || variant === 'title'
+      ? Font.display
+      : variant === 'heading'
+        ? Font.displaySemibold
+        : variant === 'label'
+          ? Font.semibold
+          : bodyFont(weight);
   return (
     <Text
       {...rest}
-      style={[{ color: secondary ? colors.textSecondary : colors.text }, textStyles[variant], style]}
+      style={[
+        { color: secondary ? colors.textSecondary : colors.text },
+        textStyles[variant],
+        style,
+        // One font family per weight, so the CSS weight must not be applied on top.
+        { fontFamily: family, fontWeight: 'normal' },
+      ]}
     />
   );
+}
+
+/** Bread icon from the Material Community set, used wherever there is no photo. */
+export function BreadIcon({
+  size = 40,
+  color,
+  name = 'bread-slice',
+}: {
+  size?: number;
+  color?: string;
+  name?: 'bread-slice' | 'bread-slice-outline' | 'baguette';
+}) {
+  const { colors } = useTheme();
+  return <MaterialCommunityIcons name={name} size={size} color={color ?? colors.primary} />;
 }
 
 export function Card({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
@@ -124,7 +140,7 @@ export function Button({
       ) : (
         <>
           {icon ? <Ionicons name={icon} size={18} color={fg} /> : null}
-          <Text style={{ color: fg, fontWeight: '600', fontSize: 16 }}>{label}</Text>
+          <Text style={{ color: fg, fontFamily: Font.semibold, fontSize: 16 }}>{label}</Text>
         </>
       )}
     </Pressable>
@@ -160,10 +176,12 @@ export function IconButton({
 export function Field({
   label,
   suffix,
+  icon,
+  right,
   multiline,
   style,
   ...rest
-}: TextInputProps & { label: string; suffix?: string }) {
+}: TextInputProps & { label: string; suffix?: string; icon?: IconName; right?: ReactNode }) {
   const { colors } = useTheme();
   return (
     <View style={[{ gap: 6 }, style as StyleProp<ViewStyle>]}>
@@ -175,13 +193,14 @@ export function Field({
           styles.inputWrap,
           { backgroundColor: colors.surface, borderColor: colors.border },
         ]}>
+        {icon ? <Ionicons name={icon} size={18} color={colors.textSecondary} style={{ marginRight: 10 }} /> : null}
         <TextInput
           {...rest}
           multiline={multiline}
           placeholderTextColor={colors.textSecondary}
           style={[
             styles.input,
-            { color: colors.text },
+            { color: colors.text, fontFamily: Font.regular },
             multiline && { minHeight: 96, textAlignVertical: 'top' },
             Platform.OS === 'web' && ({ outlineStyle: 'none' } as object),
           ]}
@@ -191,6 +210,7 @@ export function Field({
             {suffix}
           </AppText>
         ) : null}
+        {right}
       </View>
     </View>
   );
@@ -206,6 +226,7 @@ export function Stars({
   size?: number;
 }) {
   const { colors } = useTheme();
+  const { t } = useI18n();
   return (
     <View style={{ flexDirection: 'row', gap: 2 }}>
       {[1, 2, 3, 4, 5].map((n) => {
@@ -221,7 +242,7 @@ export function Stars({
           <Pressable
             key={n}
             hitSlop={4}
-            accessibilityLabel={`${n} stars`}
+            accessibilityLabel={t('common.stars', { n })}
             onPress={() => onChange(value === n ? null : n)}>
             {icon}
           </Pressable>
@@ -249,11 +270,12 @@ export function Chip({ label, onPress, icon }: { label: string; onPress?: () => 
 }
 
 const textStyles = StyleSheet.create({
-  title: { fontSize: 28, fontWeight: '700', letterSpacing: -0.4 },
-  heading: { fontSize: 18, fontWeight: '700' },
+  display: { fontSize: 40, lineHeight: 46, letterSpacing: -0.8 },
+  title: { fontSize: 28, letterSpacing: -0.4 },
+  heading: { fontSize: 18 },
   body: { fontSize: 16, lineHeight: 24 },
   small: { fontSize: 14, lineHeight: 20 },
-  label: { fontSize: 13, fontWeight: '600', letterSpacing: 0.3, textTransform: 'uppercase' },
+  label: { fontSize: 13, letterSpacing: 0.4, textTransform: 'uppercase' },
 });
 
 const styles = StyleSheet.create({

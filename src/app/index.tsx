@@ -2,9 +2,11 @@ import { Ionicons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { Stack, router, useFocusEffect } from 'expo-router';
 import { useCallback, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, TextInput, View, useWindowDimensions } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, View, useWindowDimensions } from 'react-native';
 
-import { AppText, IconButton, Stars } from '@/components/ui';
+import { SearchBar } from '@/components/search-bar';
+import { AppText, BreadIcon, IconButton, Stars } from '@/components/ui';
+import { useI18n } from '@/i18n';
 import { MaxContentWidth, Radius, Spacing } from '@/constants/theme';
 import { listBreads } from '@/lib/breads';
 import { formatDate } from '@/lib/format';
@@ -15,6 +17,7 @@ const GAP = 12;
 
 export default function Home() {
   const { colors } = useTheme();
+  const { t } = useI18n();
   const { width } = useWindowDimensions();
   const [breads, setBreads] = useState<Bread[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -54,7 +57,7 @@ export default function Home() {
     <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center' }}>
       <Stack.Screen
         options={{
-          headerRight: () => <IconButton icon="settings-outline" label="Settings" onPress={() => router.push('/settings')} />,
+          headerRight: () => <IconButton icon="settings-outline" label={t('home.settings')} onPress={() => router.push('/settings')} />,
         }}
       />
       <View style={{ flex: 1, width: '100%', maxWidth: MaxContentWidth + 240 }}>
@@ -77,15 +80,8 @@ export default function Home() {
             />
           }
           ListHeaderComponent={
-            <View style={[styles.search, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-              <Ionicons name="search" size={18} color={colors.textSecondary} />
-              <TextInput
-                value={query}
-                onChangeText={setQuery}
-                placeholder="Search by name, flour, ingredient…"
-                placeholderTextColor={colors.textSecondary}
-                style={{ flex: 1, color: colors.text, fontSize: 16, minHeight: 44 }}
-              />
+            <View style={styles.search}>
+              <SearchBar value={query} onChangeText={setQuery} placeholder={t('home.search')} />
             </View>
           }
           ListEmptyComponent={
@@ -93,10 +89,12 @@ export default function Home() {
               <ActivityIndicator color={colors.primary} style={{ marginTop: 48 }} />
             ) : (
               <View style={{ alignItems: 'center', padding: Spacing.xl, gap: 8 }}>
-                <AppText style={{ fontSize: 48 }}>{error ? '⚠️' : '🥖'}</AppText>
-                <AppText variant="heading">{error ? 'Could not load breads' : query ? 'Nothing found' : 'No breads yet'}</AppText>
+                <BreadIcon size={56} name={error ? 'bread-slice-outline' : 'baguette'} />
+                <AppText variant="heading">
+                  {error ? t('home.loadFailed') : query ? t('home.noResultsTitle') : t('home.emptyTitle')}
+                </AppText>
                 <AppText secondary style={{ textAlign: 'center' }}>
-                  {error ?? (query ? 'Try another search.' : 'Tap + to add your first loaf.')}
+                  {error ?? (query ? t('home.noResultsHelp') : t('home.emptyHelp'))}
                 </AppText>
               </View>
             )
@@ -106,7 +104,7 @@ export default function Home() {
       </View>
 
       <Pressable
-        accessibilityLabel="Add bread"
+        accessibilityLabel={t('home.add')}
         accessibilityRole="button"
         onPress={() => router.push('/bread/edit')}
         style={({ pressed }) => [styles.fab, { backgroundColor: colors.primary, opacity: pressed ? 0.85 : 1 }]}>
@@ -118,6 +116,7 @@ export default function Home() {
 
 function BreadCard({ bread, width }: { bread: Bread; width: number }) {
   const { colors } = useTheme();
+  const { locale } = useI18n();
   const cover = bread.photos[0]?.url;
   return (
     <Pressable
@@ -130,7 +129,7 @@ function BreadCard({ bread, width }: { bread: Bread; width: number }) {
         <Image source={{ uri: cover }} style={{ width: '100%', aspectRatio: 1 }} contentFit="cover" transition={150} />
       ) : (
         <View style={{ width: '100%', aspectRatio: 1, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' }}>
-          <AppText style={{ fontSize: 40 }}>🍞</AppText>
+          <BreadIcon size={44} color={colors.textSecondary} />
         </View>
       )}
       {bread.photos.length > 1 ? (
@@ -146,7 +145,7 @@ function BreadCard({ bread, width }: { bread: Bread; width: number }) {
           {bread.title}
         </AppText>
         <AppText variant="small" secondary numberOfLines={1}>
-          {formatDate(bread.baked_on)}
+          {formatDate(bread.baked_on, locale)}
           {bread.weight_g ? ` · ${bread.weight_g} g` : ''}
         </AppText>
         <Stars value={bread.rating} size={14} />
@@ -156,16 +155,7 @@ function BreadCard({ bread, width }: { bread: Bread; width: number }) {
 }
 
 const styles = StyleSheet.create({
-  search: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    marginHorizontal: Spacing.md,
-    marginBottom: Spacing.sm,
-    paddingHorizontal: 14,
-    borderRadius: Radius.pill,
-    borderWidth: 1,
-  },
+  search: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.sm },
   card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   badge: {
     position: 'absolute',

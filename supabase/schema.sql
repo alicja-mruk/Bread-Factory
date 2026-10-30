@@ -32,6 +32,7 @@ create table if not exists public.bread_photos (
 
 create index if not exists breads_user_baked_idx on public.breads (user_id, baked_on desc);
 create index if not exists bread_photos_bread_idx on public.bread_photos (bread_id, position);
+create index if not exists bread_photos_user_idx on public.bread_photos (user_id);
 
 alter table public.breads enable row level security;
 alter table public.bread_photos enable row level security;
@@ -44,10 +45,10 @@ alter table public.bread_photos enable row level security;
 --    using (bucket_id = 'bread-photos' and auth.uid() is not null);
 -- Editing and deleting stay limited to the owner.)
 create policy "breads: owner all" on public.breads
-  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 create policy "photos: owner all" on public.bread_photos
-  for all using (user_id = auth.uid()) with check (user_id = auth.uid());
+  for all using (user_id = (select auth.uid())) with check (user_id = (select auth.uid()));
 
 -- Private storage bucket for the photos (max 10 MB per file, images only).
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
@@ -56,10 +57,10 @@ on conflict (id) do nothing;
 
 -- Files live under "<user id>/<bread id>/<file>", so the first folder must be the user's id.
 create policy "bread-photos: owner read" on storage.objects
-  for select using (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+  for select using (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
 create policy "bread-photos: owner insert" on storage.objects
-  for insert with check (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+  for insert with check (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
 
 create policy "bread-photos: owner delete" on storage.objects
-  for delete using (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = auth.uid()::text);
+  for delete using (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);

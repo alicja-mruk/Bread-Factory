@@ -1,12 +1,23 @@
+import { DMSans_400Regular, DMSans_500Medium, DMSans_600SemiBold, DMSans_700Bold } from '@expo-google-fonts/dm-sans';
+import { Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
+import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 
+import { FeedbackHost } from '@/components/feedback';
+import { Font } from '@/constants/fonts';
+import { I18nProvider, useI18n } from '@/i18n';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { ThemeProvider, useTheme } from '@/lib/theme';
 
+SplashScreen.preventAutoHideAsync().catch(() => {});
+
 function RootStack() {
   const { colors, scheme } = useTheme();
+  const { t } = useI18n();
   const { session, loading } = useAuth();
 
   if (loading) {
@@ -25,14 +36,14 @@ function RootStack() {
           headerStyle: { backgroundColor: colors.background },
           headerTintColor: colors.text,
           headerShadowVisible: false,
-          headerTitleStyle: { fontWeight: '700' },
+          headerTitleStyle: { fontFamily: Font.displaySemibold, fontSize: 20 },
           contentStyle: { backgroundColor: colors.background },
         }}>
         <Stack.Protected guard={!!session}>
-          <Stack.Screen name="index" options={{ title: 'My breads' }} />
+          <Stack.Screen name="index" options={{ title: t('nav.home') }} />
           <Stack.Screen name="bread/[id]" options={{ title: '' }} />
-          <Stack.Screen name="bread/edit" options={{ title: 'Bread', presentation: 'modal' }} />
-          <Stack.Screen name="settings" options={{ title: 'Settings' }} />
+          <Stack.Screen name="bread/edit" options={{ title: t('nav.newBread'), presentation: 'modal' }} />
+          <Stack.Screen name="settings" options={{ title: t('nav.settings') }} />
         </Stack.Protected>
         <Stack.Protected guard={!session}>
           <Stack.Screen name="sign-in" options={{ headerShown: false }} />
@@ -43,11 +54,31 @@ function RootStack() {
 }
 
 export default function RootLayout() {
+  const [fontsLoaded, fontError] = useFonts({
+    [Font.regular]: DMSans_400Regular,
+    [Font.medium]: DMSans_500Medium,
+    [Font.semibold]: DMSans_600SemiBold,
+    [Font.bold]: DMSans_700Bold,
+    [Font.displaySemibold]: Fraunces_600SemiBold,
+    [Font.display]: Fraunces_700Bold,
+  });
+  const ready = fontsLoaded || !!fontError;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync().catch(() => {});
+  }, [ready]);
+
+  // A font that fails to load must not block the app: it falls back to the system font.
+  if (!ready) return null;
+
   return (
-    <ThemeProvider>
-      <AuthProvider>
-        <RootStack />
-      </AuthProvider>
-    </ThemeProvider>
+    <I18nProvider>
+      <ThemeProvider>
+        <AuthProvider>
+          <RootStack />
+          <FeedbackHost />
+        </AuthProvider>
+      </ThemeProvider>
+    </I18nProvider>
   );
 }

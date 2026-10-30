@@ -4,20 +4,21 @@ import { Asset, requestPermissionsAsync } from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
+import { t } from '@/i18n';
 import type { Bread } from '@/lib/types';
 
 /** Text that accompanies a shared photo (WhatsApp, Instagram caption, e-mail body ...). */
 export function buildCaption(bread: Bread): string {
-  const lines = [`🍞 ${bread.title}`];
-  const facts: string[] = [];
-  if (bread.flour) facts.push(`Flour: ${bread.flour}`);
-  if (bread.weight_g) facts.push(`Weight: ${bread.weight_g} g`);
-  if (bread.hydration_pct) facts.push(`Hydration: ${bread.hydration_pct}%`);
-  if (bread.oven_temp_c && bread.bake_minutes) facts.push(`Baked ${bread.bake_minutes} min at ${bread.oven_temp_c} °C`);
-  lines.push(...facts);
+  const lines = [bread.title];
+  if (bread.flour) lines.push(t('share.flour', { value: bread.flour }));
+  if (bread.weight_g) lines.push(t('share.weight', { value: bread.weight_g }));
+  if (bread.hydration_pct) lines.push(t('share.hydration', { value: bread.hydration_pct }));
+  if (bread.oven_temp_c && bread.bake_minutes) {
+    lines.push(t('share.bake', { min: bread.bake_minutes, temp: bread.oven_temp_c }));
+  }
   if (bread.ingredients.length > 0) {
-    lines.push('', 'Ingredients:');
-    for (const i of bread.ingredients) lines.push(`• ${i.name}${i.grams ? ` – ${i.grams} g` : ''}`);
+    lines.push('', t('share.ingredients'));
+    for (const i of bread.ingredients) lines.push(`- ${i.name}${i.grams ? ` – ${i.grams} g` : ''}`);
   }
   if (bread.notes) lines.push('', bread.notes);
   return lines.join('\n');
@@ -48,7 +49,7 @@ function triggerWebDownload(blob: Blob, name: string) {
 
 async function fetchBlob(url: string): Promise<Blob> {
   const res = await fetch(url);
-  if (!res.ok) throw new Error('Could not download the photo');
+  if (!res.ok) throw new Error(t('share.downloadFailed'));
   return res.blob();
 }
 
@@ -73,7 +74,7 @@ export async function sharePhoto(bread: Bread, photoUrl: string): Promise<void> 
     return;
   }
 
-  if (!(await Sharing.isAvailableAsync())) throw new Error('Sharing is not available on this device');
+  if (!(await Sharing.isAvailableAsync())) throw new Error(t('share.unavailable'));
   const file = await downloadToCache(photoUrl, name);
   await Sharing.shareAsync(file.uri, { mimeType: 'image/jpeg', dialogTitle: bread.title, UTI: 'public.jpeg' });
 }
@@ -88,7 +89,7 @@ export async function savePhoto(bread: Bread, photoUrl: string): Promise<'galler
   }
 
   const permission = await requestPermissionsAsync(true);
-  if (!permission.granted) throw new Error('Permission to save photos was denied');
+  if (!permission.granted) throw new Error(t('share.permissionDenied'));
   const file = await downloadToCache(photoUrl, name);
   await Asset.create(file.uri);
   return 'gallery';
@@ -96,7 +97,7 @@ export async function savePhoto(bread: Bread, photoUrl: string): Promise<'galler
 
 /** Composes an e-mail with the photo attached. On web, mail clients cannot get attachments, so the photo is downloaded as well. */
 export async function emailPhoto(bread: Bread, photoUrl: string): Promise<void> {
-  const subject = `🍞 ${bread.title}`;
+  const subject = bread.title;
   const body = buildCaption(bread);
 
   if (Platform.OS === 'web') {
@@ -105,7 +106,7 @@ export async function emailPhoto(bread: Bread, photoUrl: string): Promise<void> 
     return;
   }
 
-  if (!(await MailComposer.isAvailableAsync())) throw new Error('No mail app is set up on this device');
+  if (!(await MailComposer.isAvailableAsync())) throw new Error(t('share.noMail'));
   const file = await downloadToCache(photoUrl, fileNameFor(bread));
   await MailComposer.composeAsync({ subject, body, attachments: [file.uri] });
 }
