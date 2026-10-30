@@ -11,7 +11,7 @@ const MAX_PHOTO_WIDTH = 1600;
 type PhotoRow = Omit<Photo, 'url'>;
 type BreadRow = Omit<Bread, 'photos'> & { photos: PhotoRow[] | null };
 
-async function withSignedUrls(rows: BreadRow[]): Promise<Bread[]> {
+const withSignedUrls = async (rows: BreadRow[]): Promise<Bread[]> => {
   const paths = rows.flatMap((r) => (r.photos ?? []).map((p) => p.path));
   const urls = new Map<string, string>();
 
@@ -31,9 +31,9 @@ async function withSignedUrls(rows: BreadRow[]): Promise<Bread[]> {
       .sort((a, b) => a.position - b.position)
       .map((p) => ({ ...p, url: urls.get(p.path) ?? '' })),
   }));
-}
+};
 
-export async function listBreads(): Promise<Bread[]> {
+export const listBreads = async (): Promise<Bread[]> => {
   const { data, error } = await supabase
     .from('breads')
     .select('*, photos:bread_photos(*)')
@@ -41,9 +41,9 @@ export async function listBreads(): Promise<Bread[]> {
     .order('created_at', { ascending: false });
   if (error) throw error;
   return withSignedUrls((data ?? []) as BreadRow[]);
-}
+};
 
-export async function getBread(id: string): Promise<Bread | null> {
+export const getBread = async (id: string): Promise<Bread | null> => {
   const { data, error } = await supabase
     .from('breads')
     .select('*, photos:bread_photos(*)')
@@ -52,7 +52,7 @@ export async function getBread(id: string): Promise<Bread | null> {
   if (error) throw error;
   if (!data) return null;
   return (await withSignedUrls([data as BreadRow]))[0];
-}
+};
 
 export type NewPhoto = { uri: string };
 
@@ -65,14 +65,14 @@ type SaveArgs = {
 };
 
 /** Shrinks big camera photos before upload so the free storage lasts much longer. */
-async function compress(uri: string): Promise<ArrayBuffer> {
+const compress = async (uri: string): Promise<ArrayBuffer> => {
   const ref = await ImageManipulator.manipulate(uri).resize({ width: MAX_PHOTO_WIDTH }).renderAsync();
   const result = await ref.saveAsync({ format: SaveFormat.JPEG, compress: 0.8 });
   const response = await fetch(result.uri);
   return response.arrayBuffer();
-}
+};
 
-export async function saveBread({ id, input, keptPhotos, newPhotos }: SaveArgs): Promise<string> {
+export const saveBread = async ({ id, input, keptPhotos, newPhotos }: SaveArgs): Promise<string> => {
   const { data: userData, error: userError } = await supabase.auth.getUser();
   if (userError || !userData.user) throw userError ?? new Error(t('share.notSignedIn'));
   const userId = userData.user.id;
@@ -124,11 +124,11 @@ export async function saveBread({ id, input, keptPhotos, newPhotos }: SaveArgs):
   }
 
   return breadId!;
-}
+};
 
-export async function deleteBread(bread: Bread): Promise<void> {
+export const deleteBread = async (bread: Bread): Promise<void> => {
   const paths = bread.photos.map((p) => p.path);
   if (paths.length > 0) await supabase.storage.from(PHOTO_BUCKET).remove(paths);
   const { error } = await supabase.from('breads').delete().eq('id', bread.id);
   if (error) throw error;
-}
+};

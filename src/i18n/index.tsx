@@ -17,18 +17,16 @@ let current: Language = 'pl';
 
 type Params = Record<string, string | number>;
 
-export function translate(language: Language, key: TranslationKey, params?: Params): string {
+export const translate = (language: Language, key: TranslationKey, params?: Params): string => {
   let text = DICTIONARIES[language][key] ?? key;
   if (params) {
     for (const [name, value] of Object.entries(params)) text = text.replaceAll(`{${name}}`, String(value));
   }
   return text;
-}
+};
 
 /** Translates outside React (share captions, error messages). Components must use `useI18n` so they re-render. */
-export function t(key: TranslationKey, params?: Params): string {
-  return translate(current, key, params);
-}
+export const t = (key: TranslationKey, params?: Params): string => translate(current, key, params);
 
 export const localeFor = (language: Language) => LOCALES[language];
 
@@ -42,7 +40,7 @@ type I18nValue = {
 
 const I18nContext = createContext<I18nValue | null>(null);
 
-export function I18nProvider({ children }: { children: ReactNode }) {
+export const I18nProvider = ({ children }: { children: ReactNode }) => {
   const [language, setLanguageState] = useState<Language>(current);
 
   const apply = useCallback((l: Language) => {
@@ -81,10 +79,10 @@ export function I18nProvider({ children }: { children: ReactNode }) {
   );
 
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
-}
+};
 
-export function useI18n() {
+export const useI18n = () => {
   const ctx = useContext(I18nContext);
   if (!ctx) throw new Error('useI18n must be used inside I18nProvider');
   return ctx;
-}
+};

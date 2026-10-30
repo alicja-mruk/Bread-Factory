@@ -5,9 +5,10 @@ import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import { View } from 'react-native';
 
 import { FeedbackHost } from '@/components/feedback';
+import { PulsingBread } from '@/components/skeleton';
 import { Font } from '@/constants/fonts';
 import { I18nProvider, useI18n } from '@/i18n';
 import { AuthProvider, useAuth } from '@/lib/auth';
@@ -15,7 +16,7 @@ import { ThemeProvider, useTheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
-function RootStack() {
+const RootStack = () => {
   const { colors, scheme } = useTheme();
   const { t } = useI18n();
   const { session, loading } = useAuth();
@@ -23,7 +24,7 @@ function RootStack() {
   if (loading) {
     return (
       <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
-        <ActivityIndicator color={colors.primary} />
+        <PulsingBread />
       </View>
     );
   }
@@ -51,9 +52,9 @@ function RootStack() {
       </Stack>
     </>
   );
-}
+};
 
-export default function RootLayout() {
+const RootLayout = () => {
   const [fontsLoaded, fontError] = useFonts({
     [Font.regular]: DMSans_400Regular,
     [Font.medium]: DMSans_500Medium,
@@ -81,4 +82,6 @@ export default function RootLayout() {
       </ThemeProvider>
     </I18nProvider>
   );
-}
+};
+
+export default RootLayout;

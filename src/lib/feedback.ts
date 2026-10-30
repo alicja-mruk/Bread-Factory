@@ -41,11 +41,10 @@ export const useFeedback = create<FeedbackState>((set, get) => ({
 }));
 
 /** Shows a toast. Works anywhere (also outside React), on every platform. */
-export function notify(title: string, message?: string, kind: ToastKind = 'error') {
+export const notify = (title: string, message?: string, kind: ToastKind = 'error') => {
   useFeedback.getState().push({ kind, title, message });
-}
+};
 
 /** Shows an in-app confirmation dialog; resolves true when the user confirms. */
-export function confirm(title: string, message: string, confirmLabel = t('common.ok')): Promise<boolean> {
-  return new Promise((resolve) => useFeedback.getState().openDialog({ title, message, confirmLabel, resolve }));
-}
+export const confirm = (title: string, message: string, confirmLabel = t('common.ok')): Promise<boolean> =>
+  new Promise((resolve) => useFeedback.getState().openDialog({ title, message, confirmLabel, resolve }));

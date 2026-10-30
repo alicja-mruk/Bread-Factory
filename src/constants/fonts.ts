@@ -9,10 +9,10 @@ export const Font = {
 } as const;
 
 /** Maps a CSS font weight to the matching body font family. */
-export function bodyFont(weight: string | number | undefined): string {
+export const bodyFont = (weight: string | number | undefined): string => {
   const w = Number(weight) || 400;
   if (w >= 700) return Font.bold;
   if (w >= 600) return Font.semibold;
   if (w >= 500) return Font.medium;
   return Font.regular;
-}
+};

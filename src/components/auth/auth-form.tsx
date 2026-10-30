@@ -1,0 +1,67 @@
+import { StyleSheet, View } from 'react-native';
+
+import { NotConfiguredNotice } from '@/components/auth/not-configured-notice';
+import { PasswordField } from '@/components/auth/password-field';
+import { SegmentedControl } from '@/components/auth/segmented-control';
+import { AppText, Button, Field } from '@/components/ui';
+import type { AuthFormState, AuthMode } from '@/hooks/use-auth-form';
+import { useI18n } from '@/i18n';
+import { isSupabaseConfigured } from '@/lib/supabase';
+
+/** The sign-in / create-account form. State lives in `useAuthForm`, so it survives layout changes. */
+export const AuthForm = ({ form }: { form: AuthFormState }) => {
+  const { t } = useI18n();
+  const { mode, setMode, email, setEmail, password, setPassword, showPassword, toggleShowPassword, busy, submit } = form;
+  const isSignIn = mode === 'in';
+  const options: { value: AuthMode; label: string }[] = [
+    { value: 'in', label: t('signIn.submitIn') },
+    { value: 'up', label: t('signIn.submitUp') },
+  ];
+
+  return (
+    <View style={styles.form}>
+      <SegmentedControl options={options} value={mode} onChange={setMode} />
+
+      <View style={{ gap: 4 }}>
+        <AppText variant="title" style={{ fontSize: 26 }}>
+          {t(isSignIn ? 'signIn.title.in' : 'signIn.title.up')}
+        </AppText>
+        <AppText secondary>{t(isSignIn ? 'signIn.subtitle.in' : 'signIn.subtitle.up')}</AppText>
+      </View>
+
+      {!isSupabaseConfigured ? <NotConfiguredNotice /> : null}
+
+      <Field
+        label={t('signIn.email')}
+        icon="mail-outline"
+        value={email}
+        onChangeText={setEmail}
+        autoCapitalize="none"
+        autoCorrect={false}
+        keyboardType="email-address"
+        autoComplete="email"
+        textContentType="emailAddress"
+      />
+      <PasswordField
+        value={password}
+        onChangeText={setPassword}
+        onSubmitEditing={submit}
+        visible={showPassword}
+        onToggleVisible={toggleShowPassword}
+        isNewPassword={!isSignIn}
+      />
+
+      <Button
+        label={isSignIn ? t('signIn.submitIn') : t('signIn.submitUp')}
+        icon={isSignIn ? 'log-in-outline' : 'person-add-outline'}
+        onPress={submit}
+        loading={busy}
+        style={{ marginTop: 4 }}
+      />
+    </View>
+  );
+};
+
+const styles = StyleSheet.create({
+  form: { width: '100%', maxWidth: 420, gap: 18 },
+});

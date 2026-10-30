@@ -7,7 +7,7 @@ import { Radius } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import { useTheme } from '@/lib/theme';
 
-export function SearchBar({
+export const SearchBar = ({
   value,
   onChangeText,
   placeholder,
@@ -15,7 +15,7 @@ export function SearchBar({
   value: string;
   onChangeText: (text: string) => void;
   placeholder: string;
-}) {
+}) => {
   const { colors } = useTheme();
   const { t } = useI18n();
   const [focused, setFocused] = useState(false);
@@ -53,7 +53,7 @@ export function SearchBar({
       ) : null}
     </View>
   );
-}
+};
 
 const styles = StyleSheet.create({
   box: {

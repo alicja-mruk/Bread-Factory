@@ -60,7 +60,6 @@
           "savePhotosPermission": "Save bread photos to your gallery."
         }
       ],
-      "@react-native-community/datetimepicker",
       "expo-font"
     ],
     "experiments": {

@@ -64,3 +64,22 @@ create policy "bread-photos: owner insert" on storage.objects
 
 create policy "bread-photos: owner delete" on storage.objects
   for delete using (bucket_id = 'bread-photos' and (storage.foldername(name))[1] = (select auth.uid())::text);
+
+-- Detailed baking parameters (baker's practice: formula, fermentation, bake, evaluation).
+-- Safe to run on a database that already has the tables above.
+alter table public.breads
+  add column if not exists bread_type text,                 -- sourdough, yeasted, rye ...
+  add column if not exists preferment_pct numeric(5,1),     -- levain / poolish as % of flour
+  add column if not exists dough_temp_c numeric(4,1),       -- dough temperature after mixing (target 24-26)
+  add column if not exists autolyse_min integer,
+  add column if not exists bulk_hours numeric(4,1),
+  add column if not exists bulk_temp_c numeric(4,1),
+  add column if not exists folds integer,                   -- number of stretch & folds
+  add column if not exists proof_hours numeric(4,1),
+  add column if not exists proof_cold boolean not null default false,  -- retarded in the fridge
+  add column if not exists steam boolean not null default false,
+  add column if not exists bake_vessel text,                -- dutch_oven, stone, steel, tin ...
+  add column if not exists internal_temp_c integer,         -- core temperature after baking
+  add column if not exists dough_weight_g integer,          -- weight before baking (bake loss = vs weight_g)
+  add column if not exists spring_rating integer check (spring_rating between 1 and 5),
+  add column if not exists aroma_rating integer check (aroma_rating between 1 and 5);

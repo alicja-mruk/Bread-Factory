@@ -16,7 +16,7 @@ type ThemeValue = {
 const STORAGE_KEY = 'chlebek.theme';
 const ThemeContext = createContext<ThemeValue | null>(null);
 
-export function ThemeProvider({ children }: { children: ReactNode }) {
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const system = useColorScheme();
   const [preference, setPreferenceState] = useState<ThemePreference>('system');
 
@@ -41,10 +41,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   );
 
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
-}
+};
 
-export function useTheme() {
+export const useTheme = () => {
   const ctx = useContext(ThemeContext);
   if (!ctx) throw new Error('useTheme must be used inside ThemeProvider');
   return ctx;
-}
+};

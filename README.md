@@ -5,8 +5,12 @@ A bread journal for bakers. Add photos of every loaf together with flour, ingred
 ## Features
 
 - Multiple photos per bread (library or camera), compressed to 1600 px before upload
-- Details: name, date, flour, weight (g), hydration %, starter/yeast, ingredient list with grams, process notes, oven °C, bake minutes, free notes
-- Star ratings: overall, crumb, crust, flavor
+- Form organised like a baker's workflow, in collapsible sections:
+  - Basics: name, type of bread (sourdough, yeasted, rye ...), bake date
+  - Formula: ingredient list with grams, marked as flour / water / salt / starter; baker's percentages (flour = 100%), hydration and salt % are calculated live; pre-ferment %
+  - Fermentation: dough temperature, autolyse, bulk time and temperature, folds, final proof, cold retard, free process notes
+  - Baking: oven temperature and time, baking vessel, steam, core temperature, dough weight vs loaf weight (bake loss is calculated)
+  - Evaluation: stars for overall, crust, oven spring, crumb, aroma, flavor, plus notes
 - Search by name, flour or ingredient
 - Polish (default) and English, switchable in Settings; add more languages by copying `src/i18n/en.ts`
 - Light / dark / system theme (Settings)
@@ -43,6 +47,16 @@ npm run android  # Android emulator / device
 ```
 
 Camera, gallery saving and mail attachments need a development build or Expo Go on a real device. They are not available in a plain browser.
+
+## Tests and checks
+
+```bash
+npm test             # unit and component tests (Jest + Testing Library)
+npm run typecheck    # TypeScript
+npm run lint         # ESLint (also enforces `const x = () => {}` instead of `function x() {}`)
+```
+
+Tests live next to the code (`*.test.ts` / `*.test.tsx`). The baker's maths (percentages, hydration, bake loss), form mapping, search, translations (both languages must have the same keys and placeholders), the calendar and the main components are covered. Shared helpers are in `src/test/`.
 
 ## Sharing behaviour per platform
 

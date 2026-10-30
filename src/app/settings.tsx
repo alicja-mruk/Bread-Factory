@@ -12,16 +12,38 @@ const LANGUAGES: { value: Language; label: string }[] = [
   { value: 'en', label: 'English' },
 ];
 
-export default function Settings() {
-  const { preference, setPreference, colors } = useTheme();
+/** A row of chips where the chosen one has a coloured outline. */
+const OptionChips = <T extends string>({
+  options,
+  value,
+  onChange,
+}: {
+  options: { value: T; label: string }[];
+  value: T;
+  onChange: (value: T) => void;
+}) => {
+  const { colors } = useTheme();
+  return (
+    <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
+      {options.map((option) => (
+        <View
+          key={option.value}
+          style={{
+            borderRadius: 999,
+            borderWidth: 2,
+            borderColor: value === option.value ? colors.primary : 'transparent',
+          }}>
+          <Chip label={option.label} onPress={() => onChange(option.value)} />
+        </View>
+      ))}
+    </View>
+  );
+};
+
+const Settings = () => {
+  const { preference, setPreference } = useTheme();
   const { t, language, setLanguage } = useI18n();
   const { session } = useAuth();
-
-  const selected = (active: boolean) => ({
-    borderRadius: 999,
-    borderWidth: 2,
-    borderColor: active ? colors.primary : 'transparent',
-  });
 
   return (
     <Screen>
@@ -29,26 +51,18 @@ export default function Settings() {
         <AppText variant="label" secondary>
           {t('settings.appearance')}
         </AppText>
-        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-          {THEMES.map((value) => (
-            <View key={value} style={selected(preference === value)}>
-              <Chip label={t(`settings.theme.${value}`)} onPress={() => setPreference(value)} />
-            </View>
-          ))}
-        </View>
+        <OptionChips
+          options={THEMES.map((value) => ({ value, label: t(`settings.theme.${value}`) }))}
+          value={preference}
+          onChange={setPreference}
+        />
       </Card>
 
       <Card>
         <AppText variant="label" secondary>
           {t('settings.language')}
         </AppText>
-        <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
-          {LANGUAGES.map((l) => (
-            <View key={l.value} style={selected(language === l.value)}>
-              <Chip label={l.label} onPress={() => setLanguage(l.value)} />
-            </View>
-          ))}
-        </View>
+        <OptionChips options={LANGUAGES} value={language} onChange={setLanguage} />
       </Card>
 
       <Card>
@@ -60,4 +74,6 @@ export default function Settings() {
       </Card>
     </Screen>
   );
-}
+};
+
+export default Settings;
