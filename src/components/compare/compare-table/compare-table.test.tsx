@@ -1,7 +1,11 @@
 import { screen } from '@testing-library/react-native';
 
 import { CompareTable } from '@/components/compare/compare-table';
+import { makeBread } from '@/test/fixtures';
 import { renderWithProviders } from '@/test/render';
+
+const a = makeBread({ id: 'a', title: 'Wiejski' });
+const b = makeBread({ id: 'b', title: 'Żytni' });
 
 const rows = [
   { key: 'hydration', label: 'Nawodnienie', a: '70 %', b: '75 %', differs: true },
@@ -11,7 +15,7 @@ const rows = [
 
 describe('CompareTable', () => {
   it('shows both titles and every value', async () => {
-    await renderWithProviders(<CompareTable titleA="Wiejski" titleB="Żytni" rows={rows} />);
+    await renderWithProviders(<CompareTable a={a} b={b} rows={rows} />);
 
     expect(screen.getByText('Wiejski')).toBeTruthy();
     expect(screen.getByText('Żytni')).toBeTruthy();
@@ -21,7 +25,7 @@ describe('CompareTable', () => {
   });
 
   it('shows a dash for a missing value', async () => {
-    await renderWithProviders(<CompareTable titleA="A" titleB="B" rows={rows} />);
+    await renderWithProviders(<CompareTable a={a} b={b} rows={rows} />);
 
     expect(screen.getByText('—')).toBeTruthy();
   });

@@ -47,6 +47,11 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
           <BreadIcon size={44} color={colors.textSecondary} />
         </View>
       )}
+      {bread.favorite ? (
+        <View style={[styles.badge, styles.favorite]}>
+          <Ionicons name="heart" size={13} color="#fff" />
+        </View>
+      ) : null}
       {bread.photos.length > 1 ? (
         <View style={styles.badge}>
           <Ionicons name="images" size={12} color="#fff" />
@@ -75,6 +80,11 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
             </AppText>
           </View>
         ) : null}
+        {bread.author !== undefined ? (
+          <AppText secondary numberOfLines={1} style={{ fontSize: 13 }}>
+            {t('detail.by', { name: bread.author ?? t('detail.byBaker') })}
+          </AppText>
+        ) : null}
         <Stars value={bread.rating} size={width >= 240 ? 18 : 14} />
       </View>
     </PressableScale>
@@ -82,6 +92,7 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
 };
 
 const styles = StyleSheet.create({
+  favorite: { left: 8, right: 'auto' },
   card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
   badge: {
     position: 'absolute',

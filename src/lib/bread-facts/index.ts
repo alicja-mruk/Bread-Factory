@@ -62,9 +62,6 @@ export const buildFactGroups = (bread: Bread, t: Translate, locale: string): Fac
           icon: 'timer-outline',
         }
       : null,
-    bread.oven_temp_c
-      ? { key: 'oven', label: t('detail.oven'), value: `${bread.oven_temp_c} °C`, icon: 'fire' }
-      : null,
   ];
 
   return {
@@ -112,6 +109,11 @@ export const buildFactGroups = (bread: Bread, t: Translate, locale: string): Fac
       },
     ],
     baking: [
+      {
+        label: t('detail.oven'),
+        value: bread.oven_temp_c ? `${bread.oven_temp_c} °C` : null,
+        icon: 'fire',
+      },
       {
         label: t('detail.vessel'),
         value: bread.bake_vessel ? t(`vessel.${bread.bake_vessel}` as TranslationKey) : null,

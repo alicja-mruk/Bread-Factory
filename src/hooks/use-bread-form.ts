@@ -3,7 +3,7 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { useI18n } from '@/i18n';
-import { getBread, saveBread } from '@/lib/breads';
+import { getBread, saveBread, type NewPhoto } from '@/lib/breads';
 import {
   breadToForm,
   createEmptyForm,
@@ -17,13 +17,16 @@ import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { analyzeFormula, bakeLossPct, inferKind } from '@/lib/formula';
 import { analyzeNutrition } from '@/lib/nutrition';
-import type { Photo } from '@/lib/types';
+import type { Photo, PhotoKind } from '@/lib/types';
+import { copyBreadInput } from '@/lib/bread-copy';
 
 export type PhotosApi = {
   kept: Photo[];
-  added: { uri: string }[];
+  added: NewPhoto[];
   removeKept: (id: string) => void;
   removeAdded: (index: number) => void;
+  setKeptKind: (id: string, kind: PhotoKind | null) => void;
+  setAddedKind: (index: number, kind: PhotoKind | null) => void;
   pick: (source: 'library' | 'camera') => Promise<void>;
 };
 
@@ -35,31 +38,34 @@ export type IngredientsApi = {
   remove: (index: number) => void;
 };
 
-export const useBreadForm = (id?: string) => {
+export const useBreadForm = (id?: string, copyFrom?: string) => {
   const { t } = useI18n();
-  const [loading, setLoading] = useState(!!id);
+  const [loading, setLoading] = useState(!!(id ?? copyFrom));
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<Form>(createEmptyForm);
   const [rows, setRows] = useState<IngredientRow[]>([]);
   const [keptPhotos, setKeptPhotos] = useState<Photo[]>([]);
-  const [newPhotos, setNewPhotos] = useState<{ uri: string }[]>([]);
+  const [newPhotos, setNewPhotos] = useState<NewPhoto[]>([]);
+  const [parentId, setParentId] = useState<string | null>(null);
 
   const set: SetField = (key, value) => setForm((f) => ({ ...f, [key]: value }));
 
   useEffect(() => {
-    if (!id) return;
-    getBread(id)
+    const sourceId = id ?? copyFrom;
+    if (!sourceId) return;
+    getBread(sourceId)
       .then((b) => {
         if (!b) return;
-        const loaded = breadToForm(b);
+        const loaded = breadToForm(id ? b : copyBreadInput(b));
         setForm(loaded.form);
         setRows(loaded.ingredients);
-        setKeptPhotos(b.photos);
+        if (id) setKeptPhotos(b.photos);
+        else setParentId(b.id);
       })
       .catch((e) => notify(t('edit.loadFailed'), (e as Error).message))
       .finally(() => setLoading(false));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [id]);
+  }, [id, copyFrom]);
 
   const formula = analyzeFormula(ingredientRowsToFormula(rows));
   const bakeLoss = bakeLossPct(parseNumber(form.doughWeight), parseNumber(form.weight));
@@ -84,7 +90,7 @@ export const useBreadForm = (id?: string) => {
         ? await ImagePicker.launchCameraAsync(options)
         : await ImagePicker.launchImageLibraryAsync(options);
     if (!result.canceled)
-      setNewPhotos((prev) => [...prev, ...result.assets.map((a) => ({ uri: a.uri }))]);
+      setNewPhotos((prev) => [...prev, ...result.assets.map((a) => ({ uri: a.uri, kind: null }))]);
   };
 
   const save = async () => {
@@ -96,7 +102,10 @@ export const useBreadForm = (id?: string) => {
         id,
         keptPhotos,
         newPhotos,
-        input: formToInput(form, rows, formula.hydration),
+        input: {
+          ...formToInput(form, rows, formula.hydration),
+          ...(parentId ? { parent_id: parentId } : {}),
+        },
       });
       if (id) router.back();
       else router.replace({ pathname: '/bread/[id]', params: { id: breadId } });
@@ -112,6 +121,10 @@ export const useBreadForm = (id?: string) => {
     added: newPhotos,
     removeKept: (photoId) => setKeptPhotos((l) => l.filter((x) => x.id !== photoId)),
     removeAdded: (index) => setNewPhotos((l) => l.filter((_, idx) => idx !== index)),
+    setKeptKind: (photoId, kind) =>
+      setKeptPhotos((l) => l.map((x) => (x.id === photoId ? { ...x, kind } : x))),
+    setAddedKind: (index, kind) =>
+      setNewPhotos((l) => l.map((x, idx) => (idx === index ? { ...x, kind } : x))),
     pick,
   };
 

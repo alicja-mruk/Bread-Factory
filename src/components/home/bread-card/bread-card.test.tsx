@@ -28,6 +28,7 @@ describe('BreadCard', () => {
       bread_id: 'bread-1',
       path: `p${n}.jpg`,
       position: n,
+      kind: null,
       url: `https://x/p${n}.jpg`,
     });
     await renderWithProviders(

@@ -20,10 +20,22 @@ export const PhotosSection = ({ photos }: PhotosSectionProps) => {
         contentContainerStyle={{ gap: 10, paddingTop: 8, paddingRight: 8 }}
       >
         {photos.kept.map((p) => (
-          <PhotoThumb key={p.id} uri={p.url} onRemove={() => photos.removeKept(p.id)} />
+          <PhotoThumb
+            key={p.id}
+            uri={p.url}
+            kind={p.kind}
+            onKind={(kind) => photos.setKeptKind(p.id, kind)}
+            onRemove={() => photos.removeKept(p.id)}
+          />
         ))}
         {photos.added.map((p, i) => (
-          <PhotoThumb key={p.uri + i} uri={p.uri} onRemove={() => photos.removeAdded(i)} />
+          <PhotoThumb
+            key={p.uri + i}
+            uri={p.uri}
+            kind={p.kind}
+            onKind={(kind) => photos.setAddedKind(i, kind)}
+            onRemove={() => photos.removeAdded(i)}
+          />
         ))}
       </ScrollView>
       <View style={chipRow}>

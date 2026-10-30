@@ -14,6 +14,8 @@ type StatTilesProps = { items: Highlight[] };
 export const StatTiles = ({ items }: StatTilesProps) => {
   const { colors } = useTheme();
   if (items.length === 0) return null;
+  const perRow = items.length === 3 ? 3 : Math.min(items.length, 2);
+  const basis = `${Math.floor(100 / perRow) - 4}%` as const;
 
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 12 }}>
@@ -23,7 +25,7 @@ export const StatTiles = ({ items }: StatTilesProps) => {
           entering={stagger(i, 80)}
           style={{
             flexGrow: 1,
-            flexBasis: 140,
+            flexBasis: basis,
             gap: 10,
             padding: 14,
             borderRadius: Radius.md,
@@ -45,7 +47,7 @@ export const StatTiles = ({ items }: StatTilesProps) => {
             <MaterialCommunityIcons name={item.icon} size={22} color={colors.primary} />
           </View>
           <View style={{ gap: 2 }}>
-            <AppText variant="title" style={{ fontSize: 26, lineHeight: 32 }}>
+            <AppText variant="title" style={{ fontSize: perRow === 3 ? 22 : 26, lineHeight: 32 }}>
               {item.value}
             </AppText>
             <AppText secondary style={{ fontSize: 14 }}>

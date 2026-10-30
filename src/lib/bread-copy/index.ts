@@ -1,5 +1,5 @@
-import type { Bread, BreadInput, Ingredient } from '@/lib/types';
 import { todayIso } from '@/lib/format';
+import type { Bread, BreadInput, Ingredient } from '@/lib/types';
 
 type CopyOptions = { ingredients?: Ingredient[]; doughWeightG?: number | null };
 
@@ -7,14 +7,17 @@ export const copyBreadInput = (
   bread: Bread,
   { ingredients, doughWeightG }: CopyOptions = {},
 ): BreadInput => {
-  const { id, user_id, created_at, photos, ...fields } = bread;
-  void id;
+  const { id, user_id, created_at, photos, author, ...fields } = bread;
   void user_id;
   void created_at;
   void photos;
+  void author;
 
   return {
     ...fields,
+    parent_id: id,
+    favorite: false,
+    shared: false,
     baked_on: todayIso(),
     ingredients: ingredients ?? bread.ingredients,
     dough_weight_g: doughWeightG === undefined ? bread.dough_weight_g : doughWeightG,

@@ -1,6 +1,6 @@
 import { parseNumber, todayIso } from '@/lib/format';
 import { inferKind } from '@/lib/formula';
-import type { Bread, BreadInput, Ingredient, IngredientKind } from '@/lib/types';
+import type { BreadInput, Ingredient, IngredientKind } from '@/lib/types';
 
 export type IngredientRow = {
   name: string;
@@ -33,6 +33,8 @@ export type Form = {
   doughWeight: string;
   weight: string;
   notes: string;
+  tags: string[];
+  shared: boolean;
   rating: number | null;
   crumb: number | null;
   crust: number | null;
@@ -69,6 +71,8 @@ export const createEmptyForm = (): Form => ({
   doughWeight: '',
   weight: '',
   notes: '',
+  tags: [],
+  shared: false,
   rating: null,
   crumb: null,
   crust: null,
@@ -77,7 +81,7 @@ export const createEmptyForm = (): Form => ({
   flavor: null,
 });
 
-export const breadToForm = (b: Bread): { form: Form; ingredients: IngredientRow[] } => ({
+export const breadToForm = (b: BreadInput): { form: Form; ingredients: IngredientRow[] } => ({
   form: {
     title: b.title,
     bakedOn: b.baked_on,
@@ -102,6 +106,8 @@ export const breadToForm = (b: Bread): { form: Form; ingredients: IngredientRow[
     doughWeight: text(b.dough_weight_g),
     weight: text(b.weight_g),
     notes: b.notes ?? '',
+    tags: b.tags ?? [],
+    shared: b.shared ?? false,
     rating: b.rating,
     crumb: b.crumb_rating,
     crust: b.crust_rating,
@@ -168,6 +174,8 @@ export const formToInput = (
   steam: form.steam,
   internal_temp_c: parseNumber(form.internalTemp),
   notes: form.notes.trim() || null,
+  tags: form.tags,
+  shared: form.shared,
   rating: form.rating,
   crumb_rating: form.crumb,
   crust_rating: form.crust,

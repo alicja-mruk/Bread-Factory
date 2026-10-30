@@ -1,5 +1,6 @@
 import { View } from 'react-native';
 
+import { TagsField } from '@/components/bread-form/tags-field';
 import { chipRow } from '@/components/bread-form/styles';
 import { DateField } from '@/components/date-field';
 import { Section } from '@/components/section';
@@ -41,6 +42,20 @@ export const BasicsSection = ({ form, set }: BasicsSectionProps) => {
         value={form.bakedOn}
         onChange={(v) => set('bakedOn', v)}
       />
+      <TagsField tags={form.tags} onChange={(tags) => set('tags', tags)} />
+      <View style={{ gap: 8 }}>
+        <View style={chipRow}>
+          <Chip
+            icon="people-outline"
+            label={t('share.withBakers')}
+            selected={form.shared}
+            onPress={() => set('shared', !form.shared)}
+          />
+        </View>
+        <AppText variant="small" secondary>
+          {t('share.withBakersHelp')}
+        </AppText>
+      </View>
     </Section>
   );
 };

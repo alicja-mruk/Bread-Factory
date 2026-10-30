@@ -134,3 +134,7 @@ cross join (select id from auth.users where email = 'test@gmail.com') u;
 insert into public.starter_feedings (starter_id, user_id, fed_at, starter_g, flour_g, water_g, note)
 select '5b1c0000-0000-4000-8000-000000000003'::uuid, u.id, now() - interval '20 days', 10, 20, 16, 'Ostatnie karmienie przed odstawieniem.'
 from (select id from auth.users where email = 'test@gmail.com') u;
+
+update public.profiles
+set is_admin = true
+where id = (select id from auth.users where email = 'test@gmail.com');

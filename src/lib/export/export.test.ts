@@ -36,8 +36,24 @@ describe('recipeCardHtml', () => {
     expect(html).not.toContain('<b>Chleb');
   });
 
-  it('includes the photo only when given', () => {
-    expect(recipeCardHtml(makeBread())).not.toContain('<img');
-    expect(recipeCardHtml(makeBread(), 'https://x/y.jpg')).toContain('<img src="https://x/y.jpg"');
+  it('uses the bread title as the document title', () => {
+    expect(recipeCardHtml(makeBread({ title: 'Chleb wiejski' }))).toContain(
+      '<title>Chleb wiejski</title>',
+    );
+  });
+
+  it('includes every photo', () => {
+    const photo = (id: string) => ({
+      id,
+      bread_id: 'b',
+      path: id,
+      position: 0,
+      kind: null,
+      url: `https://x/${id}.jpg`,
+    });
+    const html = recipeCardHtml(makeBread({ photos: [photo('a'), photo('b'), photo('c')] }));
+
+    expect(html.match(/<img /g)).toHaveLength(3);
+    expect(recipeCardHtml(makeBread({ photos: [] }))).not.toContain('<img');
   });
 });

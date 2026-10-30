@@ -17,17 +17,22 @@ export const BREAD_TYPES = [
 ] as const;
 export const BAKE_VESSELS = ['dutch_oven', 'roman_pot', 'stone', 'steel', 'tin', 'tray'] as const;
 
+export const PHOTO_KINDS = ['dough', 'loaf', 'crumb', 'crust', 'other'] as const;
+export type PhotoKind = (typeof PHOTO_KINDS)[number];
+
 export type Photo = {
   id: string;
   bread_id: string;
   path: string;
   position: number;
+  kind: PhotoKind | null;
   url: string;
 };
 
 export type Bread = {
   id: string;
   user_id: string;
+  parent_id: string | null;
   title: string;
   baked_on: string;
   flour: string | null;
@@ -58,8 +63,41 @@ export type Bread = {
   flavor_rating: number | null;
   spring_rating: number | null;
   aroma_rating: number | null;
+  favorite: boolean;
+  tags: string[];
+  shared: boolean;
   created_at: string;
   photos: Photo[];
+  author?: string | null;
 };
 
-export type BreadInput = Omit<Bread, 'id' | 'user_id' | 'created_at' | 'photos'>;
+export type BreadInput = Omit<
+  Bread,
+  'id' | 'user_id' | 'created_at' | 'photos' | 'author' | 'parent_id' | 'favorite'
+> &
+  Partial<Pick<Bread, 'parent_id' | 'favorite'>>;
+
+export type Starter = {
+  id: string;
+  user_id: string;
+  name: string;
+  flour: string | null;
+  hydration_pct: number | null;
+  note: string | null;
+  archived: boolean;
+  created_at: string;
+  feedings: Feeding[];
+};
+
+export type Feeding = {
+  id: string;
+  starter_id: string;
+  fed_at: string;
+  starter_g: number | null;
+  flour_g: number | null;
+  water_g: number | null;
+  note: string | null;
+};
+
+export type StarterInput = Pick<Starter, 'name' | 'flour' | 'hydration_pct' | 'note'>;
+export type FeedingInput = Pick<Feeding, 'starter_g' | 'flour_g' | 'water_g' | 'note'>;

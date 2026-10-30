@@ -1,13 +1,15 @@
 import { View } from 'react-native';
 
+import { BreadThumb } from '@/components/compare/bread-thumb';
 import { AppText, Card, Divider } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import type { CompareRow } from '@/lib/compare';
 import { useTheme } from '@/lib/theme';
+import type { Bread } from '@/lib/types';
 
-type CompareTableProps = { titleA: string; titleB: string; rows: CompareRow[] };
+type CompareTableProps = { a: Bread; b: Bread; rows: CompareRow[] };
 
-export const CompareTable = ({ titleA, titleB, rows }: CompareTableProps) => {
+export const CompareTable = ({ a, b, rows }: CompareTableProps) => {
   const { t } = useI18n();
   const { colors } = useTheme();
 
@@ -15,12 +17,14 @@ export const CompareTable = ({ titleA, titleB, rows }: CompareTableProps) => {
     <Card style={{ gap: 0 }}>
       <View style={{ flexDirection: 'row', gap: 12, paddingBottom: 10 }}>
         <View style={{ flex: 1 }} />
-        <AppText variant="label" style={{ flex: 1.2 }} numberOfLines={2}>
-          {titleA}
-        </AppText>
-        <AppText variant="label" style={{ flex: 1.2 }} numberOfLines={2}>
-          {titleB}
-        </AppText>
+        {[a, b].map((bread) => (
+          <View key={bread.id} style={{ flex: 1.2, gap: 8 }}>
+            <BreadThumb bread={bread} size={64} />
+            <AppText variant="label" numberOfLines={2}>
+              {bread.title}
+            </AppText>
+          </View>
+        ))}
       </View>
       {rows.map((row) => (
         <View key={row.key}>

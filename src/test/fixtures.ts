@@ -3,6 +3,7 @@ import type { Bread } from '@/lib/types';
 export const makeBread = (overrides: Partial<Bread> = {}): Bread => ({
   id: 'bread-1',
   user_id: 'user-1',
+  parent_id: null,
   title: 'Chleb wiejski',
   baked_on: '2026-10-30',
   flour: 'Pszenna typ 650',
@@ -37,6 +38,9 @@ export const makeBread = (overrides: Partial<Bread> = {}): Bread => ({
   flavor_rating: 5,
   spring_rating: 4,
   aroma_rating: 4,
+  favorite: false,
+  tags: [],
+  shared: false,
   created_at: '2026-10-30T10:00:00Z',
   photos: [],
   ...overrides,

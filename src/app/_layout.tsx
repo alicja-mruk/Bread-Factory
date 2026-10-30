@@ -61,6 +61,11 @@ const RootStack = () => {
             options={{ title: t('nav.newBread'), presentation: 'modal' }}
           />
           <Stack.Screen name="settings" options={{ title: t('nav.settings') }} />
+          <Stack.Screen name="tools/index" options={{ title: t('nav.tools') }} />
+          <Stack.Screen name="starters/index" options={{ title: t('nav.starters') }} />
+          <Stack.Screen name="starters/[id]" options={{ title: t('nav.starter') }} />
+          <Stack.Screen name="admin" options={{ title: t('nav.admin') }} />
+          <Stack.Screen name="community" options={{ title: t('nav.community') }} />
           <Stack.Screen name="compare" options={{ title: t('nav.compare') }} />
           <Stack.Screen name="bread/timers" options={{ title: t('nav.timers') }} />
           <Stack.Screen name="stats" options={{ title: t('nav.stats') }} />

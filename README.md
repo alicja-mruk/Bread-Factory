@@ -11,7 +11,14 @@ A bread journal for bakers. Add photos of every loaf together with flour, ingred
   - Fermentation: dough temperature, autolyse, bulk time and temperature, folds, final proof, cold retard, free process notes
   - Baking: oven temperature and time, baking vessel, steam, core temperature, dough weight vs loaf weight (bake loss is calculated)
   - Evaluation: stars for overall, crust, oven spring, crumb, aroma, flavor, plus notes
-- Search by name, flour or ingredient
+- Search by name, flour or ingredient; favourites, tags and sorting (newest, best rated, A to Z)
+- Calories estimated from the ingredients (per loaf, per 100 g and per slice), shown in the list and the details
+- Bake again: copies a bread into a new one and keeps the history of versions
+- Photo labels (dough, loaf, crumb, crust)
+- Tools: recipe scaling, water temperature calculator, statistics, compare two bakes, starter log with feedings, fermentation timer with notifications (phone)
+- Export: PDF recipe card and CSV of all breads
+- Admin: a profile with `is_admin = true` (set in `supabase/admin.sql`, which also covers `seed.sql` for `test@gmail.com`) sees every user's breads, read only, under Tools
+- Other bakers: breads marked "Show to other bakers" are visible read-only to every signed-in user
 - Polish (default) and English, switchable in Settings; add more languages by copying `src/i18n/en.ts`
 - Light / dark / system theme (Settings)
 - Share (system share sheet, with caption), Save to gallery / download

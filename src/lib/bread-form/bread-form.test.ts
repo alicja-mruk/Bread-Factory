@@ -121,11 +121,13 @@ describe('formToInput', () => {
   it('round-trips a saved bread', () => {
     const bread = makeBread();
     const input = formToInput(form, ingredients, null);
-    const { photos, id, user_id, created_at, ...stored } = bread;
+    const { photos, id, user_id, created_at, parent_id, favorite, ...stored } = bread;
     void photos;
     void id;
     void user_id;
     void created_at;
+    void parent_id;
+    void favorite;
     expect(input).toEqual(stored);
   });
 

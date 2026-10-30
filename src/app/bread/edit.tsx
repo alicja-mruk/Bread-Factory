@@ -12,10 +12,10 @@ import { useBreadForm } from '@/hooks/use-bread-form';
 import { useI18n } from '@/i18n';
 
 const EditBread = () => {
-  const { id } = useLocalSearchParams<{ id?: string }>();
+  const { id, copyFrom } = useLocalSearchParams<{ id?: string; copyFrom?: string }>();
   const { t } = useI18n();
   const { loading, saving, form, set, photos, ingredients, formula, nutrition, bakeLoss, save } =
-    useBreadForm(id);
+    useBreadForm(id, copyFrom);
 
   if (loading) {
     return (
@@ -29,7 +29,7 @@ const EditBread = () => {
     <Screen>
       <Stack.Screen
         options={{
-          title: id ? t('nav.editBread') : t('nav.newBread'),
+          title: id ? t('nav.editBread') : copyFrom ? t('nav.bakeAgain') : t('nav.newBread'),
           headerRight: () => (
             <IconButton icon="close" label={t('common.cancel')} onPress={() => router.back()} />
           ),

@@ -18,6 +18,27 @@ const webDownload = (content: BlobPart, type: string, name: string) => {
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 };
 
+const printHtmlOnWeb = (html: string, title: string): Promise<void> =>
+  new Promise((resolve) => {
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+    frame.onload = () => {
+      const view = frame.contentWindow;
+      if (!view) return resolve();
+      setTimeout(() => {
+        const previousTitle = document.title;
+        document.title = title;
+        view.focus();
+        view.print();
+        document.title = previousTitle;
+        resolve();
+        setTimeout(() => frame.remove(), 60_000);
+      }, 400);
+    };
+    frame.srcdoc = html;
+    document.body.appendChild(frame);
+  });
+
 const shareFile = async (uri: string, mimeType: string, UTI: string) => {
   if (!(await Sharing.isAvailableAsync())) throw new Error(t('share.unavailable'));
   await Sharing.shareAsync(uri, { mimeType, UTI });
@@ -38,11 +59,11 @@ export const exportCsv = async (breads: Bread[]): Promise<void> => {
   await shareFile(file.uri, 'text/csv', 'public.comma-separated-values-text');
 };
 
-export const exportRecipeCard = async (bread: Bread, photoUrl?: string): Promise<void> => {
-  const html = recipeCardHtml(bread, photoUrl);
+export const exportRecipeCard = async (bread: Bread): Promise<void> => {
+  const html = recipeCardHtml(bread);
 
   if (Platform.OS === 'web') {
-    await Print.printAsync({ html });
+    await printHtmlOnWeb(html, bread.title);
 
     return;
   }

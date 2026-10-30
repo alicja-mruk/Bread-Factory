@@ -46,7 +46,6 @@ describe('buildFactGroups', () => {
       ['hydration', '72 %'],
       ['weight', '880 g'],
       ['bake', '45 min'],
-      ['oven', '240 °C'],
     ]);
   });
 
