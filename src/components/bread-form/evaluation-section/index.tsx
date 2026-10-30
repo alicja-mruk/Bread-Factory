@@ -12,7 +12,7 @@ export const EvaluationSection = ({ form, set }: EvaluationSectionProps) => {
 
   return (
     <Section title={t('section.evaluation')} icon="star-outline">
-      <SubSection first title={t('sub.scores')} icon="star-outline">
+      <SubSection first>
         <AppText variant="small" secondary>
           {t('edit.ratingHelp')}
         </AppText>

@@ -10,10 +10,10 @@ import { todayIso } from '@/lib/format';
 import { makeBread } from '@/test/fixtures';
 
 const rows: IngredientRow[] = [
-  { name: ' Mąka ', grams: '1000', kind: 'flour' },
-  { name: 'Woda', grams: '720,5', kind: 'water' },
-  { name: '   ', grams: '50', kind: 'other' },
-  { name: 'Sól', grams: '', kind: 'salt' },
+  { name: ' Mąka ', grams: '1000', kind: 'flour', kcal: '' },
+  { name: 'Woda', grams: '720,5', kind: 'water', kcal: '' },
+  { name: '   ', grams: '50', kind: 'other', kcal: '' },
+  { name: 'Sól', grams: '', kind: 'salt', kcal: '' },
 ];
 
 describe('createEmptyForm', () => {
@@ -78,6 +78,40 @@ describe('ingredient rows', () => {
 
   it('are given to the calculator exactly as typed', () => {
     expect(ingredientRowsToFormula(rows)).toHaveLength(4);
+  });
+});
+
+describe('calories in the ingredient rows', () => {
+  it('stores a typed value with the ingredient, and nothing when none was typed', () => {
+    const saved = ingredientRowsToIngredients([
+      { name: 'Pomidorki', grams: '60', kind: 'other', kcal: '258' },
+      { name: 'Mąka', grams: '500', kind: 'flour', kcal: '' },
+    ]);
+    expect(saved[0]).toEqual({ name: 'Pomidorki', grams: 60, kind: 'other', kcal_per_100g: 258 });
+    expect(saved[1]).not.toHaveProperty('kcal_per_100g');
+  });
+
+  it('accepts a decimal comma', () => {
+    const [saved] = ingredientRowsToIngredients([
+      { name: 'Miód', grams: '50', kind: 'other', kcal: '304,5' },
+    ]);
+    expect(saved.kcal_per_100g).toBe(304.5);
+  });
+
+  it('shows a saved value in the form again', () => {
+    const { ingredients } = breadToForm(
+      makeBread({ ingredients: [{ name: 'Pomidorki', grams: 60, kcal_per_100g: 258 }] }),
+    );
+    expect(ingredients[0].kcal).toBe('258');
+  });
+
+  it('gives the calculator the typed value, or null', () => {
+    const [typed, empty] = ingredientRowsToFormula([
+      { name: 'Miód', grams: '50', kind: 'other', kcal: '300' },
+      { name: 'Mąka', grams: '500', kind: 'flour', kcal: '' },
+    ]);
+    expect(typed.kcal_per_100g).toBe(300);
+    expect(empty.kcal_per_100g).toBeNull();
   });
 });
 

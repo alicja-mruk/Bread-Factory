@@ -3,6 +3,9 @@ import { View } from 'react-native';
 import { AppText, Button, Card, Chip, Screen } from '@/components/ui';
 import { useI18n, type Language } from '@/i18n';
 import { useAuth } from '@/lib/auth';
+import { listBreads } from '@/lib/breads';
+import { exportCsv } from '@/lib/export/files';
+import { notify } from '@/lib/feedback';
 import { supabase } from '@/lib/supabase';
 import { useTheme, type ThemePreference } from '@/lib/theme';
 
@@ -62,6 +65,22 @@ const Settings = () => {
           {t('settings.language')}
         </AppText>
         <OptionChips options={LANGUAGES} value={language} onChange={setLanguage} />
+      </Card>
+
+      <Card>
+        <AppText variant="label" secondary>
+          {t('settings.export')}
+        </AppText>
+        <Button
+          variant="secondary"
+          icon="download-outline"
+          label={t('settings.exportCsv')}
+          onPress={() =>
+            listBreads()
+              .then(exportCsv)
+              .catch(() => notify(t('common.error'), t('settings.exportFailed')))
+          }
+        />
       </Card>
 
       <Card>

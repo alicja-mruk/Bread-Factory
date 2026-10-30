@@ -1,6 +1,11 @@
 export type IngredientKind = 'flour' | 'water' | 'salt' | 'starter' | 'other';
 
-export type Ingredient = { name: string; grams: number | null; kind?: IngredientKind };
+export type Ingredient = {
+  name: string;
+  grams: number | null;
+  kind?: IngredientKind;
+  kcal_per_100g?: number | null;
+};
 
 export const BREAD_TYPES = [
   'sourdough',

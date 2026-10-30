@@ -40,8 +40,9 @@ describe('buildFactGroups', () => {
     }
   });
 
-  it('shows the four key figures as highlights', () => {
+  it('shows the key figures as highlights, calories first', () => {
     expect(groups.highlights.map((h) => [h.key, h.value])).toEqual([
+      ['kcal', '238 kcal'],
       ['hydration', '72 %'],
       ['weight', '880 g'],
       ['bake', '45 min'],
@@ -55,7 +56,7 @@ describe('buildFactGroups', () => {
       t,
       'pl-PL',
     );
-    expect(sparse.highlights.map((h) => h.key)).toEqual(['weight']);
+    expect(sparse.highlights.map((h) => h.key)).toEqual(['kcal', 'weight']);
   });
 
   it('lists the ratings in the order crust, spring, crumb, aroma, flavor', () => {
@@ -98,6 +99,18 @@ describe('buildFactGroups', () => {
   it('translates labels into English', () => {
     const en = buildFactGroups(makeBread(), (k, p) => translate('en', k, p), 'en-GB');
     expect(byLabel(en.baking)['Baked in / on']).toBe('Dutch oven');
-    expect(en.highlights[2].label).toBe('Bake time');
+    expect(en.highlights[3].label).toBe('Bake time');
+    expect(en.highlights[0].label).toBe('per 100 g');
+  });
+
+  it('works out the calories from the ingredients and the loaf weight', () => {
+    expect(groups.nutrition?.totalKcal).toBe(2092);
+    expect(groups.nutrition?.per100g).toBe(238);
+  });
+
+  it('has no calories, and no calorie highlight, without ingredients', () => {
+    const bare = buildFactGroups(makeBread({ ingredients: [] }), t, 'pl-PL');
+    expect(bare.nutrition).toBeNull();
+    expect(bare.highlights.some((h) => h.key === 'kcal')).toBe(false);
   });
 });

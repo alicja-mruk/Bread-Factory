@@ -32,7 +32,7 @@ Note: free projects are paused after 7 days without activity (one click to resum
 ### Setup (about 10 minutes)
 
 1. Create a free project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste the contents of [supabase/schema.sql](supabase/schema.sql) and run it. This creates the tables, the private photo bucket and the access rules.
+2. Open **SQL Editor**, paste the contents of [supabase/schema.sql](supabase/schema.sql) and run it. This creates the tables, the private photo bucket and the access rules. There are no migrations: while the app is in development the database is reset by running [supabase/reset.sql](supabase/reset.sql) and then `schema.sql` again. [supabase/seed.sql](supabase/seed.sql) adds example breads, starters and feedings for `test@gmail.com` (change the e-mail in the file to your own).
 3. Open **Project Settings → API** and copy the project URL and the `anon` public key.
 4. Copy `.env.example` to `.env` and fill in both values.
 5. Optional but recommended for a small team: **Authentication → Providers → Email**, turn off "Confirm email" so people can sign in right after signing up. After your 10 bakers have registered, turn off **Allow new users to sign up** so nobody else can.
@@ -92,4 +92,4 @@ Upload the `dist/` folder to any static host. Cloudflare Pages, Netlify and Verc
 
 ## Sharing breads between bakers
 
-By default every baker only sees their own breads. To make everything visible to all signed-in users, run the three extra read-only policies listed in the comment near the top of `supabase/schema.sql`. Editing and deleting stay limited to each bread's owner.
+Every bread is private by default. A bread marked as shared becomes readable, with its photos, for all signed-in bakers in the Community tab. Editing and deleting stay limited to the owner.

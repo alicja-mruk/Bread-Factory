@@ -14,6 +14,7 @@ import { useI18n } from '@/i18n';
 import type { Form, SetField } from '@/lib/bread-form';
 import { parseNumber } from '@/lib/format';
 import type { Formula } from '@/lib/formula';
+import type { Nutrition } from '@/lib/nutrition';
 import type { IngredientKind } from '@/lib/types';
 
 type QuickIngredientKey =
@@ -35,9 +36,16 @@ type FormulaSectionProps = {
   set: SetField;
   ingredients: IngredientsApi;
   formula: Formula;
+  nutrition: Nutrition | null;
 };
 
-export const FormulaSection = ({ form, set, ingredients, formula }: FormulaSectionProps) => {
+export const FormulaSection = ({
+  form,
+  set,
+  ingredients,
+  formula,
+  nutrition,
+}: FormulaSectionProps) => {
   const { t } = useI18n();
 
   return (
@@ -76,6 +84,7 @@ export const FormulaSection = ({ form, set, ingredients, formula }: FormulaSecti
             pct={formula.pct(parseNumber(r.grams))}
             onRename={(name) => ingredients.rename(i, name)}
             onAmount={(grams) => ingredients.update(i, { grams })}
+            onKcal={(kcal) => ingredients.update(i, { kcal })}
             onRemove={() => ingredients.remove(i)}
           />
         ))}
@@ -94,7 +103,7 @@ export const FormulaSection = ({ form, set, ingredients, formula }: FormulaSecti
             onPress={() => ingredients.add({ name: '', grams: '', kind: 'other' })}
           />
         </View>
-        <FormulaTotals formula={formula} />
+        <FormulaTotals formula={formula} nutrition={nutrition} />
       </SubSection>
 
       <SubSection title={t('sub.hydration')} icon="water-percent">

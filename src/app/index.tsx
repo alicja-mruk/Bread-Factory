@@ -28,11 +28,23 @@ const Home = () => {
       <Stack.Screen
         options={{
           headerRight: () => (
-            <IconButton
-              icon="settings-outline"
-              label={t('home.settings')}
-              onPress={() => router.push('/settings')}
-            />
+            <View style={{ flexDirection: 'row', gap: 4 }}>
+              <IconButton
+                icon="git-compare-outline"
+                label={t('home.compare')}
+                onPress={() => router.push('/compare')}
+              />
+              <IconButton
+                icon="stats-chart-outline"
+                label={t('home.stats')}
+                onPress={() => router.push('/stats')}
+              />
+              <IconButton
+                icon="settings-outline"
+                label={t('home.settings')}
+                onPress={() => router.push('/settings')}
+              />
+            </View>
           ),
         }}
       />

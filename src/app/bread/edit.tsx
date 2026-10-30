@@ -14,7 +14,7 @@ import { useI18n } from '@/i18n';
 const EditBread = () => {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const { t } = useI18n();
-  const { loading, saving, form, set, photos, ingredients, formula, bakeLoss, save } =
+  const { loading, saving, form, set, photos, ingredients, formula, nutrition, bakeLoss, save } =
     useBreadForm(id);
 
   if (loading) {
@@ -37,7 +37,13 @@ const EditBread = () => {
       />
       <PhotosSection photos={photos} />
       <BasicsSection form={form} set={set} />
-      <FormulaSection form={form} set={set} ingredients={ingredients} formula={formula} />
+      <FormulaSection
+        form={form}
+        set={set}
+        ingredients={ingredients}
+        formula={formula}
+        nutrition={nutrition}
+      />
       <FermentationSection form={form} set={set} />
       <BakeSection form={form} set={set} bakeLoss={bakeLoss} />
       <EvaluationSection form={form} set={set} />

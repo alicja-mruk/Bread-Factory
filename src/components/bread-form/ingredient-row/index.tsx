@@ -5,6 +5,8 @@ import { AppText, Field, IconButton } from '@/components/ui';
 import { Radius } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import type { IngredientRow as Row } from '@/lib/bread-form';
+import { parseNumber } from '@/lib/format';
+import { kcalPer100g } from '@/lib/nutrition';
 import { useTheme } from '@/lib/theme';
 
 type Props = {
@@ -13,13 +15,18 @@ type Props = {
   pct: number | null;
   onRename: (name: string) => void;
   onAmount: (grams: string) => void;
+  onKcal: (kcal: string) => void;
   onRemove: () => void;
 };
 
-export const IngredientRow = ({ index, row, pct, onRename, onAmount, onRemove }: Props) => {
+export const IngredientRow = ({ index, row, pct, onRename, onAmount, onKcal, onRemove }: Props) => {
   const { colors } = useTheme();
   const { t } = useI18n();
   const number = index + 1;
+  const detected = kcalPer100g(row.name);
+  const per100 = parseNumber(row.kcal) ?? detected;
+  const grams = parseNumber(row.grams);
+  const rowKcal = per100 !== null && grams ? Math.round((grams * per100) / 100) : null;
 
   return (
     <Animated.View
@@ -58,6 +65,23 @@ export const IngredientRow = ({ index, row, pct, onRename, onAmount, onRemove }:
         <View style={{ minWidth: 84, alignItems: 'flex-end' }}>
           <AppText style={{ fontSize: 22, fontWeight: '700' }}>
             {pct !== null ? `${pct} %` : ''}
+          </AppText>
+        </View>
+      </View>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Field
+          style={{ flex: 1 }}
+          label=""
+          accessibilityLabel={`${t('edit.kcalPer100g')} ${number}`}
+          placeholder={detected !== null ? String(detected) : t('nutrition.enter')}
+          suffix={t('edit.kcalPer100g')}
+          value={row.kcal}
+          onChangeText={onKcal}
+          keyboardType="decimal-pad"
+        />
+        <View style={{ minWidth: 84, alignItems: 'flex-end' }}>
+          <AppText secondary style={{ fontSize: 16, fontWeight: '600' }}>
+            {rowKcal !== null ? t('nutrition.kcal', { value: rowKcal }) : ''}
           </AppText>
         </View>
       </View>

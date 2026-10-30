@@ -6,6 +6,7 @@ export type IngredientRow = {
   name: string;
   grams: string;
   kind: IngredientKind;
+  kcal: string;
 };
 
 export type Form = {
@@ -112,16 +113,31 @@ export const breadToForm = (b: Bread): { form: Form; ingredients: IngredientRow[
     name: i.name,
     grams: text(i.grams),
     kind: i.kind ?? inferKind(i.name) ?? 'other',
+    kcal: text(i.kcal_per_100g ?? null),
   })),
 });
 
 export const ingredientRowsToIngredients = (rows: IngredientRow[]): Ingredient[] =>
   rows
     .filter((i) => i.name.trim())
-    .map((i) => ({ name: i.name.trim(), grams: parseNumber(i.grams), kind: i.kind }));
+    .map((i) => {
+      const kcal = parseNumber(i.kcal);
+
+      return {
+        name: i.name.trim(),
+        grams: parseNumber(i.grams),
+        kind: i.kind,
+        ...(kcal !== null ? { kcal_per_100g: kcal } : {}),
+      };
+    });
 
 export const ingredientRowsToFormula = (rows: IngredientRow[]): Ingredient[] =>
-  rows.map((i) => ({ name: i.name, grams: parseNumber(i.grams), kind: i.kind }));
+  rows.map((i) => ({
+    name: i.name,
+    grams: parseNumber(i.grams),
+    kind: i.kind,
+    kcal_per_100g: parseNumber(i.kcal),
+  }));
 
 export const formToInput = (
   form: Form,

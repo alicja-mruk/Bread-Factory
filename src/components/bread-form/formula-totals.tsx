@@ -4,6 +4,7 @@ import { AppText } from '@/components/ui';
 import { Radius } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import type { Formula } from '@/lib/formula';
+import type { Nutrition } from '@/lib/nutrition';
 import { useTheme } from '@/lib/theme';
 
 type StatProps = { label: string; value: string };
@@ -31,9 +32,9 @@ const Stat = ({ label, value }: StatProps) => {
   );
 };
 
-type FormulaTotalsProps = { formula: Formula };
+type FormulaTotalsProps = { formula: Formula; nutrition: Nutrition | null };
 
-export const FormulaTotals = ({ formula }: FormulaTotalsProps) => {
+export const FormulaTotals = ({ formula, nutrition }: FormulaTotalsProps) => {
   const { t } = useI18n();
 
   if (formula.flour <= 0) return null;
@@ -52,6 +53,14 @@ export const FormulaTotals = ({ formula }: FormulaTotalsProps) => {
           <Stat label={t('formula.salt')} value={`${formula.saltPct} %`} />
         ) : null}
       </View>
+      {nutrition ? (
+        <View style={{ flexDirection: 'row' }}>
+          <Stat
+            label={t('formula.calories')}
+            value={`${t('nutrition.kcal', { value: nutrition.totalKcal })} · ${t('nutrition.kcalPer100g', { value: nutrition.per100g })}`}
+          />
+        </View>
+      ) : null}
     </View>
   );
 };

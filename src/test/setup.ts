@@ -25,3 +25,19 @@ jest.mock('react-native-reanimated', () => require('./reanimated-mock'));
 jest.mock('react-native-view-shot', () => ({
   captureRef: jest.fn(async () => 'file:///cache/poster.jpg'),
 }));
+
+jest.mock('expo-notifications', () => ({
+  setNotificationHandler: jest.fn(),
+  getPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
+  requestPermissionsAsync: jest.fn(() => Promise.resolve({ granted: true })),
+  setNotificationChannelAsync: jest.fn(() => Promise.resolve()),
+  scheduleNotificationAsync: jest.fn(() => Promise.resolve('id')),
+  cancelAllScheduledNotificationsAsync: jest.fn(() => Promise.resolve()),
+  AndroidImportance: { HIGH: 6 },
+  SchedulableTriggerInputTypes: { DATE: 'date' },
+}));
+
+jest.mock('expo-print', () => ({
+  printAsync: jest.fn(() => Promise.resolve()),
+  printToFileAsync: jest.fn(() => Promise.resolve({ uri: 'file:///x.pdf' })),
+}));

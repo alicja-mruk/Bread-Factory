@@ -1,4 +1,4 @@
-import { Ionicons } from '@expo/vector-icons';
+import { Ionicons, MaterialCommunityIcons } from '@expo/vector-icons';
 import { Image } from 'expo-image';
 import { router } from 'expo-router';
 import { StyleSheet, View } from 'react-native';
@@ -9,6 +9,7 @@ import { AppText, BreadIcon, Stars } from '@/components/ui';
 import { Radius } from '@/constants/theme';
 import { useI18n } from '@/i18n';
 import { formatDate } from '@/lib/format';
+import { analyzeNutrition } from '@/lib/nutrition';
 import { useTheme } from '@/lib/theme';
 import type { Bread } from '@/lib/types';
 
@@ -16,8 +17,9 @@ type BreadCardProps = { bread: Bread; width: number };
 
 export const BreadCard = ({ bread, width }: BreadCardProps) => {
   const { colors } = useTheme();
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
   const cover = bread.photos[0]?.url;
+  const nutrition = analyzeNutrition(bread.ingredients, bread.weight_g, bread.dough_weight_g);
 
   return (
     <PressableScale
@@ -61,6 +63,18 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
           {formatDate(bread.baked_on, locale)}
           {bread.weight_g ? ` · ${bread.weight_g} g` : ''}
         </AppText>
+        {nutrition ? (
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+            <MaterialCommunityIcons
+              name="lightning-bolt-outline"
+              size={15}
+              color={colors.primary}
+            />
+            <AppText secondary numberOfLines={1} style={{ fontSize: width >= 240 ? 14 : 13 }}>
+              {t('nutrition.kcalPer100g', { value: nutrition.per100g })}
+            </AppText>
+          </View>
+        ) : null}
         <Stars value={bread.rating} size={width >= 240 ? 18 : 14} />
       </View>
     </PressableScale>

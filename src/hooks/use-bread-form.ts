@@ -16,6 +16,7 @@ import {
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { analyzeFormula, bakeLossPct, inferKind } from '@/lib/formula';
+import { analyzeNutrition } from '@/lib/nutrition';
 import type { Photo } from '@/lib/types';
 
 export type PhotosApi = {
@@ -28,7 +29,7 @@ export type PhotosApi = {
 
 export type IngredientsApi = {
   rows: IngredientRow[];
-  add: (row: IngredientRow) => void;
+  add: (row: Omit<IngredientRow, 'kcal'>) => void;
   update: (index: number, patch: Partial<IngredientRow>) => void;
   rename: (index: number, name: string) => void;
   remove: (index: number) => void;
@@ -62,6 +63,11 @@ export const useBreadForm = (id?: string) => {
 
   const formula = analyzeFormula(ingredientRowsToFormula(rows));
   const bakeLoss = bakeLossPct(parseNumber(form.doughWeight), parseNumber(form.weight));
+  const nutrition = analyzeNutrition(
+    ingredientRowsToFormula(rows),
+    parseNumber(form.weight),
+    parseNumber(form.doughWeight),
+  );
 
   const pick = async (source: 'library' | 'camera') => {
     if (source === 'camera') {
@@ -111,7 +117,7 @@ export const useBreadForm = (id?: string) => {
 
   const ingredients: IngredientsApi = {
     rows,
-    add: (row) => setRows((r) => [...r, row]),
+    add: (row) => setRows((r) => [...r, { ...row, kcal: '' }]),
     update: (index, patch) =>
       setRows((r) => r.map((row, idx) => (idx === index ? { ...row, ...patch } : row))),
     rename: (index, name) =>
@@ -123,5 +129,5 @@ export const useBreadForm = (id?: string) => {
     remove: (index) => setRows((r) => r.filter((_, idx) => idx !== index)),
   };
 
-  return { loading, saving, form, set, photos, ingredients, formula, bakeLoss, save };
+  return { loading, saving, form, set, photos, ingredients, formula, nutrition, bakeLoss, save };
 };

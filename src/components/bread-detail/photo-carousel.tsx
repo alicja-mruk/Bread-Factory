@@ -32,9 +32,11 @@ export const PhotoCarousel = ({
         showsHorizontalScrollIndicator={false}
         style={{ width: photoWidth, borderRadius: rounded ? Radius.lg : 0 }}
         keyExtractor={(p) => p.id}
-        onMomentumScrollEnd={(e) =>
-          onIndexChange(Math.round(e.nativeEvent.contentOffset.x / photoWidth))
-        }
+        scrollEventThrottle={32}
+        onScroll={(e) => {
+          const next = Math.round(e.nativeEvent.contentOffset.x / photoWidth);
+          if (next !== index) onIndexChange(next);
+        }}
         renderItem={({ item }) => (
           <Image
             source={{ uri: item.url }}

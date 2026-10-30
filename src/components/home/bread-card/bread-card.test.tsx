@@ -44,4 +44,15 @@ describe('BreadCard', () => {
       params: { id: 'abc' },
     });
   });
+
+  it('shows the calories per 100 g', async () => {
+    await renderWithProviders(<BreadCard bread={makeBread()} width={160} />);
+    expect(screen.getByText('238 kcal / 100 g')).toBeTruthy();
+    expect(screen.getByTestId('icon-lightning-bolt-outline')).toBeTruthy();
+  });
+
+  it('shows no calories when the bread has no ingredients', async () => {
+    await renderWithProviders(<BreadCard bread={makeBread({ ingredients: [] })} width={160} />);
+    expect(screen.queryByText(/kcal/)).toBeNull();
+  });
 });

@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import { View } from 'react-native';
 
 import { PresetField } from '@/components/bread-form/preset-field';
@@ -39,6 +40,11 @@ export const FermentationSection = ({ form, set }: FermentationSectionProps) => 
             keyboardType="numeric"
           />
         </View>
+        <Chip
+          icon="thermometer-outline"
+          label={t('tools.water')}
+          onPress={() => router.push('/tools/water')}
+        />
       </SubSection>
 
       <SubSection title={t('sub.rising')} icon="clock-outline">

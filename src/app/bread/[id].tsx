@@ -5,6 +5,7 @@ import { Platform, View, useWindowDimensions } from 'react-native';
 import { DetailPlaceholder } from '@/components/bread-detail/detail-placeholder';
 import { FactsCard } from '@/components/bread-detail/facts-card';
 import { FormulaCard } from '@/components/bread-detail/formula-card';
+import { NutritionCard } from '@/components/bread-detail/nutrition-card';
 import { PhotoCarousel } from '@/components/bread-detail/photo-carousel';
 import { ShareActions } from '@/components/bread-detail/share-actions';
 import { StatTiles } from '@/components/bread-detail/stat-tiles';
@@ -15,6 +16,8 @@ import { DetailMaxWidth, MaxContentWidth, WideBreakpoint } from '@/constants/the
 import { useBread } from '@/hooks/use-bread';
 import { useRemoveBread } from '@/hooks/use-remove-bread';
 import { useI18n } from '@/i18n';
+import { notify } from '@/lib/feedback';
+import { exportRecipeCard } from '@/lib/export/files';
 import { buildFactGroups } from '@/lib/bread-facts';
 
 const WIDE_PHOTO_SIZE = 460;
@@ -62,6 +65,35 @@ const BreadDetail = () => {
       <FactsCard title={t('section.bake')} titleIcon="fire" facts={facts.baking} />
       <TastingCard rows={facts.tasting} />
       <FormulaCard ingredients={bread.ingredients} />
+      <NutritionCard nutrition={facts.nutrition} />
+      <View style={{ flexDirection: 'row', gap: 8 }}>
+        <Button
+          style={{ flex: 1 }}
+          variant="secondary"
+          icon="timer-outline"
+          label={t('detail.timers')}
+          onPress={() => router.push({ pathname: '/bread/timers', params: { id: bread.id } })}
+        />
+        <Button
+          style={{ flex: 1 }}
+          variant="secondary"
+          icon="document-text-outline"
+          label={t('detail.pdf')}
+          onPress={() =>
+            exportRecipeCard(bread, bread.photos[0]?.url).catch((e: Error) =>
+              notify(t('common.error'), e.message),
+            )
+          }
+        />
+      </View>
+      {bread.ingredients.some((i) => i.grams) ? (
+        <Button
+          variant="secondary"
+          icon="scale-outline"
+          label={t('detail.scale')}
+          onPress={() => router.push({ pathname: '/bread/scale', params: { id: bread.id } })}
+        />
+      ) : null}
       {bread.process ? (
         <TextCard icon="notebook-outline" label={t('detail.process')} text={bread.process} />
       ) : null}

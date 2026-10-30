@@ -3,6 +3,7 @@ import type { TranslationKey } from '@/i18n';
 import type { CommunityIconName } from '@/components/ui';
 import { formatDate } from '@/lib/format';
 import { bakeLossPct } from '@/lib/formula';
+import { analyzeNutrition, type Nutrition } from '@/lib/nutrition';
 import type { Bread } from '@/lib/types';
 
 export type Fact = { label: string; value: string | null; icon: CommunityIconName };
@@ -11,6 +12,7 @@ export type TastingRow = [kind: RatingKey, label: string, value: number | null];
 
 export type FactGroups = {
   highlights: Highlight[];
+  nutrition: Nutrition | null;
   overview: Fact[];
   fermentation: Fact[];
   baking: Fact[];
@@ -25,7 +27,17 @@ export const buildFactGroups = (bread: Bread, t: Translate, locale: string): Fac
   const hours = (n: number | null) => (n ? `${n} ${t('unit.h')}` : null);
   const loss = bakeLossPct(bread.dough_weight_g, bread.weight_g);
 
+  const nutrition = analyzeNutrition(bread.ingredients, bread.weight_g, bread.dough_weight_g);
+
   const highlights: (Highlight | null)[] = [
+    nutrition
+      ? {
+          key: 'kcal',
+          label: t('nutrition.tileLabel'),
+          value: t('nutrition.kcal', { value: nutrition.per100g }),
+          icon: 'lightning-bolt-outline',
+        }
+      : null,
     bread.hydration_pct
       ? {
           key: 'hydration',
@@ -57,6 +69,7 @@ export const buildFactGroups = (bread: Bread, t: Translate, locale: string): Fac
 
   return {
     highlights: highlights.filter((h): h is Highlight => h !== null),
+    nutrition,
     overview: [
       {
         label: t('detail.baked'),
