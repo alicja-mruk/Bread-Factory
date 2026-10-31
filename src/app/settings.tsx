@@ -3,8 +3,9 @@ import { View } from 'react-native';
 import { AppText, Button, Card, Chip, Screen } from '@/components/ui';
 import { useI18n, type Language } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { listBreads } from '@/lib/breads';
-import { exportCsv } from '@/lib/export/files';
+import { listBreads, saveBread } from '@/lib/breads';
+import { parseBreadsJson } from '@/lib/backup';
+import { exportCsv, exportJson, pickJsonText } from '@/lib/export/files';
 import { notify } from '@/lib/feedback';
 import { supabase } from '@/lib/supabase';
 import { useTheme, type ThemePreference } from '@/lib/theme';
@@ -40,6 +41,26 @@ const OptionChips = <T extends string>({ options, value, onChange }: OptionChips
       ))}
     </View>
   );
+};
+
+const importBackup = async (t: ReturnType<typeof useI18n>['t']) => {
+  try {
+    const text = await pickJsonText();
+    if (text === null) return;
+    const parsed = parseBreadsJson(text);
+    if (!parsed || parsed.breads.length === 0) {
+      notify(t('common.error'), t('settings.importInvalid'));
+
+      return;
+    }
+    for (const input of parsed.breads) await saveBread({ input, keptPhotos: [], newPhotos: [] });
+    const skipped = parsed.skipped
+      ? `\n${t('settings.importSkipped', { count: parsed.skipped })}`
+      : '';
+    notify(t('settings.importDone', { count: parsed.breads.length }), skipped.trim(), 'info');
+  } catch {
+    notify(t('common.error'), t('settings.importFailed'));
+  }
 };
 
 const Settings = () => {
@@ -80,6 +101,22 @@ const Settings = () => {
               .then(exportCsv)
               .catch(() => notify(t('common.error'), t('settings.exportFailed')))
           }
+        />
+        <Button
+          variant="secondary"
+          icon="save-outline"
+          label={t('settings.exportJson')}
+          onPress={() =>
+            listBreads()
+              .then(exportJson)
+              .catch(() => notify(t('common.error'), t('settings.exportFailed')))
+          }
+        />
+        <Button
+          variant="secondary"
+          icon="push-outline"
+          label={t('settings.importJson')}
+          onPress={() => importBackup(t)}
         />
       </Card>
 

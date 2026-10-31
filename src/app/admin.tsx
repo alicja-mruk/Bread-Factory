@@ -7,6 +7,7 @@ const Admin = () => {
 
   return (
     <BreadFeed
+      grouped
       load={listAllOthers}
       emptyTitle={t('admin.empty')}
       emptyHelp={t('admin.emptyHelp')}

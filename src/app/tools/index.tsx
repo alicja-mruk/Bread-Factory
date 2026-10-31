@@ -10,6 +10,18 @@ const Tools = () => {
   return (
     <Screen>
       <ToolLink
+        href="/tools/planner"
+        icon="timer-outline"
+        title={t('tools.planner')}
+        help={t('tools.plannerHelp')}
+      />
+      <ToolLink
+        href="/tools/shopping"
+        icon="cart-outline"
+        title={t('tools.shopping')}
+        help={t('tools.shoppingHelp')}
+      />
+      <ToolLink
         href="/stats"
         icon="chart-bar"
         title={t('tools.stats')}

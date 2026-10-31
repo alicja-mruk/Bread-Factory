@@ -7,9 +7,10 @@ import { useI18n } from '@/i18n';
 type HomeEmptyProps = {
   error: string | null;
   query: string;
+  help?: string;
 };
 
-export const HomeEmpty = ({ error, query }: HomeEmptyProps) => {
+export const HomeEmpty = ({ error, query, help }: HomeEmptyProps) => {
   const { t } = useI18n();
 
   return (
@@ -19,7 +20,7 @@ export const HomeEmpty = ({ error, query }: HomeEmptyProps) => {
         {error ? t('home.loadFailed') : query ? t('home.noResultsTitle') : t('home.emptyTitle')}
       </AppText>
       <AppText secondary style={{ textAlign: 'center' }}>
-        {error ?? (query ? t('home.noResultsHelp') : t('home.emptyHelp'))}
+        {error ?? (query ? t('home.noResultsHelp') : (help ?? t('home.emptyHelp')))}
       </AppText>
     </View>
   );

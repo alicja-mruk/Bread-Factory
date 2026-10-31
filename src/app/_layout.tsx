@@ -71,6 +71,8 @@ const RootStack = () => {
           <Stack.Screen name="stats" options={{ title: t('nav.stats') }} />
           <Stack.Screen name="bread/scale" options={{ title: t('nav.scale') }} />
           <Stack.Screen name="tools/water" options={{ title: t('nav.water') }} />
+          <Stack.Screen name="tools/planner" options={{ title: t('nav.planner') }} />
+          <Stack.Screen name="tools/shopping" options={{ title: t('nav.shopping') }} />
         </Stack.Protected>
         <Stack.Protected guard={!session}>
           <Stack.Screen name="sign-in" options={{ headerShown: false }} />

@@ -3,10 +3,12 @@ import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { FeedForm } from '@/components/starters/feed-form';
+import { ReminderPicker } from '@/components/starters/reminder-picker';
 import { FeedingList } from '@/components/starters/feeding-list';
 import { AppText, Button, Screen } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { confirm, notify } from '@/lib/feedback';
+import { applyReminder, getReminderHours } from '@/lib/starters/reminders';
 import { archiveStarter, getStarter } from '@/lib/starters/api';
 import type { Starter } from '@/lib/types';
 
@@ -26,6 +28,12 @@ const StarterDetail = () => {
   useEffect(() => {
     load();
   }, [load]);
+
+  const onFed = async () => {
+    await load();
+    const hours = await getReminderHours(id);
+    if (hours > 0 && starter) await applyReminder(id, starter.name, hours);
+  };
 
   const archive = async () => {
     if (!starter) return;
@@ -51,7 +59,8 @@ const StarterDetail = () => {
         </AppText>
         {starter.flour ? <AppText secondary>{starter.flour}</AppText> : null}
       </View>
-      <FeedForm starterId={starter.id} onFed={load} />
+      <FeedForm starterId={starter.id} onFed={onFed} />
+      <ReminderPicker starterId={starter.id} name={starter.name} />
       <FeedingList feedings={starter.feedings} />
       <Button
         variant="secondary"

@@ -37,7 +37,9 @@ if (notificationsSupported) {
   });
 }
 
-export const scheduleStageAlerts = async (session: TimerSession): Promise<boolean> => {
+const STAGE_PREFIX = 'stage-';
+
+export const allowNotifications = async (channelName: string): Promise<boolean> => {
   if (!notificationsSupported) return false;
 
   const current = await Notifications.getPermissionsAsync();
@@ -46,26 +48,51 @@ export const scheduleStageAlerts = async (session: TimerSession): Promise<boolea
 
   if (Platform.OS === 'android') {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
-      name: t('timers.channel'),
+      name: channelName,
       importance: AndroidImportance.HIGH,
     });
   }
 
+  return true;
+};
+
+export const remindAt = async (
+  identifier: string,
+  at: number,
+  title: string,
+  body: string,
+): Promise<void> => {
+  await Notifications.cancelScheduledNotificationAsync(identifier);
+  await Notifications.scheduleNotificationAsync({
+    identifier,
+    content: { title, body },
+    trigger: {
+      type: Notifications.SchedulableTriggerInputTypes.DATE,
+      date: at,
+      channelId: CHANNEL,
+    },
+  });
+};
+
+export const cancelReminder = async (identifier: string): Promise<void> => {
+  if (!notificationsSupported) return;
+  await Notifications.cancelScheduledNotificationAsync(identifier);
+};
+
+export const scheduleStageAlerts = async (session: TimerSession): Promise<boolean> => {
+  if (!(await allowNotifications(t('timers.channel')))) return false;
+
   await cancelStageAlerts();
   const now = Date.now();
-  for (const entry of buildTimeline(session)) {
+  const timeline = buildTimeline(session);
+  for (const [index, entry] of timeline.entries()) {
     if (entry.endsAt <= now) continue;
-    await Notifications.scheduleNotificationAsync({
-      content: {
-        title: session.title,
-        body: t('timers.stageDone', { stage: t(STAGE_LABEL[entry.key]) }),
-      },
-      trigger: {
-        type: Notifications.SchedulableTriggerInputTypes.DATE,
-        date: entry.endsAt,
-        channelId: CHANNEL,
-      },
-    });
+    await remindAt(
+      `${STAGE_PREFIX}${index}`,
+      entry.endsAt,
+      session.title,
+      t('timers.stageDone', { stage: t(STAGE_LABEL[entry.key]) }),
+    );
   }
 
   return true;
@@ -73,5 +100,10 @@ export const scheduleStageAlerts = async (session: TimerSession): Promise<boolea
 
 export const cancelStageAlerts = async (): Promise<void> => {
   if (!notificationsSupported) return;
-  await Notifications.cancelAllScheduledNotificationsAsync();
+  const scheduled = await Notifications.getAllScheduledNotificationsAsync();
+  await Promise.all(
+    scheduled
+      .filter((n) => n.identifier.startsWith(STAGE_PREFIX))
+      .map((n) => Notifications.cancelScheduledNotificationAsync(n.identifier)),
+  );
 };

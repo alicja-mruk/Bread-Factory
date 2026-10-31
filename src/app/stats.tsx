@@ -1,10 +1,12 @@
 import { router } from 'expo-router';
 import { View } from 'react-native';
 
+import { InsightsCard } from '@/components/stats/insights-card';
 import { Bar } from '@/components/stats/bar';
 import { AppText, Card, InfoNote, Screen } from '@/components/ui';
 import { useBreads } from '@/hooks/use-breads';
 import { useI18n } from '@/i18n';
+import { computeInsights } from '@/lib/insights';
 import { computeStats } from '@/lib/stats';
 
 const Stats = () => {
@@ -48,6 +50,8 @@ const Stats = () => {
           <AppText secondary>{t('stats.hydration')}</AppText>
         </Card>
       </View>
+
+      <InsightsCard insights={computeInsights(breads)} />
 
       <Card>
         <AppText variant="label" secondary>

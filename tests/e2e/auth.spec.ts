@@ -120,3 +120,12 @@ test.describe('sign-in screen', () => {
     await expect(page.getByText('Nowy chleb')).toHaveCount(0);
   });
 });
+
+test.describe('signed-out access', () => {
+  for (const route of ['/tools/planner', '/tools/shopping', '/stats', '/starters']) {
+    test(`${route} asks for sign-in`, async ({ page }) => {
+      await page.goto(route);
+      await expect(page.getByText('Witaj z powrotem').last()).toBeVisible();
+    });
+  }
+});

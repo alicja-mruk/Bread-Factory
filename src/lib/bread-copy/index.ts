@@ -8,10 +8,6 @@ export const copyBreadInput = (
   { ingredients, doughWeightG }: CopyOptions = {},
 ): BreadInput => {
   const { id, user_id, created_at, photos, author, ...fields } = bread;
-  void user_id;
-  void created_at;
-  void photos;
-  void author;
 
   return {
     ...fields,

@@ -1,9 +1,11 @@
+import * as DocumentPicker from 'expo-document-picker';
 import { File, Paths } from 'expo-file-system';
 import * as Print from 'expo-print';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
 import { t } from '@/i18n';
+import { breadsToJson } from '@/lib/backup';
 import { breadsToCsv, recipeCardHtml } from '@/lib/export';
 import type { Bread } from '@/lib/types';
 
@@ -70,4 +72,31 @@ export const exportRecipeCard = async (bread: Bread): Promise<void> => {
 
   const { uri } = await Print.printToFileAsync({ html });
   await shareFile(uri, 'application/pdf', 'com.adobe.pdf');
+};
+
+export const exportJson = async (breads: Bread[]): Promise<void> => {
+  const json = breadsToJson(breads);
+
+  if (Platform.OS === 'web') {
+    webDownload(json, 'application/json', 'chlebek.json');
+
+    return;
+  }
+
+  const file = new File(Paths.cache, 'chlebek.json');
+  file.create({ overwrite: true });
+  file.write(json);
+  await shareFile(file.uri, 'application/json', 'public.json');
+};
+
+export const pickJsonText = async (): Promise<string | null> => {
+  const result = await DocumentPicker.getDocumentAsync({
+    type: ['application/json', 'text/plain'],
+    copyToCacheDirectory: true,
+  });
+  if (result.canceled) return null;
+  const asset = result.assets[0];
+  if (asset.file) return asset.file.text();
+
+  return new File(asset.uri).text();
 };

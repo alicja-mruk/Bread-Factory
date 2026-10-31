@@ -81,6 +81,8 @@ npm run e2e:ui       # interactive runner
 
 - `tests/e2e/auth.spec.ts` needs no account: sign-in screen, error toast for an unknown account, password toggle, and that the form does not move when switching between sign-in and register (desktop and phone sizes).
 - `tests/e2e/breads.spec.ts` adds four different breads with photos (sourdough, 100% rye, enriched brioche, flatbread), then checks baker's percentages, bake loss, the list, search, editing, the calendar, language switching and deleting. It needs a **dedicated test account**: copy `.env.e2e.example` to `.env.e2e` and fill in `E2E_EMAIL` and `E2E_PASSWORD`. The test breads are titled `E2E ...` and are deleted before and after every run; other breads in the account are not touched.
+- `tests/e2e/features.spec.ts` seeds four `E2E ...` breads through the API (same test account), then checks the tools hub, bake planner, shopping list, statistics insights, favourites and sorting, JSON backup download, and bake again with its history. The seeded breads are deleted before and after the run.
+- `auth.spec.ts` also checks that the new tool screens ask a signed-out visitor to sign in.
 
 ## Sharing behaviour per platform
 
