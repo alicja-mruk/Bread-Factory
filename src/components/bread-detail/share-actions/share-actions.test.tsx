@@ -13,7 +13,18 @@ jest.mock('expo-sharing', () => ({
   isAvailableAsync: jest.fn(async () => true),
   shareAsync: jest.fn(async () => undefined),
 }));
-jest.mock('expo-file-system', () => ({ File: class {}, Paths: {} }));
+jest.mock('expo-file-system', () => ({
+  File: class {
+    uri: string;
+    exists = false;
+    constructor(dirOrUri: string, name?: string) {
+      this.uri = name ? `${dirOrUri}/${name}` : dirOrUri;
+    }
+    delete() {}
+    write = jest.fn(async () => undefined);
+  },
+  Paths: { cache: 'file:///cache' },
+}));
 jest.mock('expo-media-library', () => ({}));
 jest.mock('expo-image', () => {
   const { useEffect } = require('react');
@@ -41,7 +52,7 @@ describe('ShareActions on a phone', () => {
     await waitFor(() => expect(Sharing.shareAsync).toHaveBeenCalled());
     expect(captureRef).toHaveBeenCalledTimes(1);
     expect(Sharing.shareAsync).toHaveBeenCalledWith(
-      'file:///cache/poster.jpg',
+      'file:///cache/chleb-wiejski-2026-10-30.jpg',
       expect.objectContaining({ mimeType: 'image/jpeg', dialogTitle: 'Chleb wiejski' }),
     );
   });
@@ -51,7 +62,7 @@ describe('ShareActions on a phone', () => {
     (captureRef as jest.Mock).mockImplementationOnce(async () => {
       expect(screen.getByText('Chleb wiejski')).toBeTruthy();
 
-      return 'file:///cache/poster.jpg';
+      return 'cG9zdGVy';
     });
     await fireEvent.press(screen.getByLabelText('Udostępnij'));
     await waitFor(() => expect(Sharing.shareAsync).toHaveBeenCalled());

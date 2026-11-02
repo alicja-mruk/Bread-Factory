@@ -25,7 +25,11 @@ const StarterDetail = () => {
   const archive = async () => {
     if (!starter) return;
     if (
-      !(await confirm(t('starters.archive'), t('starters.archiveConfirm'), t('starters.archive')))
+      !(await confirm(
+        t('starters.archive'),
+        t('starters.archiveConfirm'),
+        t('starters.archiveAction'),
+      ))
     )
       return;
     try {

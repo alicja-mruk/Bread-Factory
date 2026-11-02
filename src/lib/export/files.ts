@@ -7,6 +7,7 @@ import { Platform } from 'react-native';
 import { t } from '@/i18n';
 import { breadsToJson } from '@/lib/backup';
 import { breadsToCsv, recipeCardHtml } from '@/lib/export';
+import { fileNameFor, writeBase64ToCache } from '@/lib/share';
 import type { Bread } from '@/lib/types';
 
 const webDownload = (content: BlobPart, type: string, name: string) => {
@@ -57,7 +58,7 @@ export const exportCsv = async (breads: Bread[]): Promise<void> => {
 
   const file = new File(Paths.cache, 'chlebek.csv');
   file.create({ overwrite: true });
-  file.write(csv);
+  await file.write(csv);
   await shareFile(file.uri, 'text/csv', 'public.comma-separated-values-text');
 };
 
@@ -70,8 +71,10 @@ export const exportRecipeCard = async (bread: Bread): Promise<void> => {
     return;
   }
 
-  const { uri } = await Print.printToFileAsync({ html });
-  await shareFile(uri, 'application/pdf', 'com.adobe.pdf');
+  const { base64 } = await Print.printToFileAsync({ html, base64: true });
+  if (!base64) throw new Error(t('share.downloadFailed'));
+  const file = await writeBase64ToCache(base64, fileNameFor(bread, 'pdf'));
+  await shareFile(file.uri, 'application/pdf', 'com.adobe.pdf');
 };
 
 export const exportJson = async (breads: Bread[]): Promise<void> => {
@@ -85,7 +88,7 @@ export const exportJson = async (breads: Bread[]): Promise<void> => {
 
   const file = new File(Paths.cache, 'chlebek.json');
   file.create({ overwrite: true });
-  file.write(json);
+  await file.write(json);
   await shareFile(file.uri, 'application/json', 'public.json');
 };
 

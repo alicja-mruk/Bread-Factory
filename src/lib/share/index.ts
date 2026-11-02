@@ -24,14 +24,14 @@ export const buildCaption = (bread: Bread): string => {
   return lines.join('\n');
 };
 
-const fileNameFor = (bread: Bread) => {
+export const fileNameFor = (bread: Bread, extension = 'jpg') => {
   const slug =
     bread.title
       .toLowerCase()
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'bread';
 
-  return `${slug}-${bread.baked_on}.jpg`;
+  return `${slug}-${bread.baked_on}.${extension}`;
 };
 
 const downloadToCache = async (url: string, name: string): Promise<File> => {
@@ -39,6 +39,14 @@ const downloadToCache = async (url: string, name: string): Promise<File> => {
   if (target.exists) target.delete();
 
   return File.downloadFileAsync(url, target);
+};
+
+export const writeBase64ToCache = async (base64: string, name: string): Promise<File> => {
+  const target = new File(Paths.cache, name);
+  if (target.exists) target.delete();
+  await target.write(base64, { encoding: 'base64' });
+
+  return target;
 };
 
 const triggerWebDownload = (blob: Blob, name: string) => {
@@ -62,7 +70,7 @@ const fetchBlob = async (url: string): Promise<Blob> => {
 export const sharePhoto = async (
   bread: Bread,
   photoUrl: string,
-  posterUri?: string,
+  posterBase64?: string,
 ): Promise<void> => {
   const name = fileNameFor(bread);
 
@@ -85,8 +93,10 @@ export const sharePhoto = async (
   }
 
   if (!(await Sharing.isAvailableAsync())) throw new Error(t('share.unavailable'));
-  const uri = posterUri ?? (await downloadToCache(photoUrl, name)).uri;
-  await Sharing.shareAsync(uri, {
+  const file = posterBase64
+    ? await writeBase64ToCache(posterBase64, name)
+    : await downloadToCache(photoUrl, name);
+  await Sharing.shareAsync(file.uri, {
     mimeType: 'image/jpeg',
     dialogTitle: bread.title,
     UTI: 'public.jpeg',

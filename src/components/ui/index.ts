@@ -11,5 +11,6 @@ export { InfoNote } from './info-note';
 export { RatingLabel } from './rating-label';
 export { Screen } from './screen';
 export { Stars } from './stars';
+export { SwitchRow } from './switch-row';
 export type { CommunityIconName, IconName } from './icons';
 export { confirm, notify } from '@/lib/feedback';

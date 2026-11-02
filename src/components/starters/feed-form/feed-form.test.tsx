@@ -1,6 +1,7 @@
 import { fireEvent, screen } from '@testing-library/react-native';
 
 import { FeedForm } from '@/components/starters/feed-form';
+import { useFeedback } from '@/lib/feedback';
 import { addFeeding } from '@/lib/starters/api';
 import { renderWithProviders } from '@/test/render';
 
@@ -28,5 +29,9 @@ describe('FeedForm', () => {
       note: null,
     });
     expect(onFed).toHaveBeenCalled();
+    expect(useFeedback.getState().toasts[0]).toMatchObject({
+      title: 'Zakwas nakarmiony',
+      message: '20 g zakwasu + 20 g mąki + 20 g wody',
+    });
   });
 });
