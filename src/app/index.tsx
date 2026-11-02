@@ -1,5 +1,5 @@
 import { Stack, router } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { FlatList, RefreshControl, StyleSheet, View } from 'react-native';
 import Animated, { FadeOut, LinearTransition } from 'react-native-reanimated';
 
@@ -16,6 +16,7 @@ import { DEFAULT_FILTERS, type BreadFilters } from '@/lib/bread-search';
 import { allTags } from '@/lib/tags';
 import { GRID_GAP, useGridColumns } from '@/hooks/use-grid-columns';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { useTheme } from '@/lib/theme';
 
 const Home = () => {
@@ -25,6 +26,29 @@ const Home = () => {
   const query = filters.query;
   const { breads, all, loading, error, refreshing, refresh } = useBreads(filters);
   const { columns, cardWidth } = useGridColumns();
+  const resultCount = breads.length;
+
+  useEffect(() => {
+    const chars = query.trim().length;
+    if (chars < 2) return;
+    const timer = setTimeout(
+      () => trackEvent('search_used', { chars, results: resultCount }),
+      1000,
+    );
+
+    return () => clearTimeout(timer);
+  }, [query, resultCount]);
+
+  const changeFilters = (patch: Partial<BreadFilters>) => {
+    const next = { ...filters, ...patch };
+    setFilters(next);
+    if ('favoritesOnly' in patch || 'tag' in patch || 'sort' in patch)
+      trackEvent('filters_changed', {
+        favorites: next.favoritesOnly,
+        tag: next.tag !== null,
+        sort: next.sort,
+      });
+  };
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background, alignItems: 'center' }}>
@@ -66,7 +90,7 @@ const Home = () => {
               <HomeFilters
                 filters={filters}
                 tags={allTags(all.map((b) => b.tags))}
-                onChange={(patch) => setFilters((f) => ({ ...f, ...patch }))}
+                onChange={changeFilters}
               />
             </View>
           }

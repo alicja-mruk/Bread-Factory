@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { Button, Card, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { useCreateStarter } from '@/api/starters';
@@ -24,6 +25,7 @@ export const AddStarter = () => {
         hydration_pct: parseNumber(hydration),
         note: null,
       });
+      trackEvent('starter_created', { hydration: parseNumber(hydration) ?? 100 });
       setName('');
       setFlour('');
     } catch (e) {

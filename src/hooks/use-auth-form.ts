@@ -2,6 +2,7 @@ import { useState } from 'react';
 
 import { useI18n } from '@/i18n';
 import { authErrorKey, type AuthErrorLike } from '@/lib/auth-errors';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { supabase } from '@/lib/supabase';
 
@@ -22,14 +23,17 @@ export const useAuthForm = () => {
       if (mode === 'in') {
         const { error } = await supabase.auth.signInWithPassword({ email: email.trim(), password });
         if (error) throw error;
+        trackEvent('sign_in', { method: 'password' });
       } else {
         const { data, error } = await supabase.auth.signUp({ email: email.trim(), password });
         if (error) throw error;
+        trackEvent('sign_up', { needs_confirmation: !data.session });
         if (!data.session) notify(t('signIn.checkInbox'), t('signIn.confirmEmail'), 'info');
       }
     } catch (e) {
       const error = e as AuthErrorLike;
       const key = authErrorKey(error);
+      trackEvent('auth_failed', { mode, reason: error.code ?? 'unknown' });
       notify(
         t(mode === 'in' ? 'signIn.failedIn' : 'signIn.failedUp'),
         key ? t(key) : error.message,

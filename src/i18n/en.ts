@@ -51,7 +51,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.account': 'Account',
   'settings.signOut': 'Sign out',
 
-  'home.search': 'Search by name, flour, ingredient…',
+  'home.search': 'Search breads…',
   'home.clearSearch': 'Clear search',
   'home.add': 'Add bread',
   'home.settings': 'Settings',
@@ -217,7 +217,7 @@ export const en: Record<TranslationKey, string> = {
   'timers.webNote':
     'In the browser the timer only counts while the tab is open. Notifications work in the phone app.',
   'detail.timers': 'Timer',
-  'detail.pdf': 'PDF card',
+  'detail.pdf': 'PDF',
   'settings.export': 'Export',
   'settings.exportCsv': 'Download all breads (CSV)',
   'settings.exportFailed': 'Could not export your data.',
@@ -447,4 +447,8 @@ export const en: Record<TranslationKey, string> = {
   'nav.planner': 'Bake planner',
   'nav.shopping': 'Shopping list',
   'tools.noBreadsHelp': 'Add your first bread on the home screen and it will show up here.',
+  'settings.analytics': 'Anonymous statistics',
+  'settings.analyticsShare': 'Share usage statistics',
+  'settings.analyticsHelp':
+    'We only record which screens and features are used. No e-mail, names, bread content or photos. You can turn this off at any time.',
 };

@@ -24,6 +24,39 @@ A bread journal for bakers. Add photos of every loaf together with flour, ingred
 - Share (system share sheet, with caption), Save to gallery / download
 - Sign-in with e-mail and password; each baker sees only their own breads
 
+## Usage analytics (optional)
+
+The app can send anonymous usage statistics to [PostHog](https://posthog.com) (EU cloud, free tier). It is off until you set a key:
+
+1. Create a PostHog project (choose the EU region) and copy the project API key.
+2. Put it in `.env` as `EXPO_PUBLIC_POSTHOG_KEY` (and in EAS / your web host's environment variables for builds). `EXPO_PUBLIC_POSTHOG_HOST` defaults to `https://eu.i.posthog.com`.
+
+What is recorded: screen names (bread ids are replaced with `:id`) and the events below. The full typed list with every property lives in `src/lib/analytics/index.ts` (`AnalyticsEvents`), so adding an event without its properties does not compile.
+
+| Event | Properties |
+|---|---|
+| `sign_in` / `sign_up` / `sign_out` / `auth_failed` | method, needs_confirmation, mode and error code |
+| `bread_viewed` | bread_type, photos, rating, owner |
+| `bread_saved` / `bread_save_failed` | mode (created, edited, bake_again), photos, ingredients, tags, shared, rated, bread_type |
+| `bread_deleted`, `bake_again_started`, `starter_archived` | none |
+| `favorite_toggled` | on |
+| `search_used` | chars, results (never the text) |
+| `filters_changed` | favorites, tag, sort |
+| `photo_added` / `photo_kind_set` | source, count / kind |
+| `timer_started` / `timer_stopped` | stages / finished |
+| `plan_reminder_set` | stages, hours_ahead |
+| `scale_saved` | factor_pct |
+| `shopping_list_shared` | breads, items |
+| `starter_created` / `starter_fed` / `starter_reminder_set` | hydration / ratio, amount_g / hours |
+| `export` / `export_failed` | format (csv, json, pdf), scope, count / format |
+| `import_backup` / `import_failed` | count, skipped / reason |
+| `share_photo` | action (share, save) |
+| `language_changed` / `theme_changed` / `analytics_toggled` | language / theme / enabled |
+
+Nothing identifies a person: no e-mail, no user id, no bread titles, notes, search text or photos.
+
+Users can switch it off in Settings (shown only when a key is configured); the choice is remembered on the device. Because tracking is anonymous and optional, no cookie banner is used, but check that this fits your own privacy requirements.
+
 ## Cloud backend: Supabase (free)
 
 Supabase provides auth, a Postgres database and photo storage in one place. The free plan covers this use easily:

@@ -7,6 +7,7 @@ import { FeedingList } from '@/components/starters/feeding-list';
 import { AppText, Button, Screen } from '@/components/ui';
 import { useArchiveStarter, useStarter } from '@/api/starters';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { confirm, notify } from '@/lib/feedback';
 import { applyReminder, getReminderHours } from '@/lib/starters/reminders';
 
@@ -29,6 +30,7 @@ const StarterDetail = () => {
       return;
     try {
       await archiveStarter(starter.id);
+      trackEvent('starter_archived');
       router.back();
     } catch (e) {
       notify(t('common.error'), (e as Error).message);

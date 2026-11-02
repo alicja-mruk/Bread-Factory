@@ -11,6 +11,7 @@ type PhotoCarouselProps = {
   photos: Photo[];
   width: number;
   rounded?: boolean;
+  aspectRatio?: number;
   index: number;
   onIndexChange: (index: number) => void;
 };
@@ -21,6 +22,7 @@ export const PhotoCarousel = ({
   onIndexChange,
   width: photoWidth,
   rounded = false,
+  aspectRatio = 1,
 }: PhotoCarouselProps) => {
   const { colors } = useTheme();
   const { t } = useI18n();
@@ -43,7 +45,7 @@ export const PhotoCarousel = ({
         renderItem={({ item }) => (
           <Image
             source={{ uri: item.url }}
-            style={{ width: photoWidth, aspectRatio: 1 }}
+            style={{ width: photoWidth, aspectRatio }}
             contentFit="cover"
           />
         )}

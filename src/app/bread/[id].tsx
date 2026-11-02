@@ -1,5 +1,5 @@
 import { Stack, router, useLocalSearchParams } from 'expo-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Platform, View, useWindowDimensions } from 'react-native';
 
 import { DetailPlaceholder } from '@/components/bread-detail/detail-placeholder';
@@ -20,6 +20,7 @@ import { useAuth } from '@/lib/auth';
 import { buildLineage } from '@/lib/lineage';
 import { useRemoveBread } from '@/hooks/use-remove-bread';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { exportRecipeCard } from '@/lib/export/files';
 import { buildFactGroups } from '@/lib/bread-facts';
@@ -36,6 +37,18 @@ const BreadDetail = () => {
   const setFavorite = useSetFavorite();
   const { session } = useAuth();
   const { all } = useBreads();
+  const viewed = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!bread || viewed.current === bread.id) return;
+    viewed.current = bread.id;
+    trackEvent('bread_viewed', {
+      bread_type: bread.bread_type ?? 'none',
+      photos: bread.photos.length,
+      rating: bread.rating ?? 0,
+      owner: bread.user_id === session?.user.id,
+    });
+  }, [bread, session]);
 
   if (!bread) return <DetailPlaceholder missing={missing} />;
 
@@ -45,6 +58,7 @@ const BreadDetail = () => {
   const favorite = bread.favorite;
 
   const toggleFavorite = () => {
+    trackEvent('favorite_toggled', { on: !favorite });
     setFavorite({ id: bread.id, favorite: !favorite }).catch((e: Error) =>
       notify(t('common.error'), e.message),
     );
@@ -57,6 +71,7 @@ const BreadDetail = () => {
       onIndexChange={setPhotoIndex}
       width={wide ? WIDE_PHOTO_SIZE : Math.min(width, MaxContentWidth)}
       rounded={wide}
+      aspectRatio={wide ? 1 : 4 / 3}
     />
   );
   const heading = (
@@ -68,18 +83,21 @@ const BreadDetail = () => {
     </View>
   );
   const actions = (
-    <View style={{ gap: 12 }}>
+    <ToolActions
+      canScale={bread.ingredients.some((i) => i.grams)}
+      onBakeAgain={() => {
+        trackEvent('bake_again_started');
+        router.push({ pathname: '/bread/edit', params: { copyFrom: bread.id } });
+      }}
+      onTimer={() => router.push({ pathname: '/bread/timers', params: { id: bread.id } })}
+      onScale={() => router.push({ pathname: '/bread/scale', params: { id: bread.id } })}
+      onPdf={() => {
+        trackEvent('export', { format: 'pdf', scope: 'single', count: 1 });
+        exportRecipeCard(bread).catch((e: Error) => notify(t('common.error'), e.message));
+      }}
+    >
       <ShareActions bread={bread} photoUrl={bread.photos[photoIndex]?.url} />
-      <ToolActions
-        canScale={bread.ingredients.some((i) => i.grams)}
-        onBakeAgain={() => router.push({ pathname: '/bread/edit', params: { copyFrom: bread.id } })}
-        onTimer={() => router.push({ pathname: '/bread/timers', params: { id: bread.id } })}
-        onScale={() => router.push({ pathname: '/bread/scale', params: { id: bread.id } })}
-        onPdf={() =>
-          exportRecipeCard(bread).catch((e: Error) => notify(t('common.error'), e.message))
-        }
-      />
-    </View>
+    </ToolActions>
   );
   const details = (
     <>

@@ -7,6 +7,7 @@ import { PlanList } from '@/components/planner/plan-list';
 import { AppText, Button, Card, Chip, Field, InfoNote, Screen } from '@/components/ui';
 import { useBreads } from '@/api/breads';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { formatTime } from '@/lib/format';
 import { parseClock, planBackwards, startsInPast, targetTime } from '@/lib/planner';
@@ -44,6 +45,10 @@ const BakePlanner = () => {
       bread.title,
       t('planner.reminderBody', { time: timeText(readyAt) }),
     );
+    trackEvent('plan_reminder_set', {
+      stages: stages.length,
+      hours_ahead: Math.round((plan[0].startsAt - now) / 3_600_000),
+    });
     notify(t('planner.reminded'), '', 'info');
   };
 

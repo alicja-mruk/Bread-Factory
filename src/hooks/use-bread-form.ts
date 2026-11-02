@@ -14,6 +14,7 @@ import {
   type IngredientRow,
   type SetField,
 } from '@/lib/bread-form';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { analyzeFormula, bakeLossPct, inferKind } from '@/lib/formula';
@@ -91,8 +92,10 @@ export const useBreadForm = (id?: string, copyFrom?: string) => {
       source === 'camera'
         ? await ImagePicker.launchCameraAsync(options)
         : await ImagePicker.launchImageLibraryAsync(options);
-    if (!result.canceled)
+    if (!result.canceled) {
+      trackEvent('photo_added', { source, count: result.assets.length });
       setNewPhotos((prev) => [...prev, ...result.assets.map((a) => ({ uri: a.uri, kind: null }))]);
+    }
   };
 
   const save = async () => {
@@ -109,9 +112,21 @@ export const useBreadForm = (id?: string, copyFrom?: string) => {
           ...(parentId ? { parent_id: parentId } : {}),
         },
       });
+      trackEvent('bread_saved', {
+        mode: id ? 'edited' : parentId ? 'bake_again' : 'created',
+        photos: keptPhotos.length + newPhotos.length,
+        ingredients: rows.length,
+        tags: form.tags.length,
+        shared: form.shared,
+        rated: form.rating !== null,
+        bread_type: form.breadType ?? 'none',
+      });
       if (id) router.back();
       else router.replace({ pathname: '/bread/[id]', params: { id: breadId } });
     } catch (e) {
+      trackEvent('bread_save_failed', {
+        mode: id ? 'edited' : parentId ? 'bake_again' : 'created',
+      });
       notify(t('edit.saveFailed'), (e as Error).message);
     } finally {
       setSaving(false);
@@ -123,10 +138,14 @@ export const useBreadForm = (id?: string, copyFrom?: string) => {
     added: newPhotos,
     removeKept: (photoId) => setKeptPhotos((l) => l.filter((x) => x.id !== photoId)),
     removeAdded: (index) => setNewPhotos((l) => l.filter((_, idx) => idx !== index)),
-    setKeptKind: (photoId, kind) =>
-      setKeptPhotos((l) => l.map((x) => (x.id === photoId ? { ...x, kind } : x))),
-    setAddedKind: (index, kind) =>
-      setNewPhotos((l) => l.map((x, idx) => (idx === index ? { ...x, kind } : x))),
+    setKeptKind: (photoId, kind) => {
+      trackEvent('photo_kind_set', { kind: kind ?? 'none' });
+      setKeptPhotos((l) => l.map((x) => (x.id === photoId ? { ...x, kind } : x)));
+    },
+    setAddedKind: (index, kind) => {
+      trackEvent('photo_kind_set', { kind: kind ?? 'none' });
+      setNewPhotos((l) => l.map((x, idx) => (idx === index ? { ...x, kind } : x)));
+    },
     pick,
   };
 

@@ -7,6 +7,7 @@ import { ShoppingResult } from '@/components/shopping/shopping-result';
 import { AppText, Card, Chip, InfoNote, Screen } from '@/components/ui';
 import { useBreads } from '@/api/breads';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { buildShoppingList } from '@/lib/shopping';
 
 const MAX_BATCHES = 5;
@@ -30,11 +31,14 @@ const Shopping = () => {
     chosen.map((bread) => ({ ingredients: bread.ingredients, batches: batches[bread.id] })),
   );
 
-  const share = () =>
-    Share.share({
+  const share = () => {
+    trackEvent('shopping_list_shared', { breads: chosen.length, items: items.length });
+
+    return Share.share({
       title: t('shopping.shareTitle'),
       message: items.map((i) => `${i.name}: ${i.grams} g`).join('\n'),
     });
+  };
 
   if (!loading && all.length === 0) {
     return (

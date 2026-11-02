@@ -7,16 +7,17 @@ import {
 import { Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
 import { useFonts } from 'expo-font';
 import { QueryClientProvider } from '@tanstack/react-query';
-import { Stack } from 'expo-router';
+import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { FeedbackHost } from '@/components/feedback';
 import { PulsingBread } from '@/components/skeleton';
 import { Font } from '@/constants/fonts';
 import { I18nProvider, useI18n } from '@/i18n';
+import { initAnalytics, trackScreen } from '@/lib/analytics';
 import { AuthProvider, useAuth } from '@/lib/auth';
 import { queryClient } from '@/api/query';
 import { ThemeProvider, useTheme } from '@/lib/theme';
@@ -27,6 +28,16 @@ const RootStack = () => {
   const { colors, scheme } = useTheme();
   const { t } = useI18n();
   const { session, loading } = useAuth();
+  const pathname = usePathname();
+  const [analyticsReady, setAnalyticsReady] = useState(false);
+
+  useEffect(() => {
+    initAnalytics().then(() => setAnalyticsReady(true));
+  }, []);
+
+  useEffect(() => {
+    if (analyticsReady) trackScreen(pathname);
+  }, [analyticsReady, pathname]);
 
   if (loading) {
     return (

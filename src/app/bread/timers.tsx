@@ -7,6 +7,7 @@ import { StageList } from '@/components/timers/stage-list';
 import { AppText, Button, Card, InfoNote, Screen } from '@/components/ui';
 import { useBread } from '@/api/breads';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import {
   STAGE_LABEL,
@@ -52,6 +53,7 @@ const Timers = () => {
       startedAt: Date.now(),
       stages,
     };
+    trackEvent('timer_started', { stages: stages.length });
     setNow(next.startedAt);
     setSession(next);
     await saveSession(next);
@@ -61,6 +63,7 @@ const Timers = () => {
   };
 
   const stop = async () => {
+    trackEvent('timer_stopped', { finished: !!state?.finished });
     setSession(null);
     await saveSession(null);
     await cancelStageAlerts();

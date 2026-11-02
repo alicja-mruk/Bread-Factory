@@ -9,6 +9,7 @@ import { AppText, Button, Card, InfoNote, Screen } from '@/components/ui';
 import { useBread, useSaveBread } from '@/api/breads';
 import { useI18n } from '@/i18n';
 import { copyBreadInput } from '@/lib/bread-copy';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { analyzeFormula } from '@/lib/formula';
@@ -47,6 +48,7 @@ const ScaleRecipe = () => {
         keptPhotos: [],
         newPhotos: [],
       });
+      trackEvent('scale_saved', { factor_pct: Math.round((factor ?? 1) * 100) });
       router.replace({ pathname: '/bread/[id]', params: { id: newId } });
     } catch (e) {
       notify(t('edit.saveFailed'), (e as Error).message);

@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 
 import { useSharePoster } from '@/hooks/use-share-poster';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { savePhoto, sharePhoto } from '@/lib/share';
 import type { Bread } from '@/lib/types';
@@ -19,6 +20,7 @@ export const useShareActions = (bread: Bread, photoUrl: string | undefined) => {
     setBusy(name);
     try {
       const result = await action(photoUrl);
+      trackEvent('share_photo', { action: name });
       if (result === 'gallery')
         notify(t('detail.savedTitle'), t('detail.savedToGallery'), 'success');
     } catch (e) {

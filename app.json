@@ -68,7 +68,8 @@
           "savePhotosPermission": "Save bread photos to your gallery."
         }
       ],
-      "expo-font"
+      "expo-font",
+      "expo-localization"
     ],
     "experiments": {
       "typedRoutes": true,

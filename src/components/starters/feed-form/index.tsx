@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { QuickValues } from '@/components/quick-values';
 import { AppText, Button, Card, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { RATIOS, feedingAmounts } from '@/lib/starters';
@@ -25,6 +26,7 @@ export const FeedForm = ({ starterId, onFed }: FeedFormProps) => {
     setSaving(true);
     try {
       await addFeeding({ starterId, input: { ...amounts, note: null } });
+      trackEvent('starter_fed', { ratio: ratioKey, amount_g: amounts.starter_g });
       onFed();
     } catch (e) {
       notify(t('common.error'), (e as Error).message);

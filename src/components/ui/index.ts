@@ -1,3 +1,4 @@
+export { ActionTile } from './action-tile';
 export { AppText } from './app-text';
 export { BreadIcon } from './bread-icon';
 export { Button } from './button';

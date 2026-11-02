@@ -15,7 +15,7 @@ describe('ToolActions', () => {
     ['Upiecz ponownie', 'onBakeAgain'],
     ['Zegar', 'onTimer'],
     ['Przelicz', 'onScale'],
-    ['Karta PDF', 'onPdf'],
+    ['PDF', 'onPdf'],
   ] as const)('%s calls %s', async (label, handler) => {
     const fns = handlers();
     await renderWithProviders(<ToolActions canScale {...fns} />);

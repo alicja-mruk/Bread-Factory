@@ -3,6 +3,7 @@ import { View } from 'react-native';
 
 import { AppText, Card, Chip } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
 import { REMINDER_OPTIONS, applyReminder, getReminderHours } from '@/lib/starters/reminders';
 import { notificationsSupported } from '@/lib/timers/notifications';
@@ -24,7 +25,10 @@ export const ReminderPicker = ({ starterId, name }: ReminderPickerProps) => {
     if (!(await applyReminder(starterId, name, value))) {
       setHours(0);
       notify(t('starters.reminderNoPermission'), '', 'info');
+
+      return;
     }
+    trackEvent('starter_reminder_set', { hours: value });
   };
 
   return (

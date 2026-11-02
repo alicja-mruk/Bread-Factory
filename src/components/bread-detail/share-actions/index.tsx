@@ -1,6 +1,4 @@
-import { View } from 'react-native';
-
-import { Button } from '@/components/ui';
+import { ActionTile } from '@/components/ui';
 import { useShareActions } from '@/hooks/use-share-actions';
 import { useI18n } from '@/i18n';
 import type { Bread } from '@/lib/types';
@@ -12,23 +10,22 @@ export const ShareActions = ({ bread, photoUrl }: ShareActionsProps) => {
   const { busy, share, save, poster } = useShareActions(bread, photoUrl);
 
   return (
-    <View style={{ flexDirection: 'row', gap: 8 }}>
+    <>
       {poster}
-      <Button
+      <ActionTile
         style={{ flex: 1 }}
         icon="share-social"
         label={t('detail.share')}
         loading={busy === 'share'}
         onPress={share}
       />
-      <Button
+      <ActionTile
         style={{ flex: 1 }}
-        variant="secondary"
         icon="download-outline"
         label={t('detail.save')}
         loading={busy === 'save'}
         onPress={save}
       />
-    </View>
+    </>
   );
 };

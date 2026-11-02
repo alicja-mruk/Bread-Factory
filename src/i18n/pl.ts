@@ -50,7 +50,7 @@ export const pl = {
   'settings.account': 'Konto',
   'settings.signOut': 'Wyloguj się',
 
-  'home.search': 'Szukaj po nazwie, mące lub składniku…',
+  'home.search': 'Szukaj chleba…',
   'home.clearSearch': 'Wyczyść wyszukiwanie',
   'home.add': 'Dodaj chleb',
   'home.settings': 'Ustawienia',
@@ -215,7 +215,7 @@ export const pl = {
   'timers.webNote':
     'W przeglądarce zegar liczy czas tylko przy otwartej karcie. Powiadomienia działają w aplikacji na telefonie.',
   'detail.timers': 'Zegar',
-  'detail.pdf': 'Karta PDF',
+  'detail.pdf': 'PDF',
   'settings.export': 'Eksport',
   'settings.exportCsv': 'Pobierz wszystkie chleby (CSV)',
   'settings.exportFailed': 'Nie udało się wyeksportować danych.',
@@ -449,6 +449,10 @@ export const pl = {
   'nav.planner': 'Planer wypieku',
   'nav.shopping': 'Lista zakupów',
   'tools.noBreadsHelp': 'Dodaj pierwszy chleb na ekranie głównym, a pojawi się tutaj.',
+  'settings.analytics': 'Anonimowe statystyki',
+  'settings.analyticsShare': 'Wysyłaj statystyki użycia',
+  'settings.analyticsHelp':
+    'Zbieramy tylko, które ekrany i funkcje są używane. Bez e-maila, nazw i treści chlebów ani zdjęć. Możesz to wyłączyć w każdej chwili.',
 } as const;
 
 export type TranslationKey = keyof typeof pl;

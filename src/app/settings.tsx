@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { View } from 'react-native';
 
 import { AppText, Button, Card, Chip, Screen } from '@/components/ui';
@@ -6,6 +7,12 @@ import { useAuth } from '@/lib/auth';
 import { useSaveBread } from '@/api/breads';
 import { listBreads } from '@/lib/breads';
 import { parseBreadsJson } from '@/lib/backup';
+import {
+  analyticsConfigured,
+  isAnalyticsEnabled,
+  setAnalyticsEnabled,
+  trackEvent,
+} from '@/lib/analytics';
 import { exportCsv, exportJson, pickJsonText } from '@/lib/export/files';
 import { notify } from '@/lib/feedback';
 import { supabase } from '@/lib/supabase';
@@ -53,6 +60,7 @@ const importBackup = async (
     if (text === null) return;
     const parsed = parseBreadsJson(text);
     if (!parsed || parsed.breads.length === 0) {
+      trackEvent('import_failed', { reason: 'invalid' });
       notify(t('common.error'), t('settings.importInvalid'));
 
       return;
@@ -61,8 +69,10 @@ const importBackup = async (
     const skipped = parsed.skipped
       ? `\n${t('settings.importSkipped', { count: parsed.skipped })}`
       : '';
+    trackEvent('import_backup', { count: parsed.breads.length, skipped: parsed.skipped });
     notify(t('settings.importDone', { count: parsed.breads.length }), skipped.trim(), 'info');
   } catch {
+    trackEvent('import_failed', { reason: 'error' });
     notify(t('common.error'), t('settings.importFailed'));
   }
 };
@@ -72,6 +82,25 @@ const Settings = () => {
   const { t, language, setLanguage } = useI18n();
   const { session } = useAuth();
   const saveBread = useSaveBread();
+  const [analytics, setAnalytics] = useState(isAnalyticsEnabled());
+
+  const changeLanguage = (value: Language) => {
+    trackEvent('language_changed', { language: value });
+    setLanguage(value);
+  };
+
+  const toggleAnalytics = async () => {
+    const next = !analytics;
+    setAnalytics(next);
+    if (!next) trackEvent('analytics_toggled', { enabled: false });
+    await setAnalyticsEnabled(next);
+    if (next) trackEvent('analytics_toggled', { enabled: true });
+  };
+
+  const changeTheme = (value: ThemePreference) => {
+    trackEvent('theme_changed', { theme: value });
+    setPreference(value);
+  };
 
   return (
     <Screen>
@@ -82,7 +111,7 @@ const Settings = () => {
         <OptionChips
           options={THEMES.map((value) => ({ value, label: t(`settings.theme.${value}`) }))}
           value={preference}
-          onChange={setPreference}
+          onChange={changeTheme}
         />
       </Card>
 
@@ -90,7 +119,7 @@ const Settings = () => {
         <AppText variant="label" secondary>
           {t('settings.language')}
         </AppText>
-        <OptionChips options={LANGUAGES} value={language} onChange={setLanguage} />
+        <OptionChips options={LANGUAGES} value={language} onChange={changeLanguage} />
       </Card>
 
       <Card>
@@ -103,8 +132,15 @@ const Settings = () => {
           label={t('settings.exportCsv')}
           onPress={() =>
             listBreads()
-              .then(exportCsv)
-              .catch(() => notify(t('common.error'), t('settings.exportFailed')))
+              .then((breads) => {
+                trackEvent('export', { format: 'csv', scope: 'all', count: breads.length });
+
+                return exportCsv(breads);
+              })
+              .catch(() => {
+                trackEvent('export_failed', { format: 'csv' });
+                notify(t('common.error'), t('settings.exportFailed'));
+              })
           }
         />
         <Button
@@ -113,8 +149,15 @@ const Settings = () => {
           label={t('settings.exportJson')}
           onPress={() =>
             listBreads()
-              .then(exportJson)
-              .catch(() => notify(t('common.error'), t('settings.exportFailed')))
+              .then((breads) => {
+                trackEvent('export', { format: 'json', scope: 'all', count: breads.length });
+
+                return exportJson(breads);
+              })
+              .catch(() => {
+                trackEvent('export_failed', { format: 'json' });
+                notify(t('common.error'), t('settings.exportFailed'));
+              })
           }
         />
         <Button
@@ -125,6 +168,25 @@ const Settings = () => {
         />
       </Card>
 
+      {analyticsConfigured ? (
+        <Card>
+          <AppText variant="label" secondary>
+            {t('settings.analytics')}
+          </AppText>
+          <View style={{ flexDirection: 'row' }}>
+            <Chip
+              icon="stats-chart-outline"
+              label={t('settings.analyticsShare')}
+              selected={analytics}
+              onPress={toggleAnalytics}
+            />
+          </View>
+          <AppText variant="small" secondary>
+            {t('settings.analyticsHelp')}
+          </AppText>
+        </Card>
+      ) : null}
+
       <Card>
         <AppText variant="label" secondary>
           {t('settings.account')}
@@ -134,7 +196,10 @@ const Settings = () => {
           variant="secondary"
           icon="log-out-outline"
           label={t('settings.signOut')}
-          onPress={() => supabase.auth.signOut()}
+          onPress={() => {
+            trackEvent('sign_out');
+            supabase.auth.signOut();
+          }}
         />
       </Card>
     </Screen>
