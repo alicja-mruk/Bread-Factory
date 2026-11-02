@@ -1,5 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { PostHog } from 'posthog-react-native';
+import type { PostHog } from 'posthog-react-native';
+
+import { loadPostHog } from '@/lib/analytics/load-posthog';
 
 type NoProps = Record<string, never>;
 
@@ -57,16 +59,21 @@ const host = process.env.EXPO_PUBLIC_POSTHOG_HOST ?? 'https://eu.i.posthog.com';
 
 export const analyticsConfigured = Boolean(key);
 
-const client = analyticsConfigured
-  ? new PostHog(key, {
+let client: PostHog | null = null;
+let enabled = false;
+
+const createClient = async (): Promise<void> => {
+  if (!analyticsConfigured || client) return;
+  try {
+    const PostHogClient = await loadPostHog();
+    client = new PostHogClient(key, {
       host,
       persistence: 'file',
       customStorage: AsyncStorage,
       captureAppLifecycleEvents: false,
-    })
-  : null;
-
-let enabled = false;
+    });
+  } catch {}
+};
 
 export const isAnalyticsEnabled = (): boolean => enabled;
 
@@ -76,12 +83,17 @@ export const initAnalytics = async (): Promise<void> => {
   } catch {
     enabled = true;
   }
+  if (enabled) await createClient();
 };
 
 export const setAnalyticsEnabled = async (value: boolean): Promise<void> => {
   enabled = value;
-  if (value) await client?.optIn();
-  else await client?.optOut();
+  if (value) {
+    await createClient();
+    await client?.optIn();
+  } else {
+    await client?.optOut();
+  }
   try {
     await AsyncStorage.setItem(STORAGE_KEY, value ? 'on' : 'off');
   } catch {}

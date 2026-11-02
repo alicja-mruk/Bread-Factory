@@ -5,7 +5,7 @@ import { useSharePoster } from '@/hooks/use-share-poster';
 import { useI18n } from '@/i18n';
 import { trackEvent } from '@/lib/analytics';
 import { notify } from '@/lib/feedback';
-import { savePhoto, sharePhoto } from '@/lib/share';
+import { posterContent, savePhoto, sharePhoto } from '@/lib/share';
 import type { Bread } from '@/lib/types';
 
 export type ShareAction = 'share' | 'save';
@@ -13,7 +13,7 @@ export type ShareAction = 'share' | 'save';
 export const useShareActions = (bread: Bread, photoUrl: string | undefined) => {
   const { t } = useI18n();
   const [busy, setBusy] = useState<ShareAction | null>(null);
-  const { capture, poster } = useSharePoster(bread.title, photoUrl);
+  const { capture, poster } = useSharePoster(posterContent(bread), photoUrl);
 
   const run = async (name: ShareAction, action: (url: string) => Promise<unknown>) => {
     if (!photoUrl) return notify(t('detail.needPhoto'), t('detail.needPhotoHelp'), 'info');

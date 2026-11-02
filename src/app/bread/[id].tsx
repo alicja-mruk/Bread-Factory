@@ -71,7 +71,7 @@ const BreadDetail = () => {
       onIndexChange={setPhotoIndex}
       width={wide ? WIDE_PHOTO_SIZE : Math.min(width, MaxContentWidth)}
       rounded={wide}
-      aspectRatio={wide ? 1 : 4 / 3}
+      aspectRatio={wide || width < 600 ? 4 / 3 : 16 / 9}
     />
   );
   const heading = (

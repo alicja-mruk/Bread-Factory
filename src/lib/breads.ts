@@ -1,4 +1,3 @@
-import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as Crypto from 'expo-crypto';
 
 import { t } from '@/i18n';
@@ -125,6 +124,7 @@ type SaveArgs = {
 };
 
 const compress = async (uri: string): Promise<ArrayBuffer> => {
+  const { ImageManipulator, SaveFormat } = await import('expo-image-manipulator');
   const ref = await ImageManipulator.manipulate(uri)
     .resize({ width: MAX_PHOTO_WIDTH })
     .renderAsync();

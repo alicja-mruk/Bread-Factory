@@ -3,7 +3,10 @@ import { Asset, requestPermissionsAsync } from 'expo-media-library';
 import * as Sharing from 'expo-sharing';
 import { Platform } from 'react-native';
 
-import { t, type TranslationKey } from '@/i18n';
+import { currentLocale, t, type TranslationKey } from '@/i18n';
+import { formatDate } from '@/lib/format';
+import { analyzeNutrition } from '@/lib/nutrition';
+import { renderWebPoster, type PosterContent } from '@/lib/share/web-poster';
 import type { Bread } from '@/lib/types';
 
 export const buildCaption = (bread: Bread): string => {
@@ -24,10 +27,28 @@ export const buildCaption = (bread: Bread): string => {
   return lines.join('\n');
 };
 
+export const posterFacts = (bread: Bread): string[] => {
+  const facts: string[] = [];
+  if (bread.weight_g) facts.push(`${bread.weight_g} g`);
+  const nutrition = analyzeNutrition(bread.ingredients, bread.weight_g, bread.dough_weight_g);
+  if (nutrition) facts.push(t('nutrition.kcalPer100g', { value: nutrition.per100g }));
+
+  return facts;
+};
+
+export const posterContent = (bread: Bread): PosterContent => ({
+  title: bread.title,
+  facts: posterFacts(bread).join(' · '),
+  date: formatDate(bread.baked_on, currentLocale()),
+});
+
 export const fileNameFor = (bread: Bread, extension = 'jpg') => {
   const slug =
     bread.title
       .toLowerCase()
+      .replace(/ł/g, 'l')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
       .replace(/[^a-z0-9]+/g, '-')
       .replace(/^-|-$/g, '') || 'bread';
 
@@ -75,7 +96,8 @@ export const sharePhoto = async (
   const name = fileNameFor(bread);
 
   if (Platform.OS === 'web') {
-    const blob = await fetchBlob(photoUrl);
+    const photo = await fetchBlob(photoUrl);
+    const blob = await renderWebPoster(photo, posterContent(bread)).catch(() => photo);
     const file = new window.File([blob], name, { type: 'image/jpeg' });
     const data = { files: [file], title: bread.title, text: buildCaption(bread) };
     if (navigator.canShare?.(data)) {

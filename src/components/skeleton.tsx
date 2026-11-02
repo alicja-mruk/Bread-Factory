@@ -71,7 +71,7 @@ export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: BreadGridSk
             { width: cardWidth, backgroundColor: colors.surface, boxShadow: cardShadow },
           ]}
         >
-          <Skeleton height={cardWidth} radius={0} />
+          <Skeleton height={cardWidth >= 240 ? (cardWidth * 3) / 4 : cardWidth} radius={0} />
           <View style={{ padding: 12, gap: 8 }}>
             <Skeleton height={16} width="75%" />
             <Skeleton height={12} width="50%" />

@@ -11,7 +11,7 @@ import { Stack, usePathname } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
-import { View } from 'react-native';
+import { Platform, View } from 'react-native';
 
 import { FeedbackHost } from '@/components/feedback';
 import { PulsingBread } from '@/components/skeleton';
@@ -110,7 +110,7 @@ const RootLayout = () => {
     if (ready) SplashScreen.hideAsync().catch(() => {});
   }, [ready]);
 
-  if (!ready) return null;
+  if (!ready && Platform.OS !== 'web') return null;
 
   return (
     <QueryClientProvider client={queryClient}>

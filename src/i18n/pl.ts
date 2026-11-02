@@ -48,6 +48,7 @@ export const pl = {
   'settings.theme.dark': 'Ciemny',
   'settings.language': 'Język',
   'settings.account': 'Konto',
+  'settings.version': 'Wersja {value}',
   'settings.signOut': 'Wyloguj się',
 
   'home.search': 'Szukaj chleba…',

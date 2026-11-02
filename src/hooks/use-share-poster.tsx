@@ -4,11 +4,12 @@ import { captureRef } from 'react-native-view-shot';
 
 import { POSTER_HEIGHT, POSTER_WIDTH, SharePoster } from '@/components/bread-detail/share-poster';
 import { t } from '@/i18n';
+import type { PosterContent } from '@/lib/share/web-poster';
 
 const LOAD_TIMEOUT_MS = 10_000;
 const OUTPUT_WIDTH = 1080;
 
-export const useSharePoster = (title: string, photoUrl: string | undefined) => {
+export const useSharePoster = (content: PosterContent, photoUrl: string | undefined) => {
   const ref = useRef<ComponentRef<typeof View>>(null);
   const loaded = useRef<(() => void) | null>(null);
   const [active, setActive] = useState(false);
@@ -40,7 +41,7 @@ export const useSharePoster = (title: string, photoUrl: string | undefined) => {
     active && photoUrl && Platform.OS !== 'web' ? (
       <View pointerEvents="none" style={{ position: 'absolute', left: -POSTER_WIDTH * 3, top: 0 }}>
         <SharePoster
-          title={title}
+          content={content}
           photoUrl={photoUrl}
           posterRef={ref}
           onLoad={() => loaded.current?.()}

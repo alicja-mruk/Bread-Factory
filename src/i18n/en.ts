@@ -49,6 +49,7 @@ export const en: Record<TranslationKey, string> = {
   'settings.theme.dark': 'Dark',
   'settings.language': 'Language',
   'settings.account': 'Account',
+  'settings.version': 'Version {value}',
   'settings.signOut': 'Sign out',
 
   'home.search': 'Search breads…',

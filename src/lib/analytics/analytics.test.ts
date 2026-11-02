@@ -3,13 +3,16 @@ const mockScreen = jest.fn(() => Promise.resolve());
 const mockOptIn = jest.fn(() => Promise.resolve());
 const mockOptOut = jest.fn(() => Promise.resolve());
 
-jest.mock('posthog-react-native', () => ({
-  PostHog: jest.fn(() => ({
-    capture: mockCapture,
-    screen: mockScreen,
-    optIn: mockOptIn,
-    optOut: mockOptOut,
-  })),
+jest.mock('@/lib/analytics/load-posthog', () => ({
+  loadPostHog: () =>
+    Promise.resolve(
+      jest.fn(() => ({
+        capture: mockCapture,
+        screen: mockScreen,
+        optIn: mockOptIn,
+        optOut: mockOptOut,
+      })),
+    ),
 }));
 
 const load = async (withKey: boolean) => {

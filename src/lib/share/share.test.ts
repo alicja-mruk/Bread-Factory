@@ -1,4 +1,4 @@
-import { buildCaption } from '@/lib/share';
+import { buildCaption, fileNameFor, posterContent, posterFacts } from '@/lib/share';
 import { makeBread } from '@/test/fixtures';
 
 jest.mock('expo-file-system', () => ({ File: class {}, Paths: {} }));
@@ -52,5 +52,34 @@ describe('buildCaption', () => {
       notes: null,
     });
     expect(caption).toBe('Chleb wiejski\nNa zakwasie');
+  });
+});
+
+describe('poster', () => {
+  it('lists the weight and the calories per 100 g', () => {
+    expect(posterFacts(bread)).toEqual(['900 g', '404 kcal / 100 g']);
+  });
+
+  it('skips facts that are not set', () => {
+    expect(posterFacts({ ...bread, weight_g: null, ingredients: [] })).toEqual([]);
+  });
+
+  it('joins the facts and formats the baking date', () => {
+    const content = posterContent({ ...bread, baked_on: '2026-03-05' });
+
+    expect(content.title).toBe('Chleb wiejski');
+    expect(content.facts).toBe('900 g · 404 kcal / 100 g');
+    expect(content.date).toBe('5 mar 2026');
+  });
+});
+
+describe('fileNameFor', () => {
+  it.each([
+    ['Żytni razowy 100%', 'zytni-razowy-100-2026-10-23.jpg'],
+    ['Chleb łódzki', 'chleb-lodzki-2026-10-23.jpg'],
+    ['Pszenny wiejski', 'pszenny-wiejski-2026-10-23.jpg'],
+    ['???', 'bread-2026-10-23.jpg'],
+  ])('slugs %s', (title, expected) => {
+    expect(fileNameFor({ ...bread, title, baked_on: '2026-10-23' })).toBe(expected);
   });
 });

@@ -1,3 +1,4 @@
+import Constants from 'expo-constants';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -202,6 +203,10 @@ const Settings = () => {
           }}
         />
       </Card>
+
+      <AppText variant="small" secondary style={{ textAlign: 'center' }}>
+        {t('settings.version', { value: Constants.expoConfig?.version ?? '' })}
+      </AppText>
     </Screen>
   );
 };

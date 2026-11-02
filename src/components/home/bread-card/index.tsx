@@ -19,6 +19,7 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
   const { colors, cardShadow } = useTheme();
   const { t, locale } = useI18n();
   const cover = bread.photos[0]?.url;
+  const aspectRatio = width >= 240 ? 4 / 3 : 1;
   const nutrition = analyzeNutrition(bread.ingredients, bread.weight_g, bread.dough_weight_g);
 
   return (
@@ -30,7 +31,7 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
       {cover ? (
         <Image
           source={{ uri: cover }}
-          style={{ width: '100%', aspectRatio: 1 }}
+          style={{ width: '100%', aspectRatio }}
           contentFit="cover"
           transition={150}
         />
@@ -38,7 +39,7 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
         <View
           style={{
             width: '100%',
-            aspectRatio: 1,
+            aspectRatio,
             backgroundColor: colors.surfaceAlt,
             alignItems: 'center',
             justifyContent: 'center',

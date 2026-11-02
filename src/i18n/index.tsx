@@ -38,6 +38,8 @@ export const t = (key: TranslationKey, params?: Params): string => translate(cur
 
 export const localeFor = (language: Language) => LOCALES[language];
 
+export const currentLocale = () => LOCALES[current];
+
 type I18nValue = {
   t: (key: TranslationKey, params?: Params) => string;
   language: Language;
