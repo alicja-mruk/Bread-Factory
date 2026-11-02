@@ -21,7 +21,7 @@ const webDownload = (content: BlobPart, type: string, name: string) => {
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 };
 
-const printHtmlOnWeb = (html: string, title: string): Promise<void> =>
+const printInFrame = (html: string, title: string): Promise<void> =>
   new Promise((resolve) => {
     const frame = document.createElement('iframe');
     frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
@@ -41,6 +41,19 @@ const printHtmlOnWeb = (html: string, title: string): Promise<void> =>
     frame.srcdoc = html;
     document.body.appendChild(frame);
   });
+
+const printHtmlOnWeb = (html: string, title: string): Promise<void> => {
+  if (!window.matchMedia('(pointer: coarse)').matches) return printInFrame(html, title);
+  const view = window.open('', '_blank');
+  if (!view) return printInFrame(html, title);
+  view.document.open();
+  view.document.write(html);
+  view.document.close();
+  view.document.title = title;
+  view.addEventListener('load', () => setTimeout(() => view.print(), 300));
+
+  return Promise.resolve();
+};
 
 const shareFile = async (uri: string, mimeType: string, UTI: string) => {
   if (!(await Sharing.isAvailableAsync())) throw new Error(t('share.unavailable'));

@@ -119,7 +119,11 @@ export const buildFactGroups = (bread: Bread, t: Translate, locale: string): Fac
         value: bread.bake_vessel ? t(`vessel.${bread.bake_vessel}` as TranslationKey) : null,
         icon: 'pot-steam-outline',
       },
-      { label: t('detail.steam'), value: bread.steam ? t('detail.yes') : null, icon: 'steam' },
+      {
+        label: t('detail.steam'),
+        value: bread.steam ? t('detail.yes') : null,
+        icon: 'water-outline',
+      },
       {
         label: t('detail.internalTemp'),
         value: bread.internal_temp_c ? `${bread.internal_temp_c} °C` : null,

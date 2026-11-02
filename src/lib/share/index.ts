@@ -132,7 +132,18 @@ export const savePhoto = async (
   const name = fileNameFor(bread);
 
   if (Platform.OS === 'web') {
-    triggerWebDownload(await fetchBlob(photoUrl), name);
+    const blob = await fetchBlob(photoUrl);
+    const file = new window.File([blob], name, { type: blob.type || 'image/jpeg' });
+    if (window.matchMedia('(pointer: coarse)').matches && navigator.canShare?.({ files: [file] })) {
+      try {
+        await navigator.share({ files: [file] });
+      } catch (e) {
+        if ((e as Error).name !== 'AbortError') throw e;
+      }
+
+      return 'download';
+    }
+    triggerWebDownload(blob, name);
 
     return 'download';
   }

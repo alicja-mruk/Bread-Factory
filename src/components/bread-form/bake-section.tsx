@@ -61,7 +61,7 @@ export const BakeSection = ({ form, set, bakeLoss }: BakeSectionProps) => {
             />
           ))}
           <Chip
-            communityIcon="steam"
+            communityIcon="water-outline"
             label={t('edit.steam')}
             selected={form.steam}
             onPress={() => set('steam', !form.steam)}
