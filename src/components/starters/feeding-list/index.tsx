@@ -2,6 +2,7 @@ import { View } from 'react-native';
 
 import { AppText, Card, Divider } from '@/components/ui';
 import { useI18n } from '@/i18n';
+import { formatDateTime } from '@/lib/format';
 import type { Feeding } from '@/lib/types';
 
 type FeedingListProps = { feedings: Feeding[] };
@@ -21,12 +22,7 @@ export const FeedingList = ({ feedings }: FeedingListProps) => {
           {i > 0 ? <Divider /> : null}
           <View style={{ paddingVertical: 10 }}>
             <AppText secondary style={{ fontSize: 13 }}>
-              {new Date(feeding.fed_at).toLocaleString(locale, {
-                day: 'numeric',
-                month: 'short',
-                hour: '2-digit',
-                minute: '2-digit',
-              })}
+              {formatDateTime(feeding.fed_at, locale)}
             </AppText>
             <AppText>
               {t('starters.feedingLine', {

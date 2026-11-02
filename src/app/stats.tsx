@@ -4,8 +4,9 @@ import { View } from 'react-native';
 import { InsightsCard } from '@/components/stats/insights-card';
 import { Bar } from '@/components/stats/bar';
 import { AppText, Card, InfoNote, Screen } from '@/components/ui';
-import { useBreads } from '@/hooks/use-breads';
+import { useBreads } from '@/api/breads';
 import { useI18n } from '@/i18n';
+import { formatMonthShort } from '@/lib/format';
 import { computeInsights } from '@/lib/insights';
 import { computeStats } from '@/lib/stats';
 
@@ -25,8 +26,7 @@ const Stats = () => {
   const maxMonth = Math.max(...stats.months.map((m) => m.count), 1);
   const maxRating = Math.max(...stats.ratings, 1);
   const maxType = Math.max(...stats.types.map((x) => x.count), 1);
-  const monthName = (month: string) =>
-    new Date(`${month}-01T12:00:00`).toLocaleDateString(locale, { month: 'short' });
+  const monthName = (month: string) => formatMonthShort(month, locale);
 
   return (
     <Screen>

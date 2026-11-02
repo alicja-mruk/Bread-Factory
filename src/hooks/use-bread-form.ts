@@ -3,7 +3,8 @@ import { router } from 'expo-router';
 import { useEffect, useState } from 'react';
 
 import { useI18n } from '@/i18n';
-import { getBread, saveBread, type NewPhoto } from '@/lib/breads';
+import { useSaveBread } from '@/api/breads';
+import { getBread, type NewPhoto } from '@/lib/breads';
 import {
   breadToForm,
   createEmptyForm,
@@ -42,6 +43,7 @@ export const useBreadForm = (id?: string, copyFrom?: string) => {
   const { t } = useI18n();
   const [loading, setLoading] = useState(!!(id ?? copyFrom));
   const [saving, setSaving] = useState(false);
+  const saveBread = useSaveBread();
   const [form, setForm] = useState<Form>(createEmptyForm);
   const [rows, setRows] = useState<IngredientRow[]>([]);
   const [keptPhotos, setKeptPhotos] = useState<Photo[]>([]);

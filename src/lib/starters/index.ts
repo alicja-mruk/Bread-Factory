@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 import type { Feeding } from '@/lib/types';
 
 export const RATIOS = [
@@ -22,7 +24,7 @@ export const lastFeeding = (feedings: Feeding[]): Feeding | null =>
   );
 
 export const hoursSince = (iso: string, now: number = Date.now()): number =>
-  Math.max(0, Math.floor((now - new Date(iso).getTime()) / 3_600_000));
+  Math.max(0, dayjs(now).diff(iso, 'hour'));
 
 export const hydrationOf = (feeding: Feeding): number | null =>
   feeding.flour_g && feeding.water_g ? Math.round((feeding.water_g / feeding.flour_g) * 100) : null;

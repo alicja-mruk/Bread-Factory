@@ -1,6 +1,6 @@
 import { ToolLink } from '@/components/tools/tool-link';
 import { Screen } from '@/components/ui';
-import { useIsAdmin } from '@/hooks/use-is-admin';
+import { useIsAdmin } from '@/api/breads';
 import { useI18n } from '@/i18n';
 
 const Tools = () => {

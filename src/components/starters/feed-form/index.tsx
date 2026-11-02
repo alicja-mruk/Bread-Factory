@@ -6,7 +6,7 @@ import { useI18n } from '@/i18n';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
 import { RATIOS, feedingAmounts } from '@/lib/starters';
-import { addFeeding } from '@/lib/starters/api';
+import { useAddFeeding } from '@/api/starters';
 
 type FeedFormProps = { starterId: string; onFed: () => void };
 
@@ -15,6 +15,7 @@ export const FeedForm = ({ starterId, onFed }: FeedFormProps) => {
   const [amount, setAmount] = useState('20');
   const [ratioKey, setRatioKey] = useState<string>(RATIOS[0].key);
   const [saving, setSaving] = useState(false);
+  const addFeeding = useAddFeeding();
   const ratio = RATIOS.find((r) => r.key === ratioKey) ?? RATIOS[0];
   const starterG = parseNumber(amount);
   const amounts = starterG ? feedingAmounts(starterG, ratio) : null;
@@ -23,7 +24,7 @@ export const FeedForm = ({ starterId, onFed }: FeedFormProps) => {
     if (!amounts) return;
     setSaving(true);
     try {
-      await addFeeding(starterId, { ...amounts, note: null });
+      await addFeeding({ starterId, input: { ...amounts, note: null } });
       onFed();
     } catch (e) {
       notify(t('common.error'), (e as Error).message);

@@ -11,7 +11,7 @@ import { HomeFilters } from '@/components/home/home-filters';
 import { BreadGridSkeleton } from '@/components/skeleton';
 import { IconButton } from '@/components/ui';
 import { HomeMaxWidth, Spacing } from '@/constants/theme';
-import { useBreads } from '@/hooks/use-breads';
+import { useBreads } from '@/api/breads';
 import { DEFAULT_FILTERS, type BreadFilters } from '@/lib/bread-search';
 import { allTags } from '@/lib/tags';
 import { GRID_GAP, useGridColumns } from '@/hooks/use-grid-columns';

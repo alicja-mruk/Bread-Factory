@@ -1,36 +1,22 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { useCallback, useEffect, useState } from 'react';
 import { View } from 'react-native';
 
 import { FeedForm } from '@/components/starters/feed-form';
 import { ReminderPicker } from '@/components/starters/reminder-picker';
 import { FeedingList } from '@/components/starters/feeding-list';
 import { AppText, Button, Screen } from '@/components/ui';
+import { useArchiveStarter, useStarter } from '@/api/starters';
 import { useI18n } from '@/i18n';
 import { confirm, notify } from '@/lib/feedback';
 import { applyReminder, getReminderHours } from '@/lib/starters/reminders';
-import { archiveStarter, getStarter } from '@/lib/starters/api';
-import type { Starter } from '@/lib/types';
 
 const StarterDetail = () => {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { t } = useI18n();
-  const [starter, setStarter] = useState<Starter | null>(null);
-
-  const load = useCallback(
-    () =>
-      getStarter(id)
-        .then(setStarter)
-        .catch((e: Error) => notify(t('common.error'), e.message)),
-    [id, t],
-  );
-
-  useEffect(() => {
-    load();
-  }, [load]);
+  const starter = useStarter(id);
+  const archiveStarter = useArchiveStarter();
 
   const onFed = async () => {
-    await load();
     const hours = await getReminderHours(id);
     if (hours > 0 && starter) await applyReminder(id, starter.name, hours);
   };

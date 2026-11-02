@@ -15,10 +15,8 @@ import { TastingCard } from '@/components/bread-detail/tasting-card';
 import { TextCard } from '@/components/bread-detail/text-card';
 import { AppText, Button, IconButton, Screen, Stars } from '@/components/ui';
 import { DetailMaxWidth, MaxContentWidth, WideBreakpoint } from '@/constants/theme';
-import { useBread } from '@/hooks/use-bread';
-import { useBreads } from '@/hooks/use-breads';
+import { useBread, useBreads, useSetFavorite } from '@/api/breads';
 import { useAuth } from '@/lib/auth';
-import { setFavorite } from '@/lib/breads';
 import { buildLineage } from '@/lib/lineage';
 import { useRemoveBread } from '@/hooks/use-remove-bread';
 import { useI18n } from '@/i18n';
@@ -35,7 +33,7 @@ const BreadDetail = () => {
   const { bread, missing } = useBread(id);
   const removeBread = useRemoveBread();
   const [photoIndex, setPhotoIndex] = useState(0);
-  const [favoriteOverride, setFavoriteOverride] = useState<boolean | null>(null);
+  const setFavorite = useSetFavorite();
   const { session } = useAuth();
   const { all } = useBreads();
 
@@ -44,14 +42,12 @@ const BreadDetail = () => {
   const wide = width >= WideBreakpoint;
   const facts = buildFactGroups(bread, t, locale);
   const owner = bread.user_id === session?.user.id;
-  const favorite = favoriteOverride ?? bread.favorite;
+  const favorite = bread.favorite;
 
   const toggleFavorite = () => {
-    setFavoriteOverride(!favorite);
-    setFavorite(bread.id, !favorite).catch((e: Error) => {
-      setFavoriteOverride(favorite);
-      notify(t('common.error'), e.message);
-    });
+    setFavorite({ id: bread.id, favorite: !favorite }).catch((e: Error) =>
+      notify(t('common.error'), e.message),
+    );
   };
 
   const photos = (

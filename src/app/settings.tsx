@@ -3,7 +3,8 @@ import { View } from 'react-native';
 import { AppText, Button, Card, Chip, Screen } from '@/components/ui';
 import { useI18n, type Language } from '@/i18n';
 import { useAuth } from '@/lib/auth';
-import { listBreads, saveBread } from '@/lib/breads';
+import { useSaveBread } from '@/api/breads';
+import { listBreads } from '@/lib/breads';
 import { parseBreadsJson } from '@/lib/backup';
 import { exportCsv, exportJson, pickJsonText } from '@/lib/export/files';
 import { notify } from '@/lib/feedback';
@@ -43,7 +44,10 @@ const OptionChips = <T extends string>({ options, value, onChange }: OptionChips
   );
 };
 
-const importBackup = async (t: ReturnType<typeof useI18n>['t']) => {
+const importBackup = async (
+  t: ReturnType<typeof useI18n>['t'],
+  saveBread: ReturnType<typeof useSaveBread>,
+) => {
   try {
     const text = await pickJsonText();
     if (text === null) return;
@@ -67,6 +71,7 @@ const Settings = () => {
   const { preference, setPreference } = useTheme();
   const { t, language, setLanguage } = useI18n();
   const { session } = useAuth();
+  const saveBread = useSaveBread();
 
   return (
     <Screen>
@@ -116,7 +121,7 @@ const Settings = () => {
           variant="secondary"
           icon="push-outline"
           label={t('settings.importJson')}
-          onPress={() => importBackup(t)}
+          onPress={() => importBackup(t, saveBread)}
         />
       </Card>
 

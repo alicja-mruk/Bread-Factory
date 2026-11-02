@@ -5,7 +5,7 @@ import { View } from 'react-native';
 import { Bar } from '@/components/stats/bar';
 import { StageList } from '@/components/timers/stage-list';
 import { AppText, Button, Card, InfoNote, Screen } from '@/components/ui';
-import { useBread } from '@/hooks/use-bread';
+import { useBread } from '@/api/breads';
 import { useI18n } from '@/i18n';
 import { notify } from '@/lib/feedback';
 import {

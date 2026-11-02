@@ -6,6 +6,7 @@ import {
 } from '@expo-google-fonts/dm-sans';
 import { Fraunces_600SemiBold, Fraunces_700Bold } from '@expo-google-fonts/fraunces';
 import { useFonts } from 'expo-font';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -17,6 +18,7 @@ import { PulsingBread } from '@/components/skeleton';
 import { Font } from '@/constants/fonts';
 import { I18nProvider, useI18n } from '@/i18n';
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { queryClient } from '@/api/query';
 import { ThemeProvider, useTheme } from '@/lib/theme';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -100,14 +102,16 @@ const RootLayout = () => {
   if (!ready) return null;
 
   return (
-    <I18nProvider>
-      <ThemeProvider>
-        <AuthProvider>
-          <RootStack />
-          <FeedbackHost />
-        </AuthProvider>
-      </ThemeProvider>
-    </I18nProvider>
+    <QueryClientProvider client={queryClient}>
+      <I18nProvider>
+        <ThemeProvider>
+          <AuthProvider>
+            <RootStack />
+            <FeedbackHost />
+          </AuthProvider>
+        </ThemeProvider>
+      </I18nProvider>
+    </QueryClientProvider>
   );
 };
 

@@ -6,7 +6,7 @@ import { IngredientDiff } from '@/components/compare/ingredient-diff';
 import { CompareTable } from '@/components/compare/compare-table';
 import { InfoNote, Screen } from '@/components/ui';
 import { SearchBar } from '@/components/search-bar';
-import { useBreads } from '@/hooks/use-breads';
+import { useBreads } from '@/api/breads';
 import { useI18n } from '@/i18n';
 import { filterBreads } from '@/lib/bread-search';
 import { compareBreads } from '@/lib/compare';

@@ -6,9 +6,8 @@ import { ScaleControls } from '@/components/scale/scale-controls';
 import { ScaledList } from '@/components/scale/scaled-list';
 import { FormSkeleton } from '@/components/skeleton';
 import { AppText, Button, Card, InfoNote, Screen } from '@/components/ui';
-import { useBread } from '@/hooks/use-bread';
+import { useBread, useSaveBread } from '@/api/breads';
 import { useI18n } from '@/i18n';
-import { saveBread } from '@/lib/breads';
 import { copyBreadInput } from '@/lib/bread-copy';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
@@ -22,6 +21,7 @@ const ScaleRecipe = () => {
   const { bread } = useBread(id);
   const [target, setTarget] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  const saveBread = useSaveBread();
 
   if (!bread) {
     return (

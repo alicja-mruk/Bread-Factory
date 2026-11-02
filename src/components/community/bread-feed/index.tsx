@@ -1,13 +1,15 @@
-import { useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { useQuery, type QueryKey } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { FlatList, ScrollView, View } from 'react-native';
 import Animated, { FadeInDown } from 'react-native-reanimated';
 
+import { EmptyState } from '@/components/empty-state';
 import { BreadCard } from '@/components/home/bread-card';
 import { BreadGridSkeleton } from '@/components/skeleton';
-import { AppText, BreadIcon } from '@/components/ui';
+import { AppText } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { useGridColumns } from '@/hooks/use-grid-columns';
+import { useRefetchOnFocus } from '@/hooks/use-refetch-on-focus';
 import { useI18n } from '@/i18n';
 import { notify } from '@/lib/feedback';
 import { groupByAuthor } from '@/lib/group-by-author';
@@ -17,38 +19,34 @@ import type { Bread } from '@/lib/types';
 const GAP = 12;
 
 type BreadFeedProps = {
+  queryKey: QueryKey;
   load: () => Promise<Bread[]>;
   emptyTitle: string;
   emptyHelp: string;
   grouped?: boolean;
 };
 
-export const BreadFeed = ({ load, emptyTitle, emptyHelp, grouped = false }: BreadFeedProps) => {
+export const BreadFeed = ({
+  queryKey,
+  load,
+  emptyTitle,
+  emptyHelp,
+  grouped = false,
+}: BreadFeedProps) => {
   const { t } = useI18n();
   const { colors } = useTheme();
   const { columns, cardWidth } = useGridColumns();
-  const [breads, setBreads] = useState<Bread[] | null>(null);
+  const query = useQuery({ queryKey, queryFn: load });
+  const { refetch, error } = query;
+  const breads = query.isPending ? null : (query.data ?? []);
 
-  useFocusEffect(
-    useCallback(() => {
-      load()
-        .then(setBreads)
-        .catch((e: Error) => {
-          setBreads([]);
-          notify(t('home.loadFailed'), e.message);
-        });
-    }, [load, t]),
-  );
+  useRefetchOnFocus(refetch);
 
-  const empty = (
-    <View style={{ alignItems: 'center', padding: Spacing.xl, gap: 8 }}>
-      <BreadIcon size={56} name="baguette" />
-      <AppText variant="heading">{emptyTitle}</AppText>
-      <AppText secondary style={{ textAlign: 'center' }}>
-        {emptyHelp}
-      </AppText>
-    </View>
-  );
+  useEffect(() => {
+    if (error) notify(t('home.loadFailed'), error.message);
+  }, [error, t]);
+
+  const empty = <EmptyState title={emptyTitle} help={emptyHelp} />;
 
   if (grouped) {
     return (
@@ -102,17 +100,7 @@ export const BreadFeed = ({ load, emptyTitle, emptyHelp, grouped = false }: Brea
         columnWrapperStyle={{ gap: GAP, paddingHorizontal: Spacing.md }}
         contentContainerStyle={{ gap: GAP, paddingTop: Spacing.md, paddingBottom: 60 }}
         ListEmptyComponent={
-          breads === null ? (
-            <BreadGridSkeleton columns={columns} cardWidth={cardWidth} />
-          ) : (
-            <View style={{ alignItems: 'center', padding: Spacing.xl, gap: 8 }}>
-              <BreadIcon size={56} name="baguette" />
-              <AppText variant="heading">{emptyTitle}</AppText>
-              <AppText secondary style={{ textAlign: 'center' }}>
-                {emptyHelp}
-              </AppText>
-            </View>
-          )
+          breads === null ? <BreadGridSkeleton columns={columns} cardWidth={cardWidth} /> : empty
         }
         renderItem={({ item }) => <BreadCard bread={item} width={cardWidth} />}
       />

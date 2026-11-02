@@ -1,3 +1,4 @@
+import dayjs from 'dayjs';
 import { useState } from 'react';
 import { Modal, Pressable, StyleSheet, View } from 'react-native';
 
@@ -20,7 +21,10 @@ export const CalendarDialog = ({ value, onClose, onSelect }: CalendarDialogProps
   const { colors } = useTheme();
   const { t, locale } = useI18n();
   const selected = parseIso(value);
-  const [view, setView] = useState({ year: selected.getFullYear(), month: selected.getMonth() });
+  const [view, setView] = useState({
+    year: dayjs(selected).year(),
+    month: dayjs(selected).month(),
+  });
   const today = todayIso();
 
   const move = (months: number) => setView((current) => shiftMonth(current, months));

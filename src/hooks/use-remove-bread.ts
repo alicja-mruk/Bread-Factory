@@ -1,12 +1,13 @@
 import { router } from 'expo-router';
 
 import { useI18n } from '@/i18n';
-import { deleteBread } from '@/lib/breads';
+import { useDeleteBread } from '@/api/breads';
 import { confirm, notify } from '@/lib/feedback';
 import type { Bread } from '@/lib/types';
 
 export const useRemoveBread = () => {
   const { t } = useI18n();
+  const deleteBread = useDeleteBread();
 
   return async (bread: Bread) => {
     if (

@@ -5,9 +5,10 @@ import { HomeEmpty } from '@/components/home/home-empty';
 import { BreadPicker } from '@/components/compare/bread-picker';
 import { PlanList } from '@/components/planner/plan-list';
 import { AppText, Button, Card, Chip, Field, InfoNote, Screen } from '@/components/ui';
-import { useBreads } from '@/hooks/use-breads';
+import { useBreads } from '@/api/breads';
 import { useI18n } from '@/i18n';
 import { notify } from '@/lib/feedback';
+import { formatTime } from '@/lib/format';
 import { parseClock, planBackwards, startsInPast, targetTime } from '@/lib/planner';
 import { buildStages } from '@/lib/timers';
 import { allowNotifications, notificationsSupported, remindAt } from '@/lib/timers/notifications';
@@ -16,20 +17,19 @@ const PLAN_REMINDER = 'planner-start';
 
 const BakePlanner = () => {
   const { t, locale } = useI18n();
-  const { all, error } = useBreads('');
+  const { all, loading, error } = useBreads('');
   const [breadId, setBreadId] = useState<string | null>(null);
   const [time, setTime] = useState('18:00');
   const [dayOffset, setDayOffset] = useState(1);
   const [now] = useState(() => Date.now());
 
-  const bread = all?.find((b) => b.id === breadId) ?? null;
+  const bread = all.find((b) => b.id === breadId) ?? null;
   const clock = parseClock(time);
   const stages = bread ? buildStages(bread) : [];
   const readyAt = clock ? targetTime(clock, dayOffset, now) : null;
   const plan = readyAt ? planBackwards(stages, readyAt) : [];
   const past = startsInPast(plan, now);
-  const formatTime = (at: number) =>
-    new Date(at).toLocaleTimeString(locale, { hour: '2-digit', minute: '2-digit' });
+  const timeText = (at: number) => formatTime(at, locale);
 
   const remind = async () => {
     if (!bread || !readyAt || plan.length === 0) return;
@@ -42,12 +42,12 @@ const BakePlanner = () => {
       PLAN_REMINDER,
       plan[0].startsAt,
       bread.title,
-      t('planner.reminderBody', { time: formatTime(readyAt) }),
+      t('planner.reminderBody', { time: timeText(readyAt) }),
     );
     notify(t('planner.reminded'), '', 'info');
   };
 
-  if (all && all.length === 0) {
+  if (!loading && all.length === 0) {
     return (
       <Screen>
         <HomeEmpty error={error} query="" help={t('tools.noBreadsHelp')} />
@@ -59,7 +59,7 @@ const BakePlanner = () => {
     <Screen>
       <BreadPicker
         title={t('planner.pick')}
-        breads={all ?? []}
+        breads={all}
         selectedId={breadId}
         onSelect={setBreadId}
       />
@@ -92,9 +92,9 @@ const BakePlanner = () => {
       {plan.length > 0 ? (
         <>
           <AppText variant="heading" style={{ fontSize: 20 }}>
-            {t('planner.startAt', { time: formatTime(plan[0].startsAt) })}
+            {t('planner.startAt', { time: timeText(plan[0].startsAt) })}
           </AppText>
-          <PlanList plan={plan} formatTime={formatTime} />
+          <PlanList plan={plan} formatTime={timeText} />
           {past ? <InfoNote text={t('planner.startPast')} /> : null}
           {notificationsSupported ? (
             <Button

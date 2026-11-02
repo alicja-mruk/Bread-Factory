@@ -4,16 +4,15 @@ import { Button, Card, Field } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import { notify } from '@/lib/feedback';
 import { parseNumber } from '@/lib/format';
-import { createStarter } from '@/lib/starters/api';
+import { useCreateStarter } from '@/api/starters';
 
-type AddStarterProps = { onAdded: () => void };
-
-export const AddStarter = ({ onAdded }: AddStarterProps) => {
+export const AddStarter = () => {
   const { t } = useI18n();
   const [name, setName] = useState('');
   const [flour, setFlour] = useState('');
   const [hydration, setHydration] = useState('100');
   const [saving, setSaving] = useState(false);
+  const createStarter = useCreateStarter();
 
   const save = async () => {
     if (!name.trim()) return notify(t('starters.nameRequired'));
@@ -27,7 +26,6 @@ export const AddStarter = ({ onAdded }: AddStarterProps) => {
       });
       setName('');
       setFlour('');
-      onAdded();
     } catch (e) {
       notify(t('common.error'), (e as Error).message);
     } finally {

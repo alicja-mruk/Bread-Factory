@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 import type { Bread } from '@/lib/types';
 
 export type MonthCount = { month: string; count: number };
@@ -18,11 +20,12 @@ const average = (values: number[]): number | null =>
   values.length ? Math.round((values.reduce((a, b) => a + b, 0) / values.length) * 10) / 10 : null;
 
 const pastMonths = (now: Date, count: number): string[] =>
-  Array.from({ length: count }, (_, i) => {
-    const d = new Date(now.getFullYear(), now.getMonth() - (count - 1 - i), 1);
-
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-  });
+  Array.from({ length: count }, (_, i) =>
+    dayjs(now)
+      .startOf('month')
+      .subtract(count - 1 - i, 'month')
+      .format('YYYY-MM'),
+  );
 
 const visibleMonths = (breads: Bread[], now: Date, monthCount: number): string[] => {
   const months = pastMonths(now, monthCount);

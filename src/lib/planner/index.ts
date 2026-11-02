@@ -1,3 +1,5 @@
+import dayjs from 'dayjs';
+
 import type { Stage, TimelineEntry } from '@/lib/timers';
 
 export type Clock = { hours: number; minutes: number };
@@ -12,15 +14,13 @@ export const parseClock = (text: string): Clock | null => {
 };
 
 export const targetTime = (clock: Clock, dayOffset: number, now: number): number => {
-  const base = new Date(now);
-
-  return new Date(
-    base.getFullYear(),
-    base.getMonth(),
-    base.getDate() + dayOffset,
-    clock.hours,
-    clock.minutes,
-  ).getTime();
+  return dayjs(now)
+    .add(dayOffset, 'day')
+    .hour(clock.hours)
+    .minute(clock.minutes)
+    .second(0)
+    .millisecond(0)
+    .valueOf();
 };
 
 export const planBackwards = (stages: Stage[], readyAt: number): TimelineEntry[] => {
