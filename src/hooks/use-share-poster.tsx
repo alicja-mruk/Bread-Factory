@@ -25,7 +25,7 @@ export const useSharePoster = (title: string, photoUrl: string | undefined) => {
       return await captureRef(ref, {
         format: 'jpg',
         quality: 0.92,
-        result: 'tmpfile',
+        result: 'base64',
         width: OUTPUT_WIDTH,
         height: Math.round((OUTPUT_WIDTH * POSTER_HEIGHT) / POSTER_WIDTH),
       });

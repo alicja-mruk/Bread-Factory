@@ -10,6 +10,25 @@ import { formatMonthShort } from '@/lib/format';
 import { computeInsights } from '@/lib/insights';
 import { computeStats } from '@/lib/stats';
 
+type SummaryTileProps = { value: string; label: string };
+
+const SummaryTile = ({ value, label }: SummaryTileProps) => (
+  <Card style={{ flex: 1, alignItems: 'center' }}>
+    <AppText
+      variant="display"
+      numberOfLines={1}
+      adjustsFontSizeToFit
+      minimumFontScale={0.6}
+      style={{ fontSize: 36 }}
+    >
+      {value}
+    </AppText>
+    <AppText secondary style={{ textAlign: 'center' }}>
+      {label}
+    </AppText>
+  </Card>
+);
+
 const Stats = () => {
   const { t, locale } = useI18n();
   const { breads } = useBreads('');
@@ -31,24 +50,12 @@ const Stats = () => {
   return (
     <Screen>
       <View style={{ flexDirection: 'row', gap: 12 }}>
-        <Card style={{ flex: 1, alignItems: 'center' }}>
-          <AppText variant="display" style={{ fontSize: 36 }}>
-            {stats.total}
-          </AppText>
-          <AppText secondary>{t('stats.total')}</AppText>
-        </Card>
-        <Card style={{ flex: 1, alignItems: 'center' }}>
-          <AppText variant="display" style={{ fontSize: 36 }}>
-            {stats.averageRating ?? '—'}
-          </AppText>
-          <AppText secondary>{t('stats.average')}</AppText>
-        </Card>
-        <Card style={{ flex: 1, alignItems: 'center' }}>
-          <AppText variant="display" style={{ fontSize: 36 }}>
-            {stats.averageHydration ? `${stats.averageHydration}%` : '—'}
-          </AppText>
-          <AppText secondary>{t('stats.hydration')}</AppText>
-        </Card>
+        <SummaryTile value={String(stats.total)} label={t('stats.total')} />
+        <SummaryTile value={String(stats.averageRating ?? '—')} label={t('stats.average')} />
+        <SummaryTile
+          value={stats.averageHydration ? `${Math.round(stats.averageHydration)}%` : '—'}
+          label={t('stats.hydration')}
+        />
       </View>
 
       <InsightsCard insights={computeInsights(breads)} />

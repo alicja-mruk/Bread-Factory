@@ -39,21 +39,28 @@ if (notificationsSupported) {
 
 const STAGE_PREFIX = 'stage-';
 
-export const allowNotifications = async (channelName: string): Promise<boolean> => {
-  if (!notificationsSupported) return false;
+let channelReady = false;
 
-  const current = await Notifications.getPermissionsAsync();
-  const granted = current.granted || (await Notifications.requestPermissionsAsync()).granted;
-  if (!granted) return false;
-
-  if (Platform.OS === 'android') {
+const ensureChannel = async (channelName: string): Promise<void> => {
+  if (Platform.OS !== 'android') return;
+  try {
     await Notifications.setNotificationChannelAsync(CHANNEL, {
       name: channelName,
       importance: AndroidImportance.HIGH,
     });
+    channelReady = true;
+  } catch {
+    channelReady = false;
   }
+};
 
-  return true;
+export const allowNotifications = async (channelName: string): Promise<boolean> => {
+  if (!notificationsSupported) return false;
+
+  await ensureChannel(channelName);
+  const current = await Notifications.getPermissionsAsync();
+
+  return current.granted || (await Notifications.requestPermissionsAsync()).granted;
 };
 
 export const remindAt = async (
@@ -69,7 +76,7 @@ export const remindAt = async (
     trigger: {
       type: Notifications.SchedulableTriggerInputTypes.DATE,
       date: at,
-      channelId: CHANNEL,
+      ...(channelReady ? { channelId: CHANNEL } : {}),
     },
   });
 };

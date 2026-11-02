@@ -23,7 +23,7 @@ jest.mock('expo-system-ui', () => ({ setBackgroundColorAsync: jest.fn(() => Prom
 jest.mock('react-native-reanimated', () => require('./reanimated-mock'));
 
 jest.mock('react-native-view-shot', () => ({
-  captureRef: jest.fn(async () => 'file:///cache/poster.jpg'),
+  captureRef: jest.fn(async () => 'cG9zdGVy'),
 }));
 
 jest.mock('expo-notifications', () => ({

@@ -9,7 +9,7 @@ import { parseNumber } from '@/lib/format';
 import { RATIOS, feedingAmounts } from '@/lib/starters';
 import { useAddFeeding } from '@/api/starters';
 
-type FeedFormProps = { starterId: string; onFed: () => void };
+type FeedFormProps = { starterId: string; onFed: () => void | Promise<void> };
 
 export const FeedForm = ({ starterId, onFed }: FeedFormProps) => {
   const { t } = useI18n();
@@ -27,7 +27,16 @@ export const FeedForm = ({ starterId, onFed }: FeedFormProps) => {
     try {
       await addFeeding({ starterId, input: { ...amounts, note: null } });
       trackEvent('starter_fed', { ratio: ratioKey, amount_g: amounts.starter_g });
-      onFed();
+      notify(
+        t('starters.fedTitle'),
+        t('starters.feedingLine', {
+          starter: amounts.starter_g,
+          flour: amounts.flour_g,
+          water: amounts.water_g,
+        }),
+        'success',
+      );
+      await onFed();
     } catch (e) {
       notify(t('common.error'), (e as Error).message);
     } finally {

@@ -34,22 +34,26 @@ const BakePlanner = () => {
 
   const remind = async () => {
     if (!bread || !readyAt || plan.length === 0) return;
-    if (!(await allowNotifications(t('planner.reminderChannel')))) {
-      notify(t('planner.noPermission'), '', 'info');
+    try {
+      if (!(await allowNotifications(t('planner.reminderChannel')))) {
+        notify(t('planner.noPermission'), '', 'info');
 
-      return;
+        return;
+      }
+      await remindAt(
+        PLAN_REMINDER,
+        plan[0].startsAt,
+        bread.title,
+        t('planner.reminderBody', { time: timeText(readyAt) }),
+      );
+      trackEvent('plan_reminder_set', {
+        stages: stages.length,
+        hours_ahead: Math.round((plan[0].startsAt - now) / 3_600_000),
+      });
+      notify(t('planner.reminded'), '', 'info');
+    } catch (e) {
+      notify(t('common.error'), (e as Error).message);
     }
-    await remindAt(
-      PLAN_REMINDER,
-      plan[0].startsAt,
-      bread.title,
-      t('planner.reminderBody', { time: timeText(readyAt) }),
-    );
-    trackEvent('plan_reminder_set', {
-      stages: stages.length,
-      hours_ahead: Math.round((plan[0].startsAt - now) / 3_600_000),
-    });
-    notify(t('planner.reminded'), '', 'info');
   };
 
   if (!loading && all.length === 0) {

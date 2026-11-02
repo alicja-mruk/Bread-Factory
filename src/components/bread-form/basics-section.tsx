@@ -4,7 +4,7 @@ import { TagsField } from '@/components/bread-form/tags-field';
 import { chipRow } from '@/components/bread-form/styles';
 import { DateField } from '@/components/date-field';
 import { Section } from '@/components/section';
-import { AppText, Chip, Field } from '@/components/ui';
+import { AppText, Chip, Field, SwitchRow } from '@/components/ui';
 import { useI18n } from '@/i18n';
 import type { Form, SetField } from '@/lib/bread-form';
 import { BREAD_TYPES } from '@/lib/types';
@@ -43,19 +43,13 @@ export const BasicsSection = ({ form, set }: BasicsSectionProps) => {
         onChange={(v) => set('bakedOn', v)}
       />
       <TagsField tags={form.tags} onChange={(tags) => set('tags', tags)} />
-      <View style={{ gap: 8 }}>
-        <View style={chipRow}>
-          <Chip
-            icon="people-outline"
-            label={t('share.withBakers')}
-            selected={form.shared}
-            onPress={() => set('shared', !form.shared)}
-          />
-        </View>
-        <AppText variant="small" secondary>
-          {t('share.withBakersHelp')}
-        </AppText>
-      </View>
+      <SwitchRow
+        icon="people-outline"
+        label={t('share.withBakers')}
+        help={t('share.withBakersHelp')}
+        value={form.shared}
+        onChange={(shared) => set('shared', shared)}
+      />
     </Section>
   );
 };
