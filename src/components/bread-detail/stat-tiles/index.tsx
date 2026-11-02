@@ -12,7 +12,7 @@ import { useTheme } from '@/lib/theme';
 type StatTilesProps = { items: Highlight[] };
 
 export const StatTiles = ({ items }: StatTilesProps) => {
-  const { colors } = useTheme();
+  const { colors, cardShadow } = useTheme();
   if (items.length === 0) return null;
   const perRow = items.length === 3 ? 3 : Math.min(items.length, 2);
   const basis = `${Math.floor(100 / perRow) - 4}%` as const;
@@ -29,9 +29,8 @@ export const StatTiles = ({ items }: StatTilesProps) => {
             gap: 10,
             padding: 14,
             borderRadius: Radius.md,
-            borderWidth: 1,
-            borderColor: colors.border,
             backgroundColor: colors.surface,
+            boxShadow: cardShadow,
           }}
         >
           <View

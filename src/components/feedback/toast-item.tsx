@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     gap: 12,
     padding: 14,
     borderRadius: Radius.md,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
     borderLeftWidth: 4,
     shadowColor: '#000',
     shadowOpacity: 0.2,

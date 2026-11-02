@@ -1,5 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
-import type { ComponentRef, ReactNode, Ref } from 'react';
+import { useState, type ComponentRef, type ReactNode, type Ref } from 'react';
 import {
   Platform,
   StyleSheet,
@@ -37,6 +37,7 @@ export const Field = ({
   ...rest
 }: FieldProps) => {
   const { colors } = useTheme();
+  const [focused, setFocused] = useState(false);
 
   return (
     <View style={[{ gap: 6, minWidth: 0 }, style as StyleProp<ViewStyle>]}>
@@ -46,7 +47,13 @@ export const Field = ({
         </AppText>
       ) : null}
       <View
-        style={[styles.inputWrap, { backgroundColor: colors.surface, borderColor: colors.border }]}
+        style={[
+          styles.inputWrap,
+          {
+            backgroundColor: focused ? colors.surface : colors.surfaceAlt,
+            borderColor: focused ? colors.primary : 'transparent',
+          },
+        ]}
       >
         {icon ? (
           <Ionicons
@@ -60,6 +67,14 @@ export const Field = ({
           ref={inputRef}
           accessibilityLabel={label || undefined}
           {...rest}
+          onFocus={(event) => {
+            setFocused(true);
+            rest.onFocus?.(event);
+          }}
+          onBlur={(event) => {
+            setFocused(false);
+            rest.onBlur?.(event);
+          }}
           multiline={multiline}
           placeholderTextColor={colors.textSecondary}
           style={[

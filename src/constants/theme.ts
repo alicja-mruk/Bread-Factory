@@ -15,8 +15,8 @@ export const Colors: { light: Palette; dark: Palette } = {
   light: {
     background: '#FAF6F0',
     surface: '#FFFFFF',
-    surfaceAlt: '#F1EADF',
-    border: '#E6DCCB',
+    surfaceAlt: '#EDE2CF',
+    border: '#CDBB9F',
     text: '#2B2118',
     textSecondary: '#7A6A58',
     primary: '#B8662B',
@@ -37,6 +37,11 @@ export const Colors: { light: Palette; dark: Palette } = {
     star: '#F0B63A',
   },
 };
+
+export const CardShadow = {
+  light: '0 1px 2px rgba(60, 40, 20, 0.10), 0 4px 12px rgba(60, 40, 20, 0.07)',
+  dark: undefined,
+} as const;
 
 export const Spacing = { xs: 4, sm: 8, md: 16, lg: 24, xl: 32 } as const;
 export const Radius = { sm: 10, md: 16, lg: 24, pill: 999 } as const;

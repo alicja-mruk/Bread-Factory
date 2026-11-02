@@ -20,7 +20,9 @@ export const SegmentedControl = <T extends string>({
   const { colors } = useTheme();
 
   return (
-    <View style={[styles.track, { backgroundColor: colors.surfaceAlt }]}>
+    <View
+      style={[styles.track, { backgroundColor: colors.surfaceAlt, borderColor: 'transparent' }]}
+    >
       {options.map((option) => {
         const active = option.value === value;
 
@@ -30,7 +32,10 @@ export const SegmentedControl = <T extends string>({
             accessibilityRole="tab"
             accessibilityState={{ selected: active }}
             onPress={() => onChange(option.value)}
-            style={[styles.segment, active && { backgroundColor: colors.surface }]}
+            style={[
+              styles.segment,
+              active && { backgroundColor: colors.surface, borderColor: colors.border },
+            ]}
           >
             <AppText style={{ fontWeight: '600' }} secondary={!active}>
               {option.label}
@@ -43,6 +48,13 @@ export const SegmentedControl = <T extends string>({
 };
 
 const styles = StyleSheet.create({
-  track: { flexDirection: 'row', padding: 4, borderRadius: Radius.pill },
-  segment: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: Radius.pill },
+  track: { flexDirection: 'row', padding: 4, borderRadius: Radius.pill, borderWidth: 1 },
+  segment: {
+    flex: 1,
+    alignItems: 'center',
+    paddingVertical: 10,
+    borderRadius: Radius.pill,
+    borderWidth: 1,
+    borderColor: 'transparent',
+  },
 });

@@ -59,7 +59,7 @@ export const Skeleton = ({ width = '100%', height, radius = Radius.sm, style }: 
 type BreadGridSkeletonProps = { columns: number; cardWidth: number; count?: number };
 
 export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: BreadGridSkeletonProps) => {
-  const { colors } = useTheme();
+  const { colors, cardShadow } = useTheme();
 
   return (
     <View style={styles.grid}>
@@ -68,7 +68,7 @@ export const BreadGridSkeleton = ({ columns, cardWidth, count = 6 }: BreadGridSk
           key={i}
           style={[
             styles.card,
-            { width: cardWidth, backgroundColor: colors.surface, borderColor: colors.border },
+            { width: cardWidth, backgroundColor: colors.surface, boxShadow: cardShadow },
           ]}
         >
           <Skeleton height={cardWidth} radius={0} />
@@ -135,5 +135,5 @@ export const PulsingBread = () => {
 
 const styles = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, paddingHorizontal: Spacing.md },
-  card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  card: { borderRadius: Radius.md, overflow: 'hidden' },
 });

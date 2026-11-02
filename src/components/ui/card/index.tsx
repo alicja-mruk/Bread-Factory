@@ -27,13 +27,13 @@ export const Divider = () => {
 };
 
 export const Card = ({ children, style, reveal, layout }: CardProps) => {
-  const { colors } = useTheme();
+  const { colors, cardShadow } = useTheme();
 
   return (
     <Animated.View
       entering={reveal ? FadeInDown.duration(380) : undefined}
       layout={layout}
-      style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, style]}
+      style={[styles.card, { backgroundColor: colors.surface, boxShadow: cardShadow }, style]}
     >
       {children}
     </Animated.View>
@@ -41,5 +41,5 @@ export const Card = ({ children, style, reveal, layout }: CardProps) => {
 };
 
 const styles = StyleSheet.create({
-  card: { borderRadius: Radius.md, borderWidth: 1, padding: Spacing.md, gap: Spacing.sm },
+  card: { borderRadius: Radius.md, padding: Spacing.md, gap: Spacing.sm },
 });

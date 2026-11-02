@@ -16,7 +16,7 @@ import type { Bread } from '@/lib/types';
 type BreadCardProps = { bread: Bread; width: number };
 
 export const BreadCard = ({ bread, width }: BreadCardProps) => {
-  const { colors } = useTheme();
+  const { colors, cardShadow } = useTheme();
   const { t, locale } = useI18n();
   const cover = bread.photos[0]?.url;
   const nutrition = analyzeNutrition(bread.ingredients, bread.weight_g, bread.dough_weight_g);
@@ -25,7 +25,7 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
     <PressableScale
       scaleTo={0.97}
       onPress={() => router.push({ pathname: '/bread/[id]', params: { id: bread.id } })}
-      style={[styles.card, { width, backgroundColor: colors.surface, borderColor: colors.border }]}
+      style={[styles.card, { width, backgroundColor: colors.surface, boxShadow: cardShadow }]}
     >
       {cover ? (
         <Image
@@ -93,7 +93,7 @@ export const BreadCard = ({ bread, width }: BreadCardProps) => {
 
 const styles = StyleSheet.create({
   favorite: { left: 8, right: 'auto' },
-  card: { borderRadius: Radius.md, borderWidth: StyleSheet.hairlineWidth, overflow: 'hidden' },
+  card: { borderRadius: Radius.md, overflow: 'hidden' },
   badge: {
     position: 'absolute',
     top: 8,

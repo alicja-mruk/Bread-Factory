@@ -32,7 +32,7 @@ export const Chip = ({ label, onPress, icon, communityIcon, selected, compact }:
         compact && styles.compact,
         {
           backgroundColor: selected ? colors.primary : colors.surfaceAlt,
-          borderColor: selected ? colors.primary : colors.border,
+          borderColor: selected ? colors.primary : 'transparent',
         },
       ]}
     >
@@ -70,7 +70,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 7,
     borderRadius: Radius.pill,
-    borderWidth: StyleSheet.hairlineWidth,
+    borderWidth: 1,
   },
   compact: { paddingHorizontal: 10, paddingVertical: 4, gap: 4 },
 });

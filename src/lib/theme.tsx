@@ -11,12 +11,13 @@ import {
 import * as SystemUI from 'expo-system-ui';
 import { useColorScheme } from 'react-native';
 
-import { Colors, type Palette } from '@/constants/theme';
+import { CardShadow, Colors, type Palette } from '@/constants/theme';
 
 export type ThemePreference = 'system' | 'light' | 'dark';
 
 type ThemeValue = {
   colors: Palette;
+  cardShadow: string | undefined;
   scheme: 'light' | 'dark';
   preference: ThemePreference;
   setPreference: (p: ThemePreference) => void;
@@ -51,7 +52,13 @@ export const ThemeProvider = ({ children }: ThemeProviderProps) => {
   }, [scheme]);
 
   const value = useMemo(
-    () => ({ colors: Colors[scheme], scheme, preference, setPreference }),
+    () => ({
+      colors: Colors[scheme],
+      cardShadow: CardShadow[scheme],
+      scheme,
+      preference,
+      setPreference,
+    }),
     [scheme, preference, setPreference],
   );
 
