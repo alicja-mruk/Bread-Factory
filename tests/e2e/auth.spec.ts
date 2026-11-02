@@ -129,3 +129,13 @@ test.describe('signed-out access', () => {
     });
   }
 });
+
+test.describe('unknown routes', () => {
+  test('an address that does not exist ends on the sign-in screen when signed out', async ({
+    page,
+  }) => {
+    await page.goto('/this/does/not/exist');
+    await expect(page.getByText('Witaj z powrotem').last()).toBeVisible();
+    await expect(page.getByText('Unmatched Route')).toHaveCount(0);
+  });
+});
